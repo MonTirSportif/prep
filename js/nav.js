@@ -1,0 +1,571 @@
+/* MonTirSportif – navigation : menu ☰ sur mobile, fil d'Ariane, bouton « haut de page » */
+(function () {
+  var me = document.currentScript || document.querySelector('script[src$="js/nav.js"]');
+  var base = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
+  var here = location.href.split('#')[0].split('?')[0];
+  var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
+  if (key === '' || /\/$/.test(key)) key += 'index.html';
+  var LOCAL = ["404.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "preparation-tactique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html"];
+  function rel(p) { var pg = p.split('#')[0]; return (pg === '' || /^(img|js|css|fonts|docs)\//.test(pg) || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + p; }
+
+  var P = {
+    menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
+    play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>'
+  };
+  function ico(k) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + P[k] + '</svg>'; }
+
+  /* ---------- Arborescence : page -> [libellé court, parent] ---------- */
+  var T = {
+    'index.html': ['Accueil', null],
+    'la-stabilite.html': ['La stabilité', 'preparation-technique.html'],
+    'preparation-technique.html': ['Préparation technique', 'index.html'],
+    'preparation-mentale.html': ['Préparation mentale', 'index.html'],
+    'preparation-mentale-performance.html': ['Préparation mentale et performance', 'preparation-mentale.html'],
+    'preparation-materielle.html': ['Préparation matérielle', 'index.html'],
+    'preparation-physique.html': ['Préparation physique', 'index.html'],
+    'preparation-tactique.html': ['Préparation tactique', 'index.html'],
+    'planification-saison.html': ['Planifier sa saison', 'preparation-tactique.html'],
+    'preparation-technique-approfondir.html': ['Approfondir', 'preparation-technique.html'],
+    'scatt.html': ['SCATT', 'preparation-technique.html'],
+    'le-lacher.html': ['Le lâcher', 'preparation-technique.html'],
+    'progression-pedagogique.html': ['La progression pédagogique', 'preparation-technique.html'],
+    'observation-du-tireur.html': ['L’observation du tireur', 'preparation-technique.html'],
+    'fiche-observation.html': ['Fiche d’observation', 'observation-du-tireur.html'],
+    'fiche-evaluation.html': ['Fiche d’évaluation', 'observation-du-tireur.html'],
+    'scatt-presentation.html': ['SCATT : présentation', 'scatt.html'],
+    's-entrainer.html': ["S'entraîner", 'preparation-technique.html'],
+    'journal-main-gauche.html': ['Changer de main', 'preparation-technique.html'],
+    'imprimer-ses-cibles.html': ['Imprimer ses cibles', 'preparation-materielle.html'],
+    'ma-cible-electronique.html': ['Ma cible électronique SQ Air', 'preparation-materielle.html'],
+    'dopage.html': ['Le dopage', 'preparation-physique.html'],
+    'tir-et-sante.html': ['Tir et santé', 'preparation-physique.html'],
+    'plan-du-site.html': ['Plan du site', 'index.html'],
+    'c-est-nouveau.html': ["C'est nouveau", 'index.html']
+  };
+  window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
+
+  var css = '' +
+    /* fil d'Ariane */
+    '.crumbs{font-size:.82rem;color:var(--mut,#667);margin:0 0 .7rem;line-height:1.5}' +
+    '.crumbs a{color:var(--mut,#667);text-decoration:none}.crumbs a:hover{color:var(--acc);text-decoration:underline}' +
+    '.crumbs .sep{margin:0 .35rem;opacity:.6}.crumbs [aria-current]{color:var(--txt,#1b2430);font-weight:600}' +
+    '.site-sw{display:inline-flex;align-items:stretch;border:1px solid var(--line,#d5dbe3);border-radius:99px;overflow:hidden;vertical-align:middle;background:var(--card,#fff);margin-right:.1rem}' +
+    '.site-sw>*{padding:.1rem .6rem;line-height:1.5;display:inline-flex;align-items:center;gap:.35rem}' +
+    '.site-sw .sw-ico{width:16px;height:16px;border-radius:50%}.site-sw .on .sw-ico{background:#fff}' +
+    '.crumbs .site-sw .on{background:var(--txt,#1b2430);color:#fff;font-weight:600}' +
+    '.crumbs .site-sw a{color:var(--mut,#667);text-decoration:none;font-weight:500}.crumbs .site-sw a:hover{color:var(--acc);background:var(--bg2,#f4f6f8);text-decoration:none}' +
+    '@media(max-width:600px){.site-sw{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;border-radius:12px;margin-bottom:.25rem}}' +
+    /* menu ☰ */
+    '.burger{display:none;border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:99px;height:38px;padding:0 .8rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;align-items:center;gap:0;margin-left:auto}' +
+    '.mnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg,#e9ecf0);overflow-y:auto;padding:.6rem 1rem 2rem;border-top:1px solid var(--line,#d5dbe3)}' +
+    '.mnav[hidden]{display:none}' +
+    '.mnav a{display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;margin:.15rem 0;border-radius:10px;background:var(--card,#fff);color:var(--txt,#1b2430);text-decoration:none;font-size:1rem}' +
+    '.mnav a.cur{outline:2px solid var(--acc);font-weight:600}' +
+    '.mnav a .ico{margin-right:0;width:1.2rem;height:1.2rem}.mnav a span{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:6px;color:#fff;font-size:.8rem;font-weight:700}' +
+    '.mnav a.sub{margin-left:1.2rem;font-size:.92rem}' +
+    '.mnav h4{margin:1rem 0 .3rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut,#667)}' +
+    '@media (max-width:900px){header #nav{display:none!important}.burger{display:inline-flex}header .srch-btn{margin-left:.4rem}}' +
+    'body.mnav-open{overflow:hidden}' +
+    '@media print{.crumbs,.burger,.mnav,.totop{display:none!important}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  /* ---------- Fil d'Ariane + bouton Retour vers la page parente ---------- */
+  function crumbs() {
+    var back = document.querySelector('.back');
+    var hero = !back && key === 'index.html' ? document.querySelector('.hero > div') : null;
+    if ((!back && !hero) || !T[key]) return;
+    var chain = [], k = key, guard = 0;
+    while (k && T[k] && guard++ < 8) { chain.unshift(k); k = T[k][1]; }
+    var d = document.createElement('div');
+    d.className = 'crumbs'; d.setAttribute('role', 'navigation'); d.setAttribute('aria-label', "Fil d'Ariane");
+    /* site où l'on est + changement de site */
+    var sw = document.createElement('span'); sw.className = 'site-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Changer de site');
+    sw.innerHTML = '<span class="on" aria-current="true" title="Vous êtes sur le site Préparation du tireur"><img class="sw-ico" src="' + rel('img/picto-prep.png') + '" alt="">Site Préparation</span><a href="https://pistol.montirsportif.com/" title="Aller sur le site Pistolet"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">Pistolet</a><a href="https://rifle.montirsportif.com/" title="Aller sur le site Carabine"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">Carabine</a><a href="https://edt.montirsportif.com/" title="Aller sur le site École de tir"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">École de tir</a><a href="https://sq.montirsportif.com/" title="Aller sur SQ (cible électronique Sport Quantum)"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</a><a href="https://thot.montirsportif.com/" title="Aller sur le site Thot"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="Aller sur le site TAR (Tir aux Armes Réglementaires)"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://handi.montirsportif.com/" title="Aller sur le site Handi (handi-tir et para-tir)"><img class="sw-ico" src="' + rel('img/picto-handy.png') + '" alt="">Handi</a><a href="https://club.montirsportif.com/" title="Aller sur le site Club (la vie du club)"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="Aller sur le site Actu (l’actualité du tir sportif)"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
+    d.appendChild(sw);
+    var s0 = document.createElement('span'); s0.className = 'sep'; s0.textContent = '›'; d.appendChild(s0);
+    chain.forEach(function (c, i) {
+      if (i) { var s = document.createElement('span'); s.className = 'sep'; s.textContent = '›'; d.appendChild(s); }
+      if (i === chain.length - 1) {
+        var cur = document.createElement('span'); cur.setAttribute('aria-current', 'page'); cur.textContent = T[c][0]; d.appendChild(cur);
+      } else {
+        var a = document.createElement('a'); a.href = rel(c); a.textContent = T[c][0]; d.appendChild(a);
+      }
+    });
+    if (hero) { hero.insertBefore(d, hero.firstChild); return; }
+    back.parentNode.insertBefore(d, back);
+    var parent = T[key][1];
+    if (parent) { back.href = rel(parent); back.title = 'Retour : ' + T[parent][0]; }
+  }
+
+  /* ---------- Menu ☰ (téléphone et tablette) ---------- */
+  function burger() {
+    var bar = document.querySelector('header .bar'), nav = document.getElementById('nav');
+    if (!bar || !nav) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'burger'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'mnav');
+    b.innerHTML = ico('menu') + 'Menu';
+    var srch = bar.querySelector('.srch-btn');
+    bar.insertBefore(b, srch || null);
+
+    var m = document.createElement('div'); m.className = 'mnav'; m.id = 'mnav'; m.hidden = true;
+    function add(href, html, cls) {
+      var a = document.createElement('a'); a.href = href; a.innerHTML = html; if (cls) a.className = cls;
+      var k = a.href.split('#')[0]; if (k === here && !/#/.test(href)) a.classList.add('cur');
+      m.appendChild(a); return a;
+    }
+    function h(t) { var e = document.createElement('h4'); e.textContent = t; m.appendChild(e); }
+    add(rel('index.html'), ico('home') + 'Accueil');
+    var prep = document.getElementById('prep-menu');
+    if (prep) {
+      h('Préparation du tireur');
+      Array.prototype.forEach.call(prep.querySelectorAll('a'), function (a) {
+        var href = a.getAttribute('href');
+        if (/^#/.test(href)) href = here + href;
+        add(href, a.innerHTML, a.classList.contains('sub') ? 'sub' : '');
+      });
+    }
+    h('Les rubriques');
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      if (a.textContent.trim() !== 'Accueil') add(a.getAttribute('href'), a.innerHTML);
+    });
+    var rp = add('https://pistol.montirsportif.com/', 'Le site Pistolet ↗'); rp.target = '_blank'; rp.rel = 'noopener';
+    h('Se repérer');
+    add(rel('plan-du-site.html'), ico('map') + 'Plan du site');
+    add('https://pistol.montirsportif.com/videotheque.html', ico('play') + 'La vidéothèque');
+    h('Aussi chez MonTirSportif');
+    var rc = add('https://rifle.montirsportif.com/', 'Le site Carabine ↗'); rc.target = '_blank'; rc.rel = 'noopener';
+    var rh = add('https://handi.montirsportif.com/', 'Le site Handi ↗'); rh.target = '_blank'; rh.rel = 'noopener';
+    var rc = add('https://club.montirsportif.com/', 'Le site Club ↗'); rc.target = '_blank'; rc.rel = 'noopener';
+    var ra = add('https://actu.montirsportif.com/', 'Le site Actu ↗'); ra.target = '_blank'; ra.rel = 'noopener';
+    document.body.appendChild(m);
+
+    function place() { var r = document.querySelector('header').getBoundingClientRect(); m.style.top = Math.max(0, r.bottom) + 'px'; }
+    function open(o) {
+      m.hidden = !o; b.setAttribute('aria-expanded', String(o));
+      b.innerHTML = o ? ico('close') + 'Fermer' : ico('menu') + 'Menu';
+      document.body.classList.toggle('mnav-open', o); if (o) place();
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); open(m.hidden); });
+    m.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) open(false); else if (!m.hidden) place(); });
+  }
+
+  /* ---------- Bouton « haut de page » ---------- */
+  function totop() {
+    var t = document.querySelector('.totop');
+    if (!t) {
+      t = document.createElement('button'); t.type = 'button'; t.className = 'totop';
+      t.setAttribute('aria-label', 'Revenir en haut de la page'); t.title = 'Haut de page'; t.textContent = '↑';
+      document.body.appendChild(t);
+    }
+    t.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    function upd() { t.classList.toggle('on', window.scrollY > 600); }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  }
+
+  /* ---------- Sommaires : 3 premières entrées + « Voir plus » ---------- */
+  function sommMore() {
+    if (!document.getElementById('somm-more-css')) {
+      var st = document.createElement('style'); st.id = 'somm-more-css';
+      st.textContent = '.somm li.somm-hide{display:none}.somm.somm-open li.somm-hide{display:list-item}.somm.somm-more:not(.somm-open) ul,.somm.somm-more:not(.somm-open) .somm-cols{columns:auto}' +
+        '.somm-btn{margin:.45rem 0 0;font:inherit;font-size:.82rem;font-weight:600;color:var(--acc);background:none;border:1px solid var(--line,#d5dbe3);border-radius:99px;padding:.25rem .8rem;cursor:pointer}' +
+        '.somm-btn:hover{border-color:var(--acc)}@media print{.somm li.somm-hide{display:list-item!important}.somm-btn{display:none!important}}';
+      document.head.appendChild(st);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.somm'), function (s) {
+      if (s.dataset.more) return; s.dataset.more = '1';
+      var items = Array.prototype.filter.call(s.querySelectorAll('li'), function (li) {
+        var p = li.parentElement && li.parentElement.closest('li'); return !(p && s.contains(p));
+      });
+      if (items.length <= 3) return;
+      s.classList.add('somm-more');
+      items.forEach(function (li, i) { if (i >= 3) li.classList.add('somm-hide'); });
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'somm-btn';
+      var n = items.length - 3;
+      var lab = function () { b.textContent = s.classList.contains('somm-open') ? 'Voir moins ▲' : 'Voir plus (' + n + ') ▼'; b.setAttribute('aria-expanded', s.classList.contains('somm-open') ? 'true' : 'false'); };
+      b.addEventListener('click', function () { s.classList.toggle('somm-open'); lab(); });
+      lab(); s.appendChild(b);
+    });
+  }
+  function init() { crumbs(); burger(); totop(); sommMore(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* MonTirSportif – « Grand affichage » pour les personnes qui voient mal (texte, boutons et contrastes agrandis) */
+(function () {
+  var K = 'mts-big';
+  function get() { try { return localStorage.getItem(K) === '1'; } catch (e) { return false; } }
+  function put(v) { try { localStorage.setItem(K, v ? '1' : '0'); } catch (e) {} }
+  if (!document.getElementById('mts-big-css')) {
+    var st = document.createElement('style'); st.id = 'mts-big-css';
+    st.textContent =
+      '.big-btn{display:inline-flex;align-items:center;gap:.35rem;flex:none;margin-left:auto;border:1px solid var(--line,#d3d9e1);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:99px;height:38px;padding:0 .8rem;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}' +
+      '.big-btn:hover{border-color:var(--mut,#5a6676)}.big-btn b{font-family:Georgia,serif;font-size:1.15em;line-height:1}' +
+      '.big-btn[aria-pressed="true"]{background:var(--txt,#1b2430);color:var(--card,#fff);border-color:var(--txt,#1b2430)}' +
+      '.big-btn+.burger,.big-btn+.srch-btn{margin-left:.4rem}' +
+      '@media(max-width:1240px){.big-btn span{display:none}.big-btn{padding:0 .7rem}}' +
+      'html.mts-big{font-size:125%;--mut:#2b3644;--line:#9aa5b4}' +
+      'html.mts-big body{font-size:20px;line-height:1.7}' +
+      'html.mts-big nav a{font-size:1rem;color:var(--txt)}' +
+      'html.mts-big .muted,html.mts-big small,html.mts-big figcaption{color:var(--txt)}' +
+      'html.mts-big a:focus-visible,html.mts-big button:focus-visible,html.mts-big select:focus-visible,html.mts-big input:focus-visible{outline:3px solid var(--acc,#e0601f);outline-offset:2px}' +
+      'html.mts-big .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}' +
+      '@media(max-width:900px){html.mts-big .grid2,html.mts-big .grid3{grid-template-columns:minmax(0,1fr)}}' +
+      'html.mts-big header .big-btn,html.mts-big header .burger,html.mts-big header .srch-btn{height:46px;font-size:1rem}' +
+      '@media print{.big-btn{display:none!important}html.mts-big{font-size:100%}}';
+    document.head.appendChild(st);
+  }
+  function apply(v) {
+    document.documentElement.classList.toggle('mts-big', v);
+    Array.prototype.forEach.call(document.querySelectorAll('.big-btn'), function (b) {
+      b.setAttribute('aria-pressed', v ? 'true' : 'false');
+      b.title = v ? 'Revenir à l’affichage normal' : 'Grand affichage : texte et boutons plus grands';
+      b.querySelector('span').textContent = v ? 'Affichage normal' : 'Grand affichage';
+    });
+    try { document.dispatchEvent(new CustomEvent('mts-big', { detail: v })); } catch (e) {}
+  }
+  window.mtsBig = { get: get, set: function (v) { put(v); apply(v); } };
+  apply(get());
+  window.addEventListener('storage', function (e) { if (e.key === K) apply(get()); });
+  function btn() {
+    var bar = document.querySelector('header .bar');
+    if (!bar || bar.querySelector('.big-btn')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'big-btn';
+    b.innerHTML = '<b aria-hidden="true">A+</b><span>Grand affichage</span>';
+    b.addEventListener('click', function () { window.mtsBig.set(!get()); });
+    bar.insertBefore(b, bar.querySelector('.burger') || bar.querySelector('.srch-btn') || null);
+    apply(get());
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', btn); else btn();
+})();
+
+/* MonTirSportif – fil d'Ariane : liste déroulante pour changer de site */
+(function () {
+  var me = document.currentScript || document.querySelector('script[src*="js/nav.js"]');
+  var base = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
+  var S = [
+    ['pistol', 'Pistolet', 'Pistolet ISSF', 'picto-pistolet-fftir.png'],
+    ['prep', 'Préparation', 'La préparation du tireur', 'picto-prep.png'],
+    ['rifle', 'Carabine', 'Carabine ISSF', 'picto-carabine-fftir.png'],
+    ['edt', 'École de tir', 'Les jeunes de 7 à 14 ans', 'fftir-ecole-de-tir.png'],
+    ['sq', 'SQ', 'Cible électronique Sport Quantum', 'picto-sq.png'],
+    ['tar', 'TAR', 'Tir aux armes réglementaires', 'picto-tar-fftir.png'],
+    ['handi', 'Handi', 'Handi-tir et para-tir', 'picto-handy.png'],
+    ['club', 'Club', 'La vie du club', 'picto-club.png'],
+    ['thot', 'Thot', 'Le dieu égyptien de l’écriture', 'picto-thot.png'],
+    ['actu', 'Actu', 'L’actualité du tir sportif', 'picto-actu.png']
+  ];
+  if (!document.getElementById('mts-sitesw-css')) {
+    var st = document.createElement('style'); st.id = 'mts-sitesw-css';
+    st.textContent =
+      '.site-dd{position:relative;display:inline-block;vertical-align:middle;margin-right:.1rem}' +
+      '.site-dd>button{display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:inherit;font-weight:600;color:#fff;background:var(--txt,#1b2430);border:1px solid var(--txt,#1b2430);border-radius:99px;padding:.15rem .7rem .15rem .35rem;cursor:pointer;line-height:1.5}' +
+      '.site-dd>button:hover,.site-dd>button[aria-expanded="true"]{background:var(--acc,#e0601f);border-color:var(--acc,#e0601f)}' +
+      '.site-dd .sw-ico{width:18px;height:18px;border-radius:50%;background:#fff;flex:none}' +
+      '.site-dd .caret{font-size:.75em;opacity:.85}' +
+      '.site-dd ul{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:260px;margin:0;padding:6px;list-style:none;background:var(--card,#fff);border:1px solid var(--line,#d5dbe3);border-radius:12px;box-shadow:0 10px 30px rgba(27,36,48,.18)}' +
+      '.site-dd ul[hidden]{display:none}' +
+      '.site-dd li a,.site-dd li span.cur{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border-radius:8px;color:var(--txt,#1b2430);text-decoration:none;line-height:1.25}' +
+      '.site-dd li a:hover,.site-dd li a:focus{background:var(--bg2,#f4f6f8);outline:none}' +
+      '.site-dd li span.cur{background:var(--bg2,#f4f6f8);font-weight:700}' +
+      '.site-dd li small{display:block;color:var(--mut,#5a6676);font-size:.8em;font-weight:400}' +
+      '.site-dd li .sw-ico{width:26px;height:26px;background:#fff;border:1px solid var(--line,#d5dbe3)}' +
+      '.site-dd li .ok{margin-left:auto;color:var(--acc,#e0601f)}' +
+      '@media print{.site-dd ul{display:none!important}}';
+    document.head.appendChild(st);
+  }
+  function current(sw) {
+    var h = (location.hostname || '').split('.')[0];
+    for (var i = 0; i < S.length; i++) if (S[i][0] === h) return S[i][0];
+    var t = (sw.querySelector('.on') || sw).textContent || '';
+    for (var j = 0; j < S.length; j++) if (t.indexOf(S[j][1]) >= 0) return S[j][0];
+    var m = location.pathname.match(/\/(pistol|prep|rifle|edt|sq|thot|tar|handi|club|actu)\//); return m ? m[1] : 'prep';
+  }
+  function build() {
+    var sw = document.querySelector('.crumbs .site-sw');
+    if (!sw || sw.dataset.dd) return;
+    var cur = current(sw), c = S.filter(function (s) { return s[0] === cur; })[0] || S[0];
+    var dd = document.createElement('span'); dd.className = 'site-dd';
+    var id = 'site-dd-list';
+    var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="Changer de site MonTirSportif">' +
+      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">Site ' + c[1] + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="Les sites MonTirSportif">';
+    S.forEach(function (s) {
+      var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
+      h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
+                        : '<li><a href="https://' + s[0] + '.montirsportif.com/">' + inner + '</a></li>';
+    });
+    dd.innerHTML = h + '</ul>';
+    sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
+    var b = dd.querySelector('button'), ul = dd.querySelector('ul');
+    function open(v, focus) { ul.hidden = !v; b.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v && focus) { var f = ul.querySelector('a'); if (f) f.focus(); } }
+    b.addEventListener('click', function (e) { e.stopPropagation(); open(ul.hidden, false); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); open(true, true); } });
+    ul.addEventListener('keydown', function (e) {
+      var l = Array.prototype.slice.call(ul.querySelectorAll('a')), i = l.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); (l[i + 1] || l[0]).focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); (l[i - 1] || l[l.length - 1]).focus(); }
+      else if (e.key === 'Escape') { open(false); b.focus(); }
+    });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ul.hidden) { open(false); b.focus(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(build, 0); }); else setTimeout(build, 0);
+})();
+
+/* MonTirSportif – navigation+ : pages voisines, Mes pages (favoris), barre d'onglets de l'appli, repères hors connexion */
+(function () {
+  var T = window.MTS_T || {}, key = window.MTS_KEY || '', base = window.MTS_BASE || '';
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var FK = 'mts-fav';
+  var SKIP = /^(plan-du-site|c-est-nouveau|navigation|mentions-legales|confidentialite|installer-appli|offline|404)\.html$/;
+
+  var st = document.createElement('style'); st.id = 'mts-navplus-css';
+  st.textContent =
+    '.mts-pn{display:flex;justify-content:space-between;gap:1rem;margin:2.5rem 0 1rem;padding-top:1.2rem;border-top:1px solid var(--line,#d5dbe3)}' +
+    '.mts-pn a{display:flex;flex-direction:column;max-width:48%;text-decoration:none;color:var(--txt,#1b2430);border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);border-radius:12px;padding:.6rem .9rem}' +
+    '.mts-pn a:hover{border-color:var(--acc,#e0601f)}.mts-pn small{color:var(--mut,#5a6676);font-size:.78rem}.mts-pn b{font-weight:600}.mts-pn .nx{margin-left:auto;text-align:right}' +
+    '.fav-btn{border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:99px;padding:.35rem .85rem;font:inherit;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;margin-left:.4rem}' +
+    '.fav-btn:hover{border-color:var(--acc,#e0601f)}.fav-btn[aria-pressed="true"]{border-color:var(--acc,#e0601f);color:var(--acc,#e0601f)}' +
+    '#mts-fav-pan{position:fixed;inset:0;z-index:9998;background:rgba(15,20,28,.55);display:flex;align-items:flex-end;justify-content:center;padding:1rem}#mts-fav-pan[hidden]{display:none}' +
+    '#mts-fav-pan .fp{position:relative;background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:16px;max-width:30rem;width:100%;max-height:75vh;overflow:auto;padding:1.2rem 1.2rem 1rem;box-shadow:0 10px 40px rgba(0,0,0,.25)}' +
+    '#mts-fav-pan h2{font-size:1.25rem;margin:0 2rem .6rem 0}#mts-fav-pan ul{list-style:none;padding:0;margin:0}#mts-fav-pan li{display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--line,#d5dbe3)}' +
+    '#mts-fav-pan li a{flex:1;padding:.65rem 0;color:var(--txt,#1b2430);text-decoration:none;font-weight:500}#mts-fav-pan li button{border:0;background:none;font-size:1.3rem;color:var(--mut,#5a6676);cursor:pointer;padding:.2rem .4rem}' +
+    '#mts-fav-pan .fp-x{position:absolute;top:.5rem;right:.6rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}#mts-fav-pan .fp-n{color:var(--mut,#5a6676);font-size:.92rem;margin:.6rem 0 0}' +
+    '.mts-tabs{display:none}' +
+    '@media(max-width:900px){html.mts-app .mts-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9000;background:var(--card,#fff);border-top:1px solid var(--line,#d5dbe3);padding:.25rem .3rem calc(.25rem + env(safe-area-inset-bottom))}' +
+    'html.mts-app body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}html.mts-app .totop{bottom:calc(76px + env(safe-area-inset-bottom))!important}}' +
+    '.mts-tabs a,.mts-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.1rem;border:0;background:none;font:inherit;font-size:.72rem;color:var(--mut,#5a6676);text-decoration:none;padding:.35rem 0;cursor:pointer}' +
+    '.mts-tabs svg{width:22px;height:22px}.mts-tabs .on{color:var(--acc,#e0601f)}' +
+    '#mts-offline{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:9001;background:#1b2430;color:#fff;border-radius:99px;padding:.5rem 1rem;font-size:.85rem;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:calc(100% - 2rem);text-align:center}' +
+    '@media(max-width:900px){html.mts-app #mts-offline{bottom:calc(76px + env(safe-area-inset-bottom))}}#mts-offline[hidden]{display:none}' +
+    '.mts-off-ok::after{content:" ✓";color:#1f7a3d;font-weight:700}.mts-off-legend{font-size:.9rem;color:var(--mut,#5a6676)}' +
+    '@media print{.mts-pn,.fav-btn,.mts-tabs,#mts-offline,#mts-fav-pan{display:none!important}}';
+  document.head.appendChild(st);
+  if (standalone) document.documentElement.classList.add('mts-app');
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function title() {
+    var h = document.querySelector('main h1');
+    var t = h ? h.textContent : document.title.split(' – ')[0];
+    return (T[key] && T[key][0]) || t.replace(/\s+/g, ' ').trim();
+  }
+
+  /* ---------- Pages voisines (précédente / suivante) ---------- */
+  function pn() {
+    var main = document.querySelector('main'); if (!main || !T[key] || document.querySelector('.nextnav') || SKIP.test(key) || key === 'index.html') return;
+    var par = T[key][1]; if (par === null || par === undefined) return;
+    var sib = Object.keys(T).filter(function (k) { return T[k][1] === par && k.indexOf('#') < 0 && !SKIP.test(k); });
+    var i = sib.indexOf(key); if (i < 0 || sib.length < 2) return;
+    var p = sib[i - 1], n = sib[i + 1]; if (!p && !n) return;
+    var nav = document.createElement('nav'); nav.className = 'mts-pn'; nav.setAttribute('aria-label', 'Pages voisines');
+    nav.innerHTML = (p ? '<a class="pv" href="' + base + p + '"><small>← Page précédente</small><b>' + esc(T[p][0]) + '</b></a>' : '') +
+      (n ? '<a class="nx" href="' + base + n + '"><small>Page suivante →</small><b>' + esc(T[n][0]) + '</b></a>' : '');
+    var ps = main.querySelector('.print-src'); main.insertBefore(nav, ps || null);
+  }
+
+  /* ---------- Mes pages (favoris, enregistrés sur l'appareil) ---------- */
+  function favs() { try { return JSON.parse(localStorage.getItem(FK) || '[]'); } catch (e) { return []; } }
+  function save(l) { try { localStorage.setItem(FK, JSON.stringify(l)); } catch (e) {} }
+  function isFav() { return favs().some(function (f) { return f.u === key; }); }
+  function syncBtn() {
+    var b = document.querySelector('.fav-btn'); if (!b) return; var on = isFav();
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = (on ? '★' : '☆') + '<span>' + (on ? 'Dans mes pages' : 'Mes pages') + '</span>';
+    b.title = on ? 'Retirer cette page de « Mes pages »' : 'Ajouter cette page à « Mes pages » (enregistré sur cet appareil)';
+  }
+  function toggle() {
+    var l = favs(), i = -1; l.forEach(function (f, j) { if (f.u === key) i = j; });
+    if (i >= 0) l.splice(i, 1); else l.unshift({ u: key, t: title() });
+    save(l); syncBtn(); render();
+  }
+  var pan = null;
+  function render() {
+    if (!pan) return; var l = favs(), ul = pan.querySelector('ul'), n = pan.querySelector('.fp-n');
+    ul.innerHTML = l.map(function (f, j) { return '<li><a href="' + base + f.u + '">★ ' + esc(f.t) + '</a><button type="button" data-i="' + j + '" aria-label="Retirer ' + esc(f.t) + '">×</button></li>'; }).join('');
+    n.textContent = l.length ? 'Enregistré sur cet appareil, pour ce site.' : 'Aucune page pour l’instant. Touchez ☆ Mes pages en haut d’une page pour l’ajouter ici.';
+  }
+  function openPan() {
+    if (!pan) {
+      pan = document.createElement('div'); pan.id = 'mts-fav-pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-modal', 'true'); pan.setAttribute('aria-label', 'Mes pages');
+      pan.innerHTML = '<div class="fp"><button type="button" class="fp-x" aria-label="Fermer">×</button><h2>★ Mes pages</h2><ul></ul><p class="fp-n"></p></div>';
+      pan.addEventListener('click', function (e) {
+        var rm = e.target.closest('li button');
+        if (rm) { var l = favs(); l.splice(+rm.dataset.i, 1); save(l); render(); syncBtn(); return; }
+        if (e.target === pan || e.target.closest('.fp-x') || e.target.closest('li a')) pan.hidden = true;
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pan) pan.hidden = true; });
+      document.body.appendChild(pan);
+    }
+    render(); pan.hidden = false; var x = pan.querySelector('.fp-x'); if (x) x.focus();
+  }
+  window.mtsFav = { open: openPan };
+  function favUi() {
+    if (document.querySelector('.theme-head') && !document.getElementById('introuvable') && key !== 'index.html' && !SKIP.test(key) && !document.querySelector('.fav-btn')) {
+      var ref = document.querySelector('.theme-head .lis-btn') || document.querySelector('.theme-head .share-wrap') || document.querySelector('.theme-head .back');
+      if (ref) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'fav-btn';
+        b.addEventListener('click', toggle);
+        ref.parentNode.insertBefore(b, ref.nextSibling); syncBtn();
+      }
+    }
+    var fl = document.querySelector('footer .foot-links');
+    if (fl && !fl.querySelector('.fav-open')) {
+      var a = document.createElement('a'); a.href = '#'; a.className = 'fav-open'; a.textContent = '★ Mes pages';
+      a.addEventListener('click', function (e) { e.preventDefault(); openPan(); });
+      fl.appendChild(document.createTextNode(' · ')); fl.appendChild(a);
+    }
+  }
+
+  /* ---------- Barre d'onglets (appli installée, sur téléphone) ---------- */
+  function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+  function tabs() {
+    if (!standalone || document.querySelector('.mts-tabs')) return;
+    var t = document.createElement('nav'); t.className = 'mts-tabs'; t.setAttribute('aria-label', 'Navigation de l’appli');
+    t.innerHTML =
+      '<a href="' + base + '"' + (key === 'index.html' ? ' class="on" aria-current="page"' : '') + '>' + ico('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>') + 'Accueil</a>' +
+      '<button type="button" data-t="s">' + ico('<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>') + 'Rechercher</button>' +
+      '<button type="button" data-t="f">' + ico('<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>') + 'Mes pages</button>' +
+      '<button type="button" data-t="m">' + ico('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>') + 'Menu</button>';
+    t.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.t === 's') { if (window.mtsSearch) window.mtsSearch(); else { var sb = document.getElementById('srch-btn'); if (sb) sb.click(); } }
+      else if (b.dataset.t === 'f') openPan();
+      else if (b.dataset.t === 'm') { var bg = document.querySelector('header .burger'); if (bg) { window.scrollTo({ top: 0 }); bg.click(); } else location.href = base + 'plan-du-site.html'; }
+    });
+    document.body.appendChild(t);
+  }
+
+  /* ---------- Repères hors connexion ---------- */
+  function offline() {
+    var d = document.getElementById('mts-offline');
+    if (!d) { d = document.createElement('div'); d.id = 'mts-offline'; d.setAttribute('role', 'status'); d.hidden = true; d.textContent = 'Hors connexion : les pages déjà enregistrées restent disponibles.'; document.body.appendChild(d); }
+    d.hidden = navigator.onLine !== false;
+  }
+  function planMarks() {
+    if (key !== 'plan-du-site.html' || !('caches' in window) || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+    var links = [].slice.call(document.querySelectorAll('main a[href]')).filter(function (a) { return a.origin === location.origin && /\.html$|\/$/.test(a.pathname); });
+    var any = 0, n = links.length; if (!n) return;
+    links.forEach(function (a) {
+      caches.match(a.href.split('#')[0], { ignoreSearch: true }).then(function (r) {
+        if (r) { a.classList.add('mts-off-ok'); a.title = 'Disponible hors connexion sur cet appareil'; any++; }
+        if (--n === 0 && any) {
+          var h = document.querySelector('main h1');
+          if (h && !document.querySelector('.mts-off-legend')) { var p = document.createElement('p'); p.className = 'mts-off-legend'; p.innerHTML = '<span style="color:#1f7a3d;font-weight:700">✓</span> = page disponible hors connexion sur cet appareil.'; var hd = h.closest('.theme-head') || h.parentNode; hd.appendChild(p); }
+        }
+      });
+    });
+  }
+
+  function init() { pn(); tabs(); offline(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('load', function () { favUi(); setTimeout(planMarks, 300); });
+  window.addEventListener('online', offline); window.addEventListener('offline', offline);
+})();
+/* fin navigation+ */
+
+/* MonTirSportif – application installable et fonctionnement hors connexion (voir sw.js) + bouton « Installer » */
+(function () {
+  var s = document.currentScript;
+  var base = s && s.src ? s.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
+  if ('serviceWorker' in navigator && base && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+    });
+  }
+
+  var GUIDE = 'https://pistol.montirsportif.com/installer-appli.html';
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  /* Dans une appli installée : les liens vers un AUTRE site MonTirSportif s'ouvrent toujours dans le navigateur,
+     pour garder l'appli intacte et avoir un comportement prévisible. */
+  if (standalone) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.hostname || '';
+      if (h !== location.hostname && /(^|\.)montirsportif\.(com|fr)$/i.test(h)) {
+        a.target = '_blank'; a.rel = 'noopener';
+      }
+    }, true);
+    return;
+  }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var evt = null;
+
+  if (!document.getElementById('mts-inst-css')) {
+    var st = document.createElement('style'); st.id = 'mts-inst-css';
+    st.textContent =
+      '.inst-btn{display:inline-flex;align-items:center;gap:.35rem;flex:none;margin-left:auto;border:1px solid var(--acc,#e0601f);background:var(--acc,#e0601f);color:#fff;border-radius:99px;height:38px;padding:0 .8rem;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}' +
+      '.inst-btn[hidden]{display:none}.inst-btn:hover{filter:brightness(.92)}.inst-btn svg{width:1.05rem;height:1.05rem}' +
+      '.inst-btn:not([hidden])+.big-btn{margin-left:.4rem}' +
+      '@media(max-width:1240px){.inst-btn span{display:none}.inst-btn{padding:0;width:38px;justify-content:center}}' +
+      'header.mts-compact .inst-btn span,header.mts-compact .big-btn span,header.mts-compact .srch-btn span{display:none}header.mts-compact .inst-btn{padding:0;width:38px;justify-content:center}header.mts-compact .srch-btn{padding:.45rem}' +
+      'html.mts-big header .inst-btn{height:46px;font-size:1rem}' +
+      '#mts-inst-aide{position:fixed;inset:0;z-index:9999;background:rgba(15,20,28,.55);display:flex;align-items:flex-end;justify-content:center;padding:1rem}' +
+      '#mts-inst-aide[hidden]{display:none}' +
+      '#mts-inst-aide .ia-box{position:relative;background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:16px;max-width:26rem;width:100%;padding:1.3rem 1.3rem 1rem;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:1rem;line-height:1.5}' +
+      '#mts-inst-aide h2{font-size:1.25rem;margin:0 2rem .7rem 0}#mts-inst-aide ol{margin:0 0 .6rem;padding-left:1.3rem}#mts-inst-aide li{margin-bottom:.5rem}' +
+      '#mts-inst-aide .ia-n{margin:.3rem 0 0;font-size:.9rem;color:var(--mut,#5a6676)}#mts-inst-aide .ia-n a{color:var(--acc,#e0601f)}' +
+      '#mts-inst-aide .ia-x{position:absolute;top:.5rem;right:.6rem;border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:inherit}' +
+      '@media print{.inst-btn,#mts-inst-aide{display:none!important}}';
+    document.head.appendChild(st);
+  }
+
+  /* Sur iPhone/iPad, Safari ne permet pas l'installation en un clic : on explique les étapes sur place, pour CE site */
+  function aide() {
+    var old = document.getElementById('mts-inst-aide'); if (old) { old.hidden = false; return; }
+    var m = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    var nom = m ? m.content : 'MonTirSportif';
+    var share = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager" style="vertical-align:-4px"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>';
+    var d = document.createElement('div'); d.id = 'mts-inst-aide';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'mts-inst-t');
+    d.innerHTML = '<div class="ia-box"><button type="button" class="ia-x" aria-label="Fermer">×</button>' +
+      '<h2 id="mts-inst-t">Installer l’appli ' + nom + '</h2>' +
+      '<ol><li>Touchez le bouton <b>Partager</b> ' + share + ' de Safari (en bas de l’écran sur iPhone, en haut sur iPad).</li>' +
+      '<li>Faites défiler et touchez <b>Sur l’écran d’accueil</b>.</li>' +
+      '<li>Touchez <b>Ajouter</b> : l’icône <b>' + nom + '</b> apparaît sur votre écran d’accueil.</li></ol>' +
+      '<p class="ia-n">Pas de bouton Partager ? Ouvrez cette page dans Safari.</p>' +
+      '<p class="ia-n"><a href="' + GUIDE + '#iphone" target="_blank" rel="noopener">Mode d’emploi complet ↗</a></p></div>';
+    function close() { d.hidden = true; }
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.ia-x')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.body.appendChild(d);
+    d.querySelector('.ia-x').focus();
+  }
+
+  var b = null;
+  /* Si le menu du haut déborde (écran d'ordinateur), on ne garde que les icônes des boutons de droite */
+  function fit() {
+    var h = document.querySelector('header'), n = document.getElementById('nav'); if (!h || !n) return;
+    h.classList.remove('mts-compact');
+    if (n.scrollWidth > n.clientWidth + 1) h.classList.add('mts-compact');
+  }
+  window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function show() { if (b) b.hidden = !(evt || ios); fit(); }
+  function btn() {
+    var bar = document.querySelector('header .bar');
+    if (!bar || bar.querySelector('.inst-btn')) return;
+    b = document.createElement('button'); b.type = 'button'; b.className = 'inst-btn'; b.hidden = true;
+    b.title = 'Installer ce site comme une appli sur votre appareil (utilisable même sans réseau)';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Installer l’appli</span>';
+    b.setAttribute('aria-label', 'Installer l’appli');
+    b.addEventListener('click', function () {
+      if (evt) {
+        evt.prompt();
+        evt.userChoice.then(function (c) { if (c.outcome === 'accepted') b.hidden = true; evt = null; show(); });
+      } else {
+        aide();
+      }
+    });
+    bar.insertBefore(b, bar.querySelector('.big-btn') || bar.querySelector('.burger') || bar.querySelector('.srch-btn') || null);
+    show();
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; show(); });
+  window.addEventListener('appinstalled', function () { evt = null; if (b) b.hidden = true; });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', btn); else btn();
+})();

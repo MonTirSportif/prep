@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prep.montirsportif.com/sitemap.xml
+Sitemap: https://prep.montirsportif.com/sitemap-index.xml
