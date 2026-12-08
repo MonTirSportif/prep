@@ -22,7 +22,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  var LOCAL = ["404.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "preparation-tactique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html"];
+  var LOCAL = ["404.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "approfondir-position.html", "approfondir-visee.html", "approfondir-lacher.html", "approfondir-sequence.html", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "preparation-tactique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html"];
   function rel(p) { var pg = p.split('#')[0]; return /^(img|js|css|fonts|docs)\//.test(pg) ? root + p : (pg === '' || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + p; }
 
   var P = {
@@ -48,6 +48,10 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'preparation-tactique.html': ['Préparation tactique', 'index.html'],
     'planification-saison.html': ['Planifier sa saison', 'preparation-tactique.html'],
     'preparation-technique-approfondir.html': ['Approfondir', 'preparation-technique.html'],
+    'approfondir-position.html': ["La position et la prise en main", 'preparation-technique-approfondir.html'],
+    'approfondir-visee.html': ["La visée", 'preparation-technique-approfondir.html'],
+    'approfondir-lacher.html': ["Le lâcher", 'preparation-technique-approfondir.html'],
+    'approfondir-sequence.html': ["La tenue, la séquence et la vitesse", 'preparation-technique-approfondir.html'],
     'scatt.html': ['SCATT', 'preparation-technique.html'],
     'le-lacher.html': ['Le lâcher', 'preparation-technique.html'],
     'progression-pedagogique.html': ['La progression pédagogique', 'preparation-technique.html'],
@@ -76,6 +80,10 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'preparation-tactique.html': ['Tactical preparation', 'index.html'],
     'planification-saison.html': ['Planning your season', 'preparation-tactique.html'],
     'preparation-technique-approfondir.html': ['Going further', 'preparation-technique.html'],
+    'approfondir-position.html': ["Stance and grip", 'preparation-technique-approfondir.html'],
+    'approfondir-visee.html': ["Aiming", 'preparation-technique-approfondir.html'],
+    'approfondir-lacher.html': ["The trigger release", 'preparation-technique-approfondir.html'],
+    'approfondir-sequence.html': ["Follow-through, sequence and rapid fire", 'preparation-technique-approfondir.html'],
     'scatt.html': ['SCATT', 'preparation-technique.html'],
     'le-lacher.html': ['The trigger release', 'preparation-technique.html'],
     'progression-pedagogique.html': ['The teaching progression', 'preparation-technique.html'],
