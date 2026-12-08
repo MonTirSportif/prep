@@ -22,7 +22,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  var LOCAL = ["404.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "preparation-tactique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html"];
+  var LOCAL = ["404.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "preparation-tactique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html"];
   function rel(p) { var pg = p.split('#')[0]; return /^(img|js|css|fonts|docs)\//.test(pg) ? root + p : (pg === '' || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + p; }
 
   var P = {
@@ -31,6 +31,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
     compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
     play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>'
   };
   function ico(k) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + P[k] + '</svg>'; }
@@ -61,6 +62,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'dopage.html': ['Le dopage', 'preparation-physique.html'],
     'tir-et-sante.html': ['Tir et santé', 'preparation-physique.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
+    'liens-utiles.html': ['Liens utiles', 'index.html'],
     'c-est-nouveau.html': ["C'est nouveau", 'index.html']
   };
   if (EN) T = {
@@ -88,6 +90,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'dopage.html': ['Doping', 'preparation-physique.html'],
     'tir-et-sante.html': ['Shooting and health', 'preparation-physique.html'],
     'plan-du-site.html': ['Site map', 'index.html'],
+    'liens-utiles.html': ['Useful links', 'index.html'],
     'c-est-nouveau.html': ["What's new", 'index.html']
   };
   if (window.MTS_ES && window.MTS_ESD) for (var _k in T) if (T[_k] && T[_k][0]) T[_k][0] = window.MTS_ESD(T[_k][0]);
@@ -191,6 +194,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     var rp = add('https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : ''), MTS_L('Le site Pistolet ↗', 'The Pistol site ↗')); rp.target = '_blank'; rp.rel = 'noopener';
     h(MTS_L('Se repérer', 'Find your way'));
     add(rel('plan-du-site.html'), ico('map') + MTS_L('Plan du site', 'Site map'));
+    add(rel('liens-utiles.html'), ico('link') + MTS_L('Liens utiles', 'Useful links'));
     add('https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + 'videotheque.html', ico('play') + MTS_L('La vidéothèque', 'Video library'));
     h(MTS_L('Aussi chez MonTirSportif', 'Also at MonTirSportif'));
     var rc = add('https://rifle.montirsportif.com/' + (EN ? MTS_XD('rifle') : ''), MTS_L('Le site Carabine ↗', 'The Rifle site ↗')); rc.target = '_blank'; rc.rel = 'noopener';
@@ -382,7 +386,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     var dd = document.createElement('span'); dd.className = 'site-dd';
     var id = 'site-dd-list';
     var h = '<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="' + MTS_L('Changer de site MonTirSportif', 'Switch MonTirSportif site') + '">' +
-      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + (window.MTS_PT ? 'Site ' + c[1] : window.MTS_IT ? 'Sito ' + c[1] : MTS_L('Site ' + c[1], c[1] + ' site')) + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="' + MTS_L('Les sites MonTirSportif', 'The MonTirSportif sites') + '">';
+      '<img class="sw-ico" src="' + base + 'img/' + c[3] + '" alt="">' + (window.MTS_PT ? 'Site ' + c[1] : window.MTS_IT ? 'Sito ' + c[1] : window.MTS_ES ? 'Sitio ' + c[1] : window.MTS_DE ? 'Website ' + c[1] : MTS_L('Site ' + c[1], c[1] + ' site')) + '<span class="caret" aria-hidden="true">▾</span></button><ul id="' + id + '" hidden aria-label="' + MTS_L('Les sites MonTirSportif', 'The MonTirSportif sites') + '">';
     S.forEach(function (s) {
       var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
