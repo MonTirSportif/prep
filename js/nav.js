@@ -22,7 +22,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  var LOCAL = ["404.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "approfondir-position.html", "approfondir-visee.html", "approfondir-lacher.html", "approfondir-sequence.html", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "preparation-tactique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html"];
+  var LOCAL = ["404.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "approfondir-position.html", "approfondir-visee.html", "approfondir-lacher.html", "approfondir-sequence.html", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "preparation-tactique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
   function rel(p) { var pg = p.split('#')[0]; return /^(img|js|css|fonts|docs)\//.test(pg) ? root + p : (pg === '' || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + p; }
 
   var P = {
@@ -38,6 +38,11 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
 
   /* ---------- Arborescence : page -> [libellé court, parent] ---------- */
   var T = {
+    'mental-comprendre.html': ['Comprendre le mental', 'preparation-mentale.html'],
+    'mental-outils.html': ['Les outils du mental', 'preparation-mentale.html'],
+    'mental-pensees.html': ['Pensées et émotions', 'preparation-mentale.html'],
+    'mental-motivation.html': ['Motivation et flow', 'preparation-mentale.html'],
+    'mental-regards.html': ['Regards et témoignages', 'preparation-mentale.html'],
     'index.html': ['Accueil', null],
     'la-stabilite.html': ['La stabilité', 'preparation-technique.html'],
     'preparation-technique.html': ['Préparation technique', 'index.html'],
@@ -70,6 +75,11 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'c-est-nouveau.html': ["C'est nouveau", 'index.html']
   };
   if (EN) T = {
+    'mental-comprendre.html': ['Understanding the mind', 'preparation-mentale.html'],
+    'mental-outils.html': ['Mental tools', 'preparation-mentale.html'],
+    'mental-pensees.html': ['Thoughts and emotions', 'preparation-mentale.html'],
+    'mental-motivation.html': ['Motivation and flow', 'preparation-mentale.html'],
+    'mental-regards.html': ['Perspectives and testimonies', 'preparation-mentale.html'],
     'index.html': ['Home', null],
     'la-stabilite.html': ['Stability', 'preparation-technique.html'],
     'preparation-technique.html': ['Technical preparation', 'index.html'],
