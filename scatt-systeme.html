@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le SCATT et sa configuration – SCATT : présentation – MonTirSportif</title>
+<meta name="description" content="Cadre général de l’analyse du tir, Le SCATT et les systèmes d’analyse instrumentée, Calibration et configuration du logiciel">
+<link rel="canonical" href="https://prep.montirsportif.com/scatt-systeme.html">
+<link rel="alternate" hreflang="fr" href="https://prep.montirsportif.com/scatt-systeme.html">
+<link rel="alternate" hreflang="en" href="https://prep.montirsportif.com/en/scatt-systeme.html"><link href="https://prep.montirsportif.com/es/scatt-systeme.html" hreflang="es" rel="alternate"/><link href="https://prep.montirsportif.com/it/scatt-systeme.html" hreflang="it" rel="alternate"/>
+<link href="https://prep.montirsportif.com/de/scatt-systeme.html" hreflang="de" rel="alternate"/><link href="https://prep.montirsportif.com/pt/scatt-systeme.html" hreflang="pt" rel="alternate"/><link rel="alternate" hreflang="x-default" href="https://prep.montirsportif.com/scatt-systeme.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonTirSportif">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le SCATT et sa configuration – SCATT : présentation – MonTirSportif">
+<meta property="og:description" content="Cadre général de l’analyse du tir, Le SCATT et les systèmes d’analyse instrumentée, Calibration et configuration du logiciel">
+<meta property="og:url" content="https://prep.montirsportif.com/scatt-systeme.html">
+<meta property="og:image" content="https://prep.montirsportif.com/img/partage/scatt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le SCATT et sa configuration – SCATT : présentation – MonTirSportif">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Prépa">
+<meta name="theme-color" content="#e9ecf0">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon-v2.png">
+<link rel="stylesheet" href="css/site.css?v=20261124b">
+<script src="js/routes.js" data-base=""></script>
+
+
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://prep.montirsportif.com/img/partage/scatt.jpg">
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MonTirSportif – Préparation du tireur", "item": "https://prep.montirsportif.com/"}, {"@type": "ListItem", "position": 2, "name": "Préparation technique", "item": "https://prep.montirsportif.com/preparation-technique.html"}, {"@type": "ListItem", "position": 3, "name": "SCATT", "item": "https://prep.montirsportif.com/scatt.html"}, {"@type": "ListItem", "position": 4, "name": "SCATT : présentation", "item": "https://prep.montirsportif.com/scatt-presentation.html"}, {"@type": "ListItem", "position": 5, "name": "Le SCATT et sa configuration", "item": "https://prep.montirsportif.com/scatt-systeme.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Le SCATT et sa configuration", "description": "Cadre général de l’analyse du tir, Le SCATT et les systèmes d’analyse instrumentée, Calibration et configuration du logiciel", "inLanguage": "fr-FR", "mainEntityOfPage": "https://prep.montirsportif.com/scatt-systeme.html", "url": "https://prep.montirsportif.com/scatt-systeme.html", "image": "https://prep.montirsportif.com/img/partage/scatt.jpg", "dateModified": "2026-11-23", "author": {"@type": "Organization", "name": "MonTirSportif", "url": "https://www.montirsportif.com/"}, "publisher": {"@type": "Organization", "name": "MonTirSportif", "url": "https://www.montirsportif.com/", "logo": {"@type": "ImageObject", "url": "https://pistol.montirsportif.com/img/logo.png"}}}</script>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="index.html" aria-label="MonTirSportif Préparation du tireur — accueil"><img src="img/logo.png" alt="MonTirSportif"></a>
+<nav id="nav"><a data-v="accueil" href="index.html" data-c="#e5473d">Accueil</a><a data-v="technique" href="preparation-technique.html" data-c="#e0601f">Technique</a><a data-v="mental" href="preparation-mentale.html" data-c="#7656d6">Mental</a><a data-v="materiel" href="preparation-materielle.html" data-c="#12938a">Matériel</a><a data-v="physique" href="preparation-physique.html" data-c="#3d8f2a">Physique</a><a data-v="tactique" href="preparation-tactique.html" data-c="#8a5f00">Tactique</a><a data-v="outils" href="https://pistol.montirsportif.com/outils.html" data-c="#44546a">Mes outils</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Rechercher dans le site" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Rechercher</span></button></div></header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main class="view" id="scatt-presentation" style="--acc:#e0601f"><div class="theme-head"><a class="back" href="scatt-presentation.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button><div class="kicker">SCATT : présentation · 1 sur 4</div><h1>Le SCATT et sa configuration</h1><p class="lead">Cadre général de l’analyse du tir, Le SCATT et les systèmes d’analyse instrumentée, Calibration et configuration du logiciel</p><nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#sp-1">Cadre général de l’analyse du tir</a></li><li><a href="#sp-2">Le SCATT et les systèmes d’analyse instrumentée</a></li><li><a href="#sp-3">Calibration et configuration du logiciel</a></li></ul></nav></div><section class="first" id="sp-1"><div class="kicker">SCATT · Présentation</div><h2>1. Cadre général de l’analyse du tir</h2>
+<p>L’analyse du tir sportif à la carabine ou au pistolet ne peut se réduire à la lecture du score. Celui-ci indique le résultat obtenu, mais ne décrit pas à lui seul la qualité du mouvement, la régularité de l’exécution ni le potentiel révélé par la visée. Un résultat ponctuel dépend des circonstances du tir et peut ne pas représenter le niveau habituel du pratiquant. Lorsqu’un tireur ne dispute que deux ou trois compétitions, soit parfois cinq ou six matchs dans l’année, l’échantillon de résultats demeure trop limité pour autoriser une évaluation fiable. Un score isolé, même faible, survenu au cours d’un match globalement satisfaisant ne suffit donc pas à conclure à un niveau faible.</p>
+<p>L’évaluation gagne à associer les résultats en cible à l’observation de l’entraînement, de la position, des appuis, de l’entrée en cible, de la stabilité de la visée, de la préparation du lâcher et de la continuité du geste après le départ du coup. Elle peut également prendre en compte la coordination, la vitesse de déplacement, la surface parcourue par la visée et la reproductibilité des séquences. La distinction entre résultat ponctuel, compétence technique et potentiel à long terme est fondamentale : ces dimensions sont liées, mais ne sont pas interchangeables.</p>
+<p>Le tir relève simultanément de la stabilité, de la construction du geste et de la coordination. Il ne consiste pas à maintenir une immobilité absolue : le tireur organise une séquence motrice, contrôle l’arme et coordonne les actions nécessaires au lâcher. La qualité de l’exécution dépend ainsi de l’ensemble du système formé par le tireur, ses appuis, sa posture et son arme.</p>
+</section>
+<section id="sp-2"><div class="kicker">SCATT · Présentation</div><h2>2. Le SCATT et les systèmes d’analyse instrumentée</h2>
+<h3 id="sp-2-1">2.1. Principe et fonctions</h3>
+<p>Le SCATT est un dispositif optoélectronique d’entraînement et d’analyse. Un capteur fixé à l’arme enregistre son orientation par rapport à une cible dédiée, et le logiciel représente le déplacement de la visée sous la forme de tracés et d’indicateurs numériques. L’enregistrement permet d’étudier les mouvements précédant le départ du coup, la phase terminale du lâcher et, selon le dispositif et le réglage, le comportement observé après celui-ci.</p>
+<p>Le système fournit notamment des informations sur :</p>
+<ul class="check">
+<li>la trajectoire d’approche et l’entrée en cible ;</li>
+<li>la vitesse de déplacement de la visée ;</li>
+<li>la surface couverte par le mouvement ;</li>
+<li>la stabilité de la visée dans la zone de tenue ;</li>
+<li>la régularité et la reproductibilité des séquences ;</li>
+<li>le comportement du mouvement autour du départ du coup ;</li>
+<li>le potentiel associé à la trace par rapport aux zones de score ;</li>
+<li>l’effet éventuel d’un changement de matériel, de réglage ou de geste.</li>
+</ul>
+<p>Le dispositif peut ainsi remplir plusieurs fonctions complémentaires. Il constitue un outil pédagogique, en rendant visibles des caractéristiques du geste parfois difficiles à percevoir ; un outil d’analyse, en décrivant le mouvement selon des dimensions temporelles et spatiales ; un support de dialogue entre le tireur et l’encadrement ; un moyen de comparer des séquences ; et, dans certaines situations, un outil de vérification du matériel ou des conditions extérieures.</p>
+<p>L’instrumentation ne remplace toutefois ni l’observation directe ni l’interprétation technique. Le SCATT décrit principalement le déplacement de la visée sur la cible. Il ne mesure pas à lui seul l’équilibre postural général, les mouvements corporels qui ne se répercutent pas sur l’orientation du canon, ni l’ensemble des causes possibles d’un résultat. L’analyse des données doit donc être rapprochée de l’observation de la posture, des appuis et du geste.</p>
+<h3 id="sp-2-2">2.2. Différences entre versions, coûts et masse</h3>
+<p>Des versions filaires et sans fil existent. Le coût d’un SCATT est estimé, selon les indications disponibles, entre environ 1 700 et 2 000 euros ; une autre estimation donne un coût de l’ordre de 2 000 euros. Les montants peuvent varier selon le modèle, la configuration, la disponibilité de la production et la conjoncture. D’autres simulateurs de tir existent, parfois à des prix plus élevés.</p>
+<p>Le Mantis est cité comme une solution moins coûteuse, autour de 250 à 300 euros, mais son fonctionnement et ses caractéristiques diffèrent de ceux du SCATT. Il est également utilisé par des tireurs pratiquant le tir à longue distance ou de gros calibre. Aucune conclusion générale de supériorité entre ces appareils ne peut être tirée des éléments disponibles.</p>
+<p>La masse de l’équipement doit être prise en compte, puisqu’un appareil fixé à l’arme agit comme un contrepoids et peut modifier l’équilibre, la tenue et les mouvements observés. Des indications de masse d’environ 124 à 125 grammes sont rapportées pour une configuration ; d’autres mentions donnent 35 grammes et 70 grammes, sans que la correspondance exacte entre les valeurs, les éléments ou les appareils soit établie [correspondance incertaine]. Une différence qui paraît faible peut néanmoins influencer les bougés, les tremblements ou les prises d’opposition. Lorsque cela est possible, une masse équivalente peut être retirée d’un autre endroit de l’arme afin de limiter l’effet du dispositif sur l’équilibre. La comparaison entre deux situations doit alors tenir compte de la configuration réellement utilisée.</p>
+<h3 id="sp-2-3">2.3. Installation, connectique et précautions</h3>
+<p>Une installation soignée est nécessaire au pas de tir. Les câbles du dispositif doivent être disposés de manière à éviter les contraintes mécaniques et les perturbations éventuelles. Le passage de câbles à proximité de câbles électriques de forte section est signalé comme pouvant affecter le fonctionnement ou la transmission des données. Une connexion filaire offre une liaison stable, mais peut gêner l’organisation du poste ; une connexion sans fil, notamment par Wi-Fi, supprime cette contrainte mécanique et facilite l’aménagement de l’espace.</p>
+<p>L’autonomie de la batterie peut susciter des interrogations lors de séances prolongées. Les difficultés rapportées concernent toutefois davantage l’ordinateur relié au dispositif que le capteur lui-même : l’ordinateur peut constituer le facteur limitant de l’installation, y compris dans une configuration sans fil. Les données concernant l’installation sur un stand dans des conditions météorologiques difficiles sont [incertaines].</p>
+<p>Le matériel doit également être correctement calibré. Une calibration inadéquate peut faire apparaître des valeurs faibles ou un décalage qui ne provient ni du tireur ni de l’arme. Il faut donc distinguer un problème de mesure d’une erreur technique ou d’un défaut mécanique.</p>
+</section>
+<section id="sp-3"><div class="kicker">SCATT · Présentation</div><h2>3. Calibration et configuration du logiciel</h2>
+<h3 id="sp-3-1">3.1. Procédure de calibration</h3>
+<p>La procédure décrite consiste à allumer le dispositif, à activer la fonction de calibration, puis à effectuer un tir afin que le système enregistre l’impact et affiche les informations correspondantes. Si le point enregistré apparaît décalé par rapport à l’impact réel — par exemple à gauche ou à droite —, une correction peut être nécessaire au moyen de la commande prévue à cet effet.</p>
+<p>Deux étapes sont distinguées dans une description de la procédure : un premier calibrage mécanique ou optique, qui aligne le capteur sur la cible et permet la reconnaissance des coordonnées, puis un second recalage de l’impact moyen par rapport au centre réel de la cible. La description précise de certaines étapes est [incertaine].</p>
+<p>La calibration doit être distinguée du réglage mécanique de l’arme et des organes de visée. Les différences observées peuvent découler d’un mauvais étalonnage, d’un changement de position ou d’une évolution du tireur au cours de la séance. Elles ne prouvent pas nécessairement que la carabine est mal réglée.</p>
+<h3 id="sp-3-2">3.2. Choix des indicateurs et des fenêtres temporelles</h3>
+<p>Le logiciel permet de sélectionner les colonnes affichées, les couleurs utilisées et les phases de la séquence analysées. Les couleurs citées comprennent notamment le vert, le jaune, le bleu, le rouge et le violet. La durée d’observation peut être adaptée : l’analyse peut, par exemple, porter sur les deux ou les trois dernières secondes, ou sur une fenêtre plus étendue.</p>
+<p>Les réglages doivent être harmonisés lorsque les données de plusieurs tireurs ou de plusieurs séances sont comparées. Des configurations différentes peuvent rendre les résultats difficilement comparables. Les modes d’entraînement, d’essai et de match ne donnent pas nécessairement accès aux mêmes fonctions ; le mode sélectionné doit donc correspondre à l’objectif de l’analyse.</p>
+<p>Un paramètre appelé « coefficient de difficulté », également désigné comme coefficient de dispersion, agit sur l’exigence de l’exercice et sur les valeurs affichées dans les colonnes. Des réglages d’origine sont donnés à titre de repères : environ 35 à 10 mètres et 55 à 50 mètres. Une autre indication évoque des valeurs standard autour de 54 ou 55. Ces valeurs sont à interpréter selon la configuration concernée. La diminution du coefficient peut faciliter la réussite d’un débutant ; il peut ensuite être augmenté progressivement afin de rendre l’exercice plus exigeant.</p>
+</section>
+<div class="nextnav"><a href="scatt-presentation.html"><small>← Retour au sommaire</small><b>SCATT : présentation</b></a><a class="r" href="scatt-traces.html"><small>Partie suivante →</small><b>Lire les tracés</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://prep.montirsportif.com/scatt-systeme.html</p></main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+  <img class="footlogo" src="img/logo.png" alt="MonTirSportif">
+  <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
+  <p class="foot-links"><a href="index.html">Accueil Préparation</a> · <a href="plan-du-site.html">Plan du site</a> · <a href="liens-utiles.html">Liens utiles</a> · <a href="c-est-nouveau.html">C'est nouveau</a> · <a href="https://pistol.montirsportif.com/">Site Pistolet</a> · <a href="https://pistol.montirsportif.com/a-propos.html">À propos</a> · <a href="https://pistol.montirsportif.com/questions-frequentes.html">Questions fréquentes</a> · <a href="https://pistol.montirsportif.com/videotheque.html">Vidéothèque</a></p>
+<div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+<script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
+</footer>
+
+<script>
+  function openTab(id){
+    var panel=document.getElementById(id); if(!panel) return;
+    var sec=panel.closest('section');
+    sec.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on', x.dataset.p===id)});
+    sec.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('on', x===panel)});
+  }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ openTab(b.dataset.p); }); });
+  document.querySelectorAll('[data-go]').forEach(function(a){ a.addEventListener('click',function(){ openTab(a.dataset.go); }); });
+
+  /* Navigation entre les thèmes */
+  var navLinks=[].slice.call(document.querySelectorAll('#nav a'));
+  function route(){
+    var fv=document.querySelector('.view');var h=(location.hash||'').slice(1)||(fv&&fv.id)||'accueil';
+    var el=null; try{ el=document.getElementById(h); }catch(e){}
+    if(!el) el=document.querySelector('.view');
+    var view=el.classList.contains('view')?el:el.closest('.view');
+    if(!view){ view=document.querySelector('.view'); el=view; }
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v===view); });
+    navLinks.forEach(function(a){
+      var parent={'scatt-presentation':'technique','la-stabilite':'technique','dopage':'physique','scatt':'technique','sentrainer':'technique','cibles':'materiel','cible-electronique':'materiel','autres-disciplines':'epreuves','plan':'a-propos','entraineurs':'infos'};
+      var on=a.dataset.v===(parent[view.id]||view.id); a.classList.toggle('on',on);
+      if(on){ document.getElementById('nav').style.setProperty('--navc',a.dataset.c);
+        var n=document.getElementById('nav'); var x=a.offsetLeft-n.offsetLeft; if(x<n.scrollLeft||x+a.offsetWidth>n.scrollLeft+n.clientWidth) n.scrollLeft=a.offsetLeft-n.offsetLeft-20; }
+    });
+    if(el===view){ window.scrollTo({top:0,left:0,behavior:'instant'}); }
+    else { var p=el.closest('.panel'); if(p && !p.classList.contains('on')) openTab(p.id);
+           setTimeout(function(){ el.scrollIntoView({behavior:'auto',block:'start'}); },0); }
+  }
+  (function(){var _r=route;route=function(){_r();var v=document.querySelector('.view.on');var cols={technique:'#e0601f',mental:'#7656d6',materiel:'#12938a',physique:'#3d8f2a',tactique:'#8a5f00',dopage:'#3d8f2a',scatt:'#e0601f',sentrainer:'#e0601f',cibles:'#12938a','cible-electronique':'#12938a'};
+    var bt=document.getElementById('prep-btn');if(!bt||!v)return;var t=cols[v.id];bt.classList.toggle('on',!!t);if(t){document.getElementById('nav').style.setProperty('--navc',t);navLinks.forEach(function(a){a.classList.remove('on');});}};})();
+  window.addEventListener('hashchange',route);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a) return;
+    if(a.getAttribute('href')===location.hash){ e.preventDefault(); route(); }
+  });
+  route();
+
+  /* Bilan */
+  var labels={
+    position:['La position','trouver votre point naturel, sans forcer avec le bras','#position'],
+    prise:['La prise en main','une pression modérée et identique','#prise'],
+    visee:['La visée','la netteté sur le guidon, pas sur la cible','#visee'],
+    respiration:['La respiration','des visées plus courtes, dans une pause calme','#respiration'],
+    lacher:['Le lâcher','une pression continue, sans coup de doigt','#lacher'],
+    routine:['La routine','la même séquence à chaque coup','#routine'],
+    mental:['La préparation mentale','penser au geste, pas au score','#mental'],
+    reglages:['Le réglage de l’arme','centrer son groupement avec le cran de mire','#reglages'],
+    physique:['La préparation physique','renforcer la tenue et l’endurance du bras','#physique'],
+    tactique:['La préparation tactique','gérer son temps et ses émotions en match','#tactique']
+  };
+  var order=['position','prise','visee','respiration','lacher','routine','mental','reglages','physique','tactique'];
+  document.querySelectorAll('#bilan input').forEach(function(c){
+    c.addEventListener('change',function(){
+      var on={}; document.querySelectorAll('#bilan input:checked').forEach(function(x){on[x.dataset.s]=1});
+      var keys=order.filter(function(k){return on[k]});
+      var box=document.getElementById('reco');
+      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Cochez une ou plusieurs cases : les rubriques à travailler en priorité s’afficheront ici.</p>'; return; }
+      box.innerHTML='<p>Travaillez dans cet ordre :</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
+    });
+  });
+
+  /* FAQ */
+  (function(){
+    var cat='all', q=document.getElementById('faq-search'); if(!q) return;
+    function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+    function apply(){
+      var term=norm(q.value.trim()), any=false;
+      document.querySelectorAll('.faq-group').forEach(function(g){
+        var vis=0, okcat=(cat==='all'||g.dataset.cat===cat);
+        g.querySelectorAll('.faq-item').forEach(function(it){
+          var ok=okcat && (!term || norm(it.textContent).indexOf(term)>=0);
+          it.style.display=ok?'':'none'; if(ok){vis++; if(term) it.open=true;}
+        });
+        g.style.display=vis?'':'none'; if(vis) any=true;
+      });
+      document.getElementById('faq-empty').style.display=any?'none':'block';
+    }
+    q.addEventListener('input',apply);
+    document.querySelectorAll('.faq-cats button').forEach(function(b){
+      b.addEventListener('click',function(){ cat=b.dataset.cat;
+        document.querySelectorAll('.faq-cats button').forEach(function(x){x.classList.toggle('on',x===b)}); apply(); });
+    });
+  })();
+
+  /* Plan de match */
+  var btn=document.getElementById('copyplan');
+  if(btn) btn.addEventListener('click',function(){
+    var t='MON PLAN DE MATCH\n'; document.querySelectorAll('#planform label').forEach(function(l){
+      var f=l.querySelector('input,textarea'); if(f) t+='\n'+l.firstChild.textContent.trim()+' : '+(f.value.trim()||'—');
+    });
+    var msg=document.getElementById('copied');
+    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copié !';},function(){msg.textContent='Copie impossible ici : sélectionnez le texte à la main.';}); }
+    catch(e){ msg.textContent='Copie impossible ici : sélectionnez le texte à la main.'; }
+  });
+</script>
+<script>(function(){var n=0;window.addEventListener("hashchange",function(){n++;});
+document.addEventListener("click",function(e){var a=e.target.closest("a.back");if(!a)return;
+if(n>0){e.preventDefault();history.back();return;}
+try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
+
+<script src="js/share.js?v=20261207pt"></script>
+<script src="js/nav.js?v=20261208sp"></script>
+<script src="js/search.js?v=20261207pt" data-base=""></script>
+<script src="js/listen.js?v=20261207pt"></script>
+</body>
+</html>
