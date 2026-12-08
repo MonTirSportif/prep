@@ -22,7 +22,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  var LOCAL = ["404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "approfondir-position.html", "approfondir-visee.html", "approfondir-lacher.html", "approfondir-sequence.html", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "ma-cible-electronique.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
+  var LOCAL = ["404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "approfondir-position.html", "approfondir-visee.html", "approfondir-lacher.html", "approfondir-sequence.html", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique-approfondir.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
   function rel(p) { var pg = p.split('#')[0]; return /^(img|js|css|fonts|docs)\//.test(pg) ? root + p : (pg === '' || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + p; }
 
   var P = {
@@ -82,7 +82,6 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     's-entrainer.html': ["S'entraîner", 'preparation-technique.html'],
     'journal-main-gauche.html': ['Changer de main', 'preparation-technique.html'],
     'imprimer-ses-cibles.html': ['Imprimer ses cibles', 'preparation-materielle.html'],
-    'ma-cible-electronique.html': ['Ma cible électronique SQ Air', 'preparation-materielle.html'],
     'dopage.html': ['Le dopage', 'preparation-physique.html'],
     'tir-et-sante.html': ['Tir et santé', 'preparation-physique.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
@@ -134,7 +133,6 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     's-entrainer.html': ['Training', 'preparation-technique.html'],
     'journal-main-gauche.html': ['Switching hands', 'preparation-technique.html'],
     'imprimer-ses-cibles.html': ['Printing your targets', 'preparation-materielle.html'],
-    'ma-cible-electronique.html': ['My SQ Air electronic target', 'preparation-materielle.html'],
     'dopage.html': ['Doping', 'preparation-physique.html'],
     'tir-et-sante.html': ['Shooting and health', 'preparation-physique.html'],
     'plan-du-site.html': ['Site map', 'index.html'],
