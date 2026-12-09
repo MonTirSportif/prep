@@ -22,7 +22,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  var LOCAL = ["technique-fondamentaux.html", "technique-visee-lacher.html", "technique-tenue-annonce.html", "technique-exercices.html", "lacher-detente.html", "lacher-formes.html", "lacher-phases.html", "lacher-exercices.html", "perf-preparateur.html", "perf-motivation-stress.html", "perf-diagnostic.html", "perf-entourage.html", "scatt-systeme.html", "scatt-traces.html", "scatt-diagnostic.html", "scatt-suivi.html", "404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "technique-fondamentaux.html#position-loupe", "technique-visee-lacher.html#visee-erreurs", "technique-visee-lacher.html#doigt-detente", "technique-tenue-annonce.html#tenue-annonce", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "position-du-doigt.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
+  var LOCAL = ["technique-fondamentaux.html", "technique-visee.html", "technique-respiration.html", "technique-lacher.html", "technique-tenue-annonce.html", "technique-exercices.html", "lacher-detente.html", "lacher-formes.html", "lacher-phases.html", "lacher-exercices.html", "perf-preparateur.html", "perf-motivation-stress.html", "perf-diagnostic.html", "perf-entourage.html", "scatt-systeme.html", "scatt-traces.html", "scatt-diagnostic.html", "scatt-suivi.html", "404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "technique-fondamentaux.html#position-loupe", "technique-visee.html#visee-erreurs", "technique-lacher.html#doigt-detente", "technique-tenue-annonce.html#tenue-annonce", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "position-du-doigt.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
   function rel(p) { var pg = p.split('#')[0]; return /^(img|js|css|fonts|docs)\//.test(pg) ? root + p : (pg === '' || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + p; }
 
   var P = {
@@ -47,7 +47,9 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'la-stabilite.html': ['La stabilité', 'preparation-technique.html'],
     'preparation-technique.html': ['Préparation technique', 'index.html'],
     'technique-fondamentaux.html': ["Les fondamentaux", 'preparation-technique.html'],
-    'technique-visee-lacher.html': ["Visée, respiration et lâcher", 'preparation-technique.html'],
+    'technique-visee.html': ["La visée", 'preparation-technique.html'],
+    'technique-respiration.html': ["La respiration", 'preparation-technique.html'],
+    'technique-lacher.html': ["Le lâcher", 'preparation-technique.html'],
     'technique-tenue-annonce.html': ["Tenue, annonce et routine", 'preparation-technique.html'],
     'technique-exercices.html': ["Les exercices d’entraînement", 'preparation-technique.html'],
     'preparation-mentale.html': ['Préparation mentale', 'index.html'],
@@ -76,8 +78,8 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'tactique-apres-match.html': ["Après le match", 'preparation-tactique.html'],
     'tactique-lexique.html': ["Le lexique des armes", 'preparation-tactique.html'],
     'technique-fondamentaux.html#position-loupe': ["La position et la prise en main", 'preparation-technique.html'],
-    'technique-visee-lacher.html#visee-erreurs': ["La visée", 'preparation-technique.html'],
-    'technique-visee-lacher.html#doigt-detente': ["Le lâcher", 'preparation-technique.html'],
+    'technique-visee.html#visee-erreurs': ["La visée", 'preparation-technique.html'],
+    'technique-lacher.html#doigt-detente': ["Le lâcher", 'preparation-technique.html'],
     'technique-tenue-annonce.html#tenue-annonce': ["La tenue, la séquence et la vitesse", 'preparation-technique.html'],
     'scatt.html': ['SCATT', 'preparation-technique.html'],
     'le-lacher.html': ['Le lâcher', 'preparation-technique.html'],
@@ -114,7 +116,9 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'la-stabilite.html': ['Stability', 'preparation-technique.html'],
     'preparation-technique.html': ['Technical preparation', 'index.html'],
     'technique-fondamentaux.html': ["The fundamentals", 'preparation-technique.html'],
-    'technique-visee-lacher.html': ["Aiming, breathing and release", 'preparation-technique.html'],
+    'technique-visee.html': ["Aiming", 'preparation-technique.html'],
+    'technique-respiration.html': ["Breathing", 'preparation-technique.html'],
+    'technique-lacher.html': ["The release", 'preparation-technique.html'],
     'technique-tenue-annonce.html': ["Hold, shot calling and routine", 'preparation-technique.html'],
     'technique-exercices.html': ["Training exercises", 'preparation-technique.html'],
     'preparation-mentale.html': ['Mental preparation', 'index.html'],
@@ -143,8 +147,8 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'tactique-apres-match.html': ["After the match", 'preparation-tactique.html'],
     'tactique-lexique.html': ["Firearms glossary", 'preparation-tactique.html'],
     'technique-fondamentaux.html#position-loupe': ["Stance and grip", 'preparation-technique.html'],
-    'technique-visee-lacher.html#visee-erreurs': ["Aiming", 'preparation-technique.html'],
-    'technique-visee-lacher.html#doigt-detente': ["The trigger release", 'preparation-technique.html'],
+    'technique-visee.html#visee-erreurs': ["Aiming", 'preparation-technique.html'],
+    'technique-lacher.html#doigt-detente': ["The trigger release", 'preparation-technique.html'],
     'technique-tenue-annonce.html#tenue-annonce': ["Follow-through, sequence and rapid fire", 'preparation-technique.html'],
     'scatt.html': ['SCATT', 'preparation-technique.html'],
     'le-lacher.html': ['The trigger release', 'preparation-technique.html'],
