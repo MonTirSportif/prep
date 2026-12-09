@@ -1,6 +1,6 @@
 /* MonTirSportif – site Préparation du tireur : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-prep-2026-12-09-images-nav-doigt-vid';
+var VERSION = 'mts-prep-2026-12-09-images-nav-doigt-vid-appro';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -18,7 +18,7 @@ var PRECACHE = [
   "physique-sante.html",
   "preparation-tactique.html",
   "planification-saison.html",
-  "preparation-technique-approfondir.html",
+  "preparation-technique.html",
   "scatt.html",
   "le-lacher.html",
   "progression-pedagogique.html",
