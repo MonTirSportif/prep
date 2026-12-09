@@ -1,6 +1,6 @@
 /* MonTirSportif – site Préparation du tireur : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-prep-2026-12-09-partage';
+var VERSION = 'mts-prep-2026-12-09-accessibilite';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -32,7 +32,7 @@ var PRECACHE = [
   "dopage.html",
   "tir-et-sante.html",
   "la-stabilite.html",
-  "css/site.css?v=20261124b",
+  "css/site.css?v=20261209a",
   "fonts/inter-latin-400-normal.woff2",
   "img/app/icone-192-v2.png",
   "img/app/icone-512-v2.png",
