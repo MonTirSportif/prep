@@ -1,8 +1,8 @@
 """Activité des sites MonTirSportif : lit Google Analytics (GA4) et écrit data/activite.json.
-Lancé chaque nuit par .github/workflows/activite.yml. La clé du compte de service est
-dans le secret GitHub GA_SA_KEY ; elle n'est jamais écrite dans le dépôt."""
+Lancé chaque nuit par .github/workflows/activite.yml. Aucune clé : GitHub s'identifie
+auprès de Google par la fédération d'identité (Workload Identity Federation)."""
 import json, os, datetime
-from google.oauth2 import service_account
+import google.auth
 from google.auth.transport.requests import AuthorizedSession
 
 PROPRIETE = os.environ.get("GA_PROPERTY", "565356596")
@@ -12,9 +12,7 @@ VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses L
 SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi"]
 ALIAS = {"handy": "handi"}
 
-cles = json.loads(os.environ["GA_SA_KEY"])
-cred = service_account.Credentials.from_service_account_info(
-    cles, scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+cred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/analytics.readonly"])
 s = AuthorizedSession(cred)
 corps = {
     "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday", "name": "cur"},
