@@ -1,0 +1,86 @@
+{
+ "maj": "2026-12-09",
+ "jours": 30,
+ "sites": [
+  {
+   "site": "pistol",
+   "adresse": "https://pistol.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 1619,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "prep",
+   "adresse": "https://prep.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 259,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "sq",
+   "adresse": "https://sq.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 378,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "rifle",
+   "adresse": "https://rifle.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 138,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "edt",
+   "adresse": "https://edt.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 131,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "tar",
+   "adresse": "https://tar.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 121,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "actu",
+   "adresse": "https://actu.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 81,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "thot",
+   "adresse": "https://thot.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 70,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "club",
+   "adresse": "https://club.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 37,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  },
+  {
+   "site": "handi",
+   "adresse": "https://handi.montirsportif.com/",
+   "visiteurs": null,
+   "vues": 50,
+   "visiteurs_prec": null,
+   "vues_prec": null
+  }
+ ]
+}
