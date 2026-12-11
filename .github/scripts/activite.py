@@ -1,8 +1,8 @@
 """Activité des sites MonTirSportif : lit Google Analytics (GA4) et écrit data/activite.json.
 Lancé chaque nuit par .github/workflows/activite.yml. L'accès (lecture seule) vient du
 secret GitHub GA_CREDENTIALS, jamais écrit dans le dépôt."""
-import json, os, datetime
-import google.auth
+import json, os, re, datetime
+from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import AuthorizedSession
 
 PROPRIETE = os.environ.get("GA_PROPERTY", "565356596")
@@ -12,7 +12,22 @@ VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses L
 SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi"]
 ALIAS = {"handy": "handi"}
 
-cred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/analytics.readonly"])
+brut = os.environ.get("GA_CREDENTIALS", "")
+# Tolère les erreurs de copier-coller : bloc ``` autour, guillemets typographiques, espaces.
+txt = brut.strip().lstrip("\ufeff")
+txt = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", txt).strip()
+txt = txt.replace("\u201c", '"').replace("\u201d", '"').replace("\u00ab", '"').replace("\u00bb", '"')
+try:
+    info = json.loads(txt)
+except ValueError:
+    # Diagnostic sans rien révéler : longueur et nature du premier caractère.
+    c = txt[:1]
+    nature = "vide" if not c else ("accolade" if c == "{" else ("lettre" if c.isalpha() else repr(c) if not c.isalnum() else "chiffre"))
+    raise SystemExit(f"GA_CREDENTIALS n'est pas un JSON valide (longueur {len(txt)}, premier caractère : {nature}).")
+manque = [k for k in ("client_id", "client_secret", "refresh_token") if not info.get(k)]
+if manque:
+    raise SystemExit("GA_CREDENTIALS : champ(s) manquant(s) : " + ", ".join(manque))
+cred = Credentials.from_authorized_user_info(info, scopes=["https://www.googleapis.com/auth/analytics.readonly"])
 s = AuthorizedSession(cred)
 corps = {
     "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday", "name": "cur"},

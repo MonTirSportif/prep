@@ -18,11 +18,7 @@ jobs:
       - name: Lire Google Analytics
         env:
           GA_CREDENTIALS: ${{ secrets.GA_CREDENTIALS }}
-        run: |
-          umask 077
-          printf '%s' "$GA_CREDENTIALS" > "$RUNNER_TEMP/ga.json"
-          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/ga.json" python .github/scripts/activite.py
-          rm -f "$RUNNER_TEMP/ga.json"
+        run: python .github/scripts/activite.py
       - name: Enregistrer si les chiffres ont changé
         run: |
           git config user.name "github-actions[bot]"
