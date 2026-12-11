@@ -1,6 +1,6 @@
 """Activité des sites MonTirSportif : lit Google Analytics (GA4) et écrit data/activite.json.
-Lancé chaque nuit par .github/workflows/activite.yml. Aucune clé : GitHub s'identifie
-auprès de Google par la fédération d'identité (Workload Identity Federation)."""
+Lancé chaque nuit par .github/workflows/activite.yml. L'accès (lecture seule) vient du
+secret GitHub GA_CREDENTIALS, jamais écrit dans le dépôt."""
 import json, os, datetime
 import google.auth
 from google.auth.transport.requests import AuthorizedSession
