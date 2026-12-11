@@ -51,6 +51,28 @@ for ligne in r.json().get("rows", []):
     suf = "" if periode == "cur" else "_prec"
     data[nom]["visiteurs" + suf] += u  # alias additionnés : approximation négligeable
     data[nom]["vues" + suf] += v
+# Pages vues par langue : la langue se lit au début de l'adresse (/en/, /de/…) ; sinon français.
+LANGUES = ["fr", "en", "de", "es", "it", "pt"]
+for k in data:
+    data[k]["langues"] = {l: 0 for l in LANGUES}
+corps2 = {
+    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
+    "dimensions": [{"name": "hostName"}, {"name": "pagePath"}],
+    "metrics": [{"name": "screenPageViews"}],
+    "dimensionFilter": corps["dimensionFilter"],
+    "limit": 100000,
+}
+r2 = s.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{PROPRIETE}:runReport", json=corps2, timeout=120)
+r2.raise_for_status()
+for ligne in r2.json().get("rows", []):
+    hote, chemin = (d["value"] for d in ligne["dimensionValues"])
+    nom = ALIAS.get(hote.split(".")[0].lower(), hote.split(".")[0].lower())
+    if nom not in data or not hote.endswith("montirsportif.com"):
+        continue
+    seg = chemin.strip("/").split("/")[0].lower()
+    langue = seg if seg in LANGUES[1:] else "fr"
+    data[nom]["langues"][langue] += int(ligne["metricValues"][0]["value"])
+
 sortie = {
     "maj": datetime.date.today().isoformat(),
     "jours": 30,
