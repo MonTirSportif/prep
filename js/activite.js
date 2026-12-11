@@ -25,7 +25,8 @@
     actu: ['Actu', 'News', 'News', 'Noticias', 'Notizie', 'Notícias'],
     thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot'],
     club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'],
-    handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro']
+    handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'],
+    guide: ['Guide', 'Guide', 'Wegweiser', 'Guía', 'Guida', 'Guia']
   };
   var LANGS = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var fmt = function (n) { return n == null ? '–' : (n === 0 ? '·' : n.toLocaleString(t[6])); };

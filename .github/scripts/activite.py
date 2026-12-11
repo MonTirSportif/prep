@@ -10,7 +10,7 @@ JOURS = 120  # période affichée (en jours)
 # Villes de centres de données : visites surtout faites par des robots, écartées du compte.
 VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses Lake", "Weihai", "Lanzhou"]
 # Sites affichés, dans l'ordre ; d'autres adresses peuvent être rattachées à un site.
-SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi"]
+SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi", "guide"]
 ALIAS = {"handy": "handi"}
 
 brut = os.environ.get("GA_CREDENTIALS", "")
