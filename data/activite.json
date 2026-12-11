@@ -1,86 +1,86 @@
 {
- "maj": "2026-12-09",
+ "maj": "2026-12-11",
  "jours": 30,
  "sites": [
   {
    "site": "pistol",
    "adresse": "https://pistol.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 1619,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 225,
+   "vues": 1659,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "prep",
    "adresse": "https://prep.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 259,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 42,
+   "vues": 261,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "sq",
    "adresse": "https://sq.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 378,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 12,
+   "vues": 405,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "rifle",
    "adresse": "https://rifle.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 138,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 26,
+   "vues": 142,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "edt",
    "adresse": "https://edt.montirsportif.com/",
-   "visiteurs": null,
+   "visiteurs": 17,
    "vues": 131,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "tar",
    "adresse": "https://tar.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 121,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 34,
+   "vues": 128,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "actu",
    "adresse": "https://actu.montirsportif.com/",
-   "visiteurs": null,
+   "visiteurs": 17,
    "vues": 81,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "thot",
    "adresse": "https://thot.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 70,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 31,
+   "vues": 74,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "club",
    "adresse": "https://club.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 37,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 19,
+   "vues": 38,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   },
   {
    "site": "handi",
    "adresse": "https://handi.montirsportif.com/",
-   "visiteurs": null,
-   "vues": 50,
-   "visiteurs_prec": null,
-   "vues_prec": null
+   "visiteurs": 13,
+   "vues": 40,
+   "visiteurs_prec": 0,
+   "vues_prec": 0
   }
  ]
 }
