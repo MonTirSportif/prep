@@ -6,12 +6,12 @@
   var URL_DATA = 'https://prep.montirsportif.com/data/activite.json';
   var lang = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
   var T = {
-    fr: ['Activité des sites', 'Pages vues sur les 30 derniers jours, par site et par langue des pages.', 'Site', 'Visiteurs', 'Total', 'Mis à jour le', 'fr-FR', 'Ensemble'],
-    en: ['Site activity', 'Page views over the last 30 days, by site and page language.', 'Site', 'Visitors', 'Total', 'Updated on', 'en-GB', 'All sites'],
-    de: ['Aktivität der Websites', 'Seitenaufrufe der letzten 30 Tage, nach Website und Sprache der Seiten.', 'Website', 'Besucher', 'Gesamt', 'Aktualisiert am', 'de-DE', 'Alle'],
-    es: ['Actividad de los sitios', 'Páginas vistas en los últimos 30 días, por sitio e idioma de las páginas.', 'Sitio', 'Visitantes', 'Total', 'Actualizado el', 'es-ES', 'Todos'],
-    it: ['Attività dei siti', 'Pagine viste negli ultimi 30 giorni, per sito e lingua delle pagine.', 'Sito', 'Visitatori', 'Totale', 'Aggiornato il', 'it-IT', 'Tutti'],
-    pt: ['Atividade dos sites', 'Páginas vistas nos últimos 30 dias, por site e idioma das páginas.', 'Site', 'Visitantes', 'Total', 'Atualizado em', 'pt-PT', 'Todos']
+    fr: ['Activité des sites', 'Pages vues sur les {j} derniers jours, par site et par langue des pages.', 'Site', 'Visiteurs', 'Total', 'Mis à jour le', 'fr-FR', 'Ensemble'],
+    en: ['Site activity', 'Page views over the last {j} days, by site and page language.', 'Site', 'Visitors', 'Total', 'Updated on', 'en-GB', 'All sites'],
+    de: ['Aktivität der Websites', 'Seitenaufrufe der letzten {j} Tage, nach Website und Sprache der Seiten.', 'Website', 'Besucher', 'Gesamt', 'Aktualisiert am', 'de-DE', 'Alle'],
+    es: ['Actividad de los sitios', 'Páginas vistas en los últimos {j} días, por sitio e idioma de las páginas.', 'Sitio', 'Visitantes', 'Total', 'Actualizado el', 'es-ES', 'Todos'],
+    it: ['Attività dei siti', 'Pagine viste negli ultimi {j} giorni, per sito e lingua delle pagine.', 'Sito', 'Visitatori', 'Totale', 'Aggiornato il', 'it-IT', 'Tutti'],
+    pt: ['Atividade dos sites', 'Páginas vistas nos últimos {j} dias, por site e idioma das páginas.', 'Site', 'Visitantes', 'Total', 'Atualizado em', 'pt-PT', 'Todos']
   };
   var t = T[lang] || T.fr;
   var li = ['fr', 'en', 'de', 'es', 'it', 'pt'].indexOf(lang); if (li < 0) li = 0;
@@ -54,7 +54,7 @@
     if (!sites.length) return '';
     var max = sites[0].vues, tot = { vis: 0, vues: 0 }, aLangues = sites.some(function (s) { return s.langues; });
     LANGS.forEach(function (l) { tot[l] = 0; });
-    var h = '<h3>' + t[0] + '</h3><p class="act-sub">' + t[1] + '</p><div class="act-wrap"><table><thead><tr><th>' + t[2] + '</th><th>' + t[3] + '</th>';
+    var h = '<h3>' + t[0] + '</h3><p class="act-sub">' + t[1].replace('{j}', d.jours || 30) + '</p><div class="act-wrap"><table><thead><tr><th>' + t[2] + '</th><th>' + t[3] + '</th>';
     if (aLangues) LANGS.forEach(function (l) { h += '<th>' + l.toUpperCase() + '</th>'; });
     h += '<th class="tot">' + t[4] + '</th></tr></thead><tbody>';
     sites.forEach(function (s) {
@@ -79,7 +79,7 @@
     style();
     var go = function (d) {
       var h = html(d); if (!h) return;
-      Array.prototype.forEach.call(cibles, function (c) { c.classList.add('mts-act'); c.innerHTML = h; c.hidden = false; });
+      Array.prototype.forEach.call(cibles, function (c) { c.classList.add('mts-act'); c.innerHTML = c.hasAttribute('data-sans-titre') ? h.replace(/^<h3>.*?<\/h3>/, '') : h; c.hidden = false; });
     };
     if (data) return go(data);
     if (!chargement) {

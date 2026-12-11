@@ -6,6 +6,7 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import AuthorizedSession
 
 PROPRIETE = os.environ.get("GA_PROPERTY", "565356596")
+JOURS = 120  # période affichée (en jours)
 # Villes de centres de données : visites surtout faites par des robots, écartées du compte.
 VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses Lake", "Weihai", "Lanzhou"]
 # Sites affichés, dans l'ordre ; d'autres adresses peuvent être rattachées à un site.
@@ -30,8 +31,8 @@ if manque:
 cred = Credentials.from_authorized_user_info(info, scopes=["https://www.googleapis.com/auth/analytics.readonly"])
 s = AuthorizedSession(cred)
 corps = {
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday", "name": "cur"},
-                   {"startDate": "60daysAgo", "endDate": "31daysAgo", "name": "prev"}],
+    "dateRanges": [{"startDate": f"{JOURS}daysAgo", "endDate": "yesterday", "name": "cur"},
+                   {"startDate": f"{2*JOURS}daysAgo", "endDate": f"{JOURS+1}daysAgo", "name": "prev"}],
     "dimensions": [{"name": "hostName"}],
     "metrics": [{"name": "activeUsers"}, {"name": "screenPageViews"}],
     "dimensionFilter": {"notExpression": {"filter": {"fieldName": "city",
@@ -56,7 +57,7 @@ LANGUES = ["fr", "en", "de", "es", "it", "pt"]
 for k in data:
     data[k]["langues"] = {l: 0 for l in LANGUES}
 corps2 = {
-    "dateRanges": [{"startDate": "30daysAgo", "endDate": "yesterday"}],
+    "dateRanges": [{"startDate": f"{JOURS}daysAgo", "endDate": "yesterday"}],
     "dimensions": [{"name": "hostName"}, {"name": "pagePath"}],
     "metrics": [{"name": "screenPageViews"}],
     "dimensionFilter": corps["dimensionFilter"],
@@ -75,7 +76,7 @@ for ligne in r2.json().get("rows", []):
 
 sortie = {
     "maj": datetime.date.today().isoformat(),
-    "jours": 30,
+    "jours": JOURS,
     "sites": [dict(site=k, adresse=f"https://{k}.montirsportif.com/", **data[k]) for k in SITES],
 }
 with open("data/activite.json", "w", encoding="utf-8") as f:
