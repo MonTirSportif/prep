@@ -22,7 +22,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  var LOCAL = ["technique-fondamentaux.html", "technique-visee.html", "technique-respiration.html", "technique-lacher.html", "technique-tenue-annonce.html", "technique-exercices.html", "lacher-detente.html", "lacher-formes.html", "lacher-phases.html", "lacher-exercices.html", "perf-preparateur.html", "perf-motivation-stress.html", "perf-diagnostic.html", "perf-entourage.html", "scatt-systeme.html", "scatt-traces.html", "scatt-diagnostic.html", "scatt-suivi.html", "404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "technique-fondamentaux.html#position-loupe", "technique-visee.html#visee-erreurs", "technique-lacher.html#doigt-detente", "technique-tenue-annonce.html#tenue-annonce", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "position-du-doigt.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
+  var LOCAL = ["a-propos.html", "technique-fondamentaux.html", "technique-visee.html", "technique-respiration.html", "technique-lacher.html", "technique-tenue-annonce.html", "technique-exercices.html", "lacher-detente.html", "lacher-formes.html", "lacher-phases.html", "lacher-exercices.html", "perf-preparateur.html", "perf-motivation-stress.html", "perf-diagnostic.html", "perf-entourage.html", "scatt-systeme.html", "scatt-traces.html", "scatt-diagnostic.html", "scatt-suivi.html", "404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "index.html", "journal-main-gauche.html", "technique-fondamentaux.html#position-loupe", "technique-visee.html#visee-erreurs", "technique-lacher.html#doigt-detente", "technique-tenue-annonce.html#tenue-annonce", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "position-du-doigt.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
   function rel(p) { var pg = p.split('#')[0]; return /^(img|js|css|fonts|docs)\//.test(pg) ? root + p : (pg === '' || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + p; }
 
   var P = {
@@ -31,6 +31,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
     compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
     play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.8" r=".6"/>',
     link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>'
   };
@@ -104,6 +105,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'tir-et-sante.html': ['Tir et santé', 'physique-sante.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
     'liens-utiles.html': ['Liens utiles', 'index.html'],
+    'a-propos.html': ['À propos', 'index.html'],
     'c-est-nouveau.html': ["C'est nouveau", 'index.html']
   };
   if (EN) T = {
@@ -173,6 +175,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'tir-et-sante.html': ['Shooting and health', 'physique-sante.html'],
     'plan-du-site.html': ['Site map', 'index.html'],
     'liens-utiles.html': ['Useful links', 'index.html'],
+    'a-propos.html': ['About', 'index.html'],
     'c-est-nouveau.html': ["What's new", 'index.html']
   };
   if (window.MTS_ES && window.MTS_ESD) for (var _k in T) if (T[_k] && T[_k][0]) T[_k][0] = window.MTS_ESD(T[_k][0]);
