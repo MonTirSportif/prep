@@ -12,9 +12,9 @@ VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses L
 # Sites affichés, dans l'ordre ; d'autres adresses peuvent être rattachées à un site.
 SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi", "guide"]
 ALIAS = {"handy": "handi"}
-# Sites historiques (montirsportif.fr et montirsportif.com), mesurés dans leurs propres propriétés
+# Sites historiques (montirsportif.fr, montirsportif.com, entrainement.montirsportif.fr), mesurés dans leurs propres propriétés
 # Google Analytics. La propriété est retrouvée d'elle-même à partir de l'identifiant de mesure (G-…)
-# par l'API Admin ; les variables GA_PROPERTY_FR / GA_PROPERTY_COM permettent de l'imposer.
+# par l'API Admin ; les variables GA_PROPERTY_FR / _COM / _ENTR permettent de l'imposer.
 # Ces lignes portent "groupe": "historique" et ne s'affichent que là où on les demande
 # (attribut data-historiques, pour l'instant seulement sur la page À propos du guide).
 HISTORIQUES = [
@@ -22,6 +22,8 @@ HISTORIQUES = [
      "env": "GA_PROPERTY_FR", "domaine": "montirsportif.fr"},
     {"site": "mtscom", "adresse": "https://www.montirsportif.com/", "mesure": "G-PMY2GKDRB4",
      "env": "GA_PROPERTY_COM", "domaine": "montirsportif.com"},
+    {"site": "mtsentr", "adresse": "https://entrainement.montirsportif.fr/", "mesure": "G-XR74FZ87YC",
+     "env": "GA_PROPERTY_ENTR", "domaine": "entrainement.montirsportif.fr"},
 ]
 
 brut = os.environ.get("GA_CREDENTIALS", "")

@@ -2,7 +2,7 @@
    Données : https://prep.montirsportif.com/data/activite.json, mises à jour chaque nuit par une tâche
    GitHub depuis Google Analytics. S'affiche dans #activite-sites et dans tout élément [data-mts-activite]
    (le pied de page commun de tous les sites en contient un).
-   Les sites historiques (montirsportif.fr, montirsportif.com : "groupe": "historique") ne s'affichent
+   Les sites historiques (montirsportif.fr, montirsportif.com, entrainement.montirsportif.fr : "groupe": "historique") ne s'affichent
    que dans les éléments portant l'attribut data-historiques, sous un intertitre à part. */
 (function () {
   var URL_DATA = 'https://prep.montirsportif.com/data/activite.json';
@@ -30,7 +30,8 @@
     handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'],
     guide: ['Guide', 'Guide', 'Wegweiser', 'Guía', 'Guida', 'Guia'],
     mtsfr: ['MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr'],
-    mtscom: ['MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com']
+    mtscom: ['MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com'],
+    mtsentr: ['Entrainement.MonTirSportif.fr', 'Entrainement.MonTirSportif.fr', 'Entrainement.MonTirSportif.fr', 'Entrainement.MonTirSportif.fr', 'Entrainement.MonTirSportif.fr', 'Entrainement.MonTirSportif.fr']
   };
   var LANGS = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var fmt = function (n) { return n == null ? '–' : (n === 0 ? '·' : n.toLocaleString(t[6])); };

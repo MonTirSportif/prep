@@ -18,9 +18,10 @@ jobs:
       - name: Lire Google Analytics
         env:
           GA_CREDENTIALS: ${{ secrets.GA_CREDENTIALS }}
-          # Facultatif : numéros des propriétés Analytics de montirsportif.fr et .com (sinon trouvés seuls)
+          # Facultatif : numéros des propriétés Analytics de montirsportif.fr, .com et entrainement (sinon trouvés seuls)
           GA_PROPERTY_FR: ${{ vars.GA_PROPERTY_FR }}
           GA_PROPERTY_COM: ${{ vars.GA_PROPERTY_COM }}
+          GA_PROPERTY_ENTR: ${{ vars.GA_PROPERTY_ENTR }}
         run: python .github/scripts/activite.py
       - name: Enregistrer si les chiffres ont changé
         run: |
