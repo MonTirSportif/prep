@@ -1,6 +1,25 @@
 {
  "maj": "2026-12-13",
  "jours": 120,
+ "periodes": [
+  30,
+  120,
+  365
+ ],
+ "mois": [
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
  "sites": [
   {
    "site": "pistol",
@@ -16,7 +35,251 @@
     "es": 12,
     "it": 9,
     "pt": 15
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 237,
+     "vues": 1743,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 1665,
+      "en": 28,
+      "de": 14,
+      "es": 12,
+      "it": 9,
+      "pt": 15
+     },
+     "top": [
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/",
+       "t": "Tir au pistolet ISSF : technique et épreuves – MonTirSportif",
+       "v": 304
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/index.html",
+       "t": "Tir au pistolet ISSF : techniques, préparation et épreuves – MonTirSportif",
+       "v": 183
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/feuille-de-match.html",
+       "t": "Ma feuille de match · 100 Pistolet 10 m",
+       "v": 131
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/videotheque.html",
+       "t": "La vidéothèque – Pistolet ISSF – MonTirSportif",
+       "v": 91
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/outils.html",
+       "t": "Mes outils – Pistolet ISSF – MonTirSportif",
+       "v": 88
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C'est nouveau – Pistolet ISSF – MonTirSportif",
+       "v": 74
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/preparation-technique.html",
+       "t": "Préparation technique – Pistolet ISSF – MonTirSportif",
+       "v": 73
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/disciplines.html",
+       "t": "Les disciplines du pistolet – Pistolet ISSF – MonTirSportif",
+       "v": 65
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/sequence-de-tir.html",
+       "t": "Ma séquence de tir – Pistolet ISSF – MonTirSportif",
+       "v": 55
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/timer-match.html",
+       "t": "Timer match – Pistolet ISSF – MonTirSportif",
+       "v": 40
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 237,
+     "vues": 1743,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 1665,
+      "en": 28,
+      "de": 14,
+      "es": 12,
+      "it": 9,
+      "pt": 15
+     },
+     "top": [
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/",
+       "t": "Tir au pistolet ISSF : technique et épreuves – MonTirSportif",
+       "v": 304
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/index.html",
+       "t": "Tir au pistolet ISSF : techniques, préparation et épreuves – MonTirSportif",
+       "v": 183
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/feuille-de-match.html",
+       "t": "Ma feuille de match · 100 Pistolet 10 m",
+       "v": 131
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/videotheque.html",
+       "t": "La vidéothèque – Pistolet ISSF – MonTirSportif",
+       "v": 91
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/outils.html",
+       "t": "Mes outils – Pistolet ISSF – MonTirSportif",
+       "v": 88
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C'est nouveau – Pistolet ISSF – MonTirSportif",
+       "v": 74
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/preparation-technique.html",
+       "t": "Préparation technique – Pistolet ISSF – MonTirSportif",
+       "v": 73
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/disciplines.html",
+       "t": "Les disciplines du pistolet – Pistolet ISSF – MonTirSportif",
+       "v": 65
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/sequence-de-tir.html",
+       "t": "Ma séquence de tir – Pistolet ISSF – MonTirSportif",
+       "v": 55
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/timer-match.html",
+       "t": "Timer match – Pistolet ISSF – MonTirSportif",
+       "v": 40
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 237,
+     "vues": 1743,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 1665,
+      "en": 28,
+      "de": 14,
+      "es": 12,
+      "it": 9,
+      "pt": 15
+     },
+     "top": [
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/",
+       "t": "Tir au pistolet ISSF : technique et épreuves – MonTirSportif",
+       "v": 304
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/index.html",
+       "t": "Tir au pistolet ISSF : techniques, préparation et épreuves – MonTirSportif",
+       "v": 183
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/feuille-de-match.html",
+       "t": "Ma feuille de match · 100 Pistolet 10 m",
+       "v": 131
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/videotheque.html",
+       "t": "La vidéothèque – Pistolet ISSF – MonTirSportif",
+       "v": 91
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/outils.html",
+       "t": "Mes outils – Pistolet ISSF – MonTirSportif",
+       "v": 88
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C'est nouveau – Pistolet ISSF – MonTirSportif",
+       "v": 74
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/preparation-technique.html",
+       "t": "Préparation technique – Pistolet ISSF – MonTirSportif",
+       "v": 73
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/disciplines.html",
+       "t": "Les disciplines du pistolet – Pistolet ISSF – MonTirSportif",
+       "v": 65
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/sequence-de-tir.html",
+       "t": "Ma séquence de tir – Pistolet ISSF – MonTirSportif",
+       "v": 55
+      },
+      {
+       "h": "pistol.montirsportif.com",
+       "p": "/timer-match.html",
+       "t": "Timer match – Pistolet ISSF – MonTirSportif",
+       "v": 40
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    902
+   ]
   },
   {
    "site": "prep",
@@ -32,7 +295,251 @@
     "es": 6,
     "it": 1,
     "pt": 2
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 55,
+     "vues": 345,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 326,
+      "en": 7,
+      "de": 3,
+      "es": 6,
+      "it": 1,
+      "pt": 2
+     },
+     "top": [
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/",
+       "t": "La préparation du tireur : technique, mental, matériel, physique, tactique – MonTirSportif",
+       "v": 57
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-technique.html",
+       "t": "Préparation technique – Préparation du tireur – MonTirSportif",
+       "v": 53
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/index.html",
+       "t": "La préparation du tireur : technique, mental, matériel, physique, tactique – MonTirSportif",
+       "v": 28
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-mentale.html",
+       "t": "Préparation mentale – Préparation du tireur – MonTirSportif",
+       "v": 22
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-technique-approfondir.html",
+       "t": "Approfondir la technique – Préparation du tireur – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-tactique.html",
+       "t": "Préparation tactique – Préparation du tireur – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/position-du-doigt.html",
+       "t": "La position du doigt – Préparation technique – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-physique.html",
+       "t": "Préparation physique – Préparation du tireur – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/imprimer-ses-cibles.html",
+       "t": "Imprimer ses cibles d'entraînement – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/ma-cible-electronique.html",
+       "t": "Ma cible électronique SQ Air – Préparation du tireur – MonTirSportif",
+       "v": 9
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 55,
+     "vues": 345,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 326,
+      "en": 7,
+      "de": 3,
+      "es": 6,
+      "it": 1,
+      "pt": 2
+     },
+     "top": [
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/",
+       "t": "La préparation du tireur : technique, mental, matériel, physique, tactique – MonTirSportif",
+       "v": 57
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-technique.html",
+       "t": "Préparation technique – Préparation du tireur – MonTirSportif",
+       "v": 53
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/index.html",
+       "t": "La préparation du tireur : technique, mental, matériel, physique, tactique – MonTirSportif",
+       "v": 28
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-mentale.html",
+       "t": "Préparation mentale – Préparation du tireur – MonTirSportif",
+       "v": 22
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-technique-approfondir.html",
+       "t": "Approfondir la technique – Préparation du tireur – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-tactique.html",
+       "t": "Préparation tactique – Préparation du tireur – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/position-du-doigt.html",
+       "t": "La position du doigt – Préparation technique – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-physique.html",
+       "t": "Préparation physique – Préparation du tireur – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/imprimer-ses-cibles.html",
+       "t": "Imprimer ses cibles d'entraînement – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/ma-cible-electronique.html",
+       "t": "Ma cible électronique SQ Air – Préparation du tireur – MonTirSportif",
+       "v": 9
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 55,
+     "vues": 345,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 326,
+      "en": 7,
+      "de": 3,
+      "es": 6,
+      "it": 1,
+      "pt": 2
+     },
+     "top": [
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/",
+       "t": "La préparation du tireur : technique, mental, matériel, physique, tactique – MonTirSportif",
+       "v": 57
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-technique.html",
+       "t": "Préparation technique – Préparation du tireur – MonTirSportif",
+       "v": 53
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/index.html",
+       "t": "La préparation du tireur : technique, mental, matériel, physique, tactique – MonTirSportif",
+       "v": 28
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-mentale.html",
+       "t": "Préparation mentale – Préparation du tireur – MonTirSportif",
+       "v": 22
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-technique-approfondir.html",
+       "t": "Approfondir la technique – Préparation du tireur – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-tactique.html",
+       "t": "Préparation tactique – Préparation du tireur – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/position-du-doigt.html",
+       "t": "La position du doigt – Préparation technique – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/preparation-physique.html",
+       "t": "Préparation physique – Préparation du tireur – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/imprimer-ses-cibles.html",
+       "t": "Imprimer ses cibles d'entraînement – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "prep.montirsportif.com",
+       "p": "/ma-cible-electronique.html",
+       "t": "Ma cible électronique SQ Air – Préparation du tireur – MonTirSportif",
+       "v": 9
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   {
    "site": "sq",
@@ -48,7 +555,251 @@
     "es": 2,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 18,
+     "vues": 468,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 463,
+      "en": 2,
+      "de": 1,
+      "es": 2,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/gerer-compte.html",
+       "t": "Gérer votre compte – MonTirSportif",
+       "v": 93
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/enregistrer-match.html",
+       "t": "Feuille de match SQ · 100 Pistolet 10 m",
+       "v": 90
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/groupe-utilisateurs.html",
+       "t": "Le groupe des utilisateurs SQ Air – MonTirSportif",
+       "v": 77
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/",
+       "t": "La cible électronique SQ Air, simplement – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/index.html",
+       "t": "La cible électronique SQ Air, simplement – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/analyse-match.html",
+       "t": "Feuille de match SQ · 100 Pistolet 10 m",
+       "v": 29
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/analyser-seance.html",
+       "t": "Analyser ma séance SQ – MonTirSportif",
+       "v": 13
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/outils-entrainement.html",
+       "t": "Les outils d'entraînement de la SQ Air – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/ma-cible-electronique.html",
+       "t": "Ma cible électronique SQ Air – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/jeux.html",
+       "t": "Les jeux et l'arbre de duel de la SQ Air – MonTirSportif",
+       "v": 7
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 18,
+     "vues": 468,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 463,
+      "en": 2,
+      "de": 1,
+      "es": 2,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/gerer-compte.html",
+       "t": "Gérer votre compte – MonTirSportif",
+       "v": 93
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/enregistrer-match.html",
+       "t": "Feuille de match SQ · 100 Pistolet 10 m",
+       "v": 90
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/groupe-utilisateurs.html",
+       "t": "Le groupe des utilisateurs SQ Air – MonTirSportif",
+       "v": 77
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/",
+       "t": "La cible électronique SQ Air, simplement – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/index.html",
+       "t": "La cible électronique SQ Air, simplement – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/analyse-match.html",
+       "t": "Feuille de match SQ · 100 Pistolet 10 m",
+       "v": 29
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/analyser-seance.html",
+       "t": "Analyser ma séance SQ – MonTirSportif",
+       "v": 13
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/outils-entrainement.html",
+       "t": "Les outils d'entraînement de la SQ Air – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/ma-cible-electronique.html",
+       "t": "Ma cible électronique SQ Air – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/jeux.html",
+       "t": "Les jeux et l'arbre de duel de la SQ Air – MonTirSportif",
+       "v": 7
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 18,
+     "vues": 468,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 463,
+      "en": 2,
+      "de": 1,
+      "es": 2,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/gerer-compte.html",
+       "t": "Gérer votre compte – MonTirSportif",
+       "v": 93
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/enregistrer-match.html",
+       "t": "Feuille de match SQ · 100 Pistolet 10 m",
+       "v": 90
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/groupe-utilisateurs.html",
+       "t": "Le groupe des utilisateurs SQ Air – MonTirSportif",
+       "v": 77
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/",
+       "t": "La cible électronique SQ Air, simplement – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/index.html",
+       "t": "La cible électronique SQ Air, simplement – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/analyse-match.html",
+       "t": "Feuille de match SQ · 100 Pistolet 10 m",
+       "v": 29
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/analyser-seance.html",
+       "t": "Analyser ma séance SQ – MonTirSportif",
+       "v": 13
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/outils-entrainement.html",
+       "t": "Les outils d'entraînement de la SQ Air – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/ma-cible-electronique.html",
+       "t": "Ma cible électronique SQ Air – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "sq.montirsportif.com",
+       "p": "/jeux.html",
+       "t": "Les jeux et l'arbre de duel de la SQ Air – MonTirSportif",
+       "v": 7
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    30
+   ]
   },
   {
    "site": "rifle",
@@ -64,7 +815,251 @@
     "es": 3,
     "it": 6,
     "pt": 3
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 29,
+     "vues": 155,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 133,
+      "en": 9,
+      "de": 1,
+      "es": 3,
+      "it": 6,
+      "pt": 3
+     },
+     "top": [
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/",
+       "t": "MonTirSportif – Carabine ISSF - Christian Alquier",
+       "v": 63
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/index.html",
+       "t": "MonTirSportif – Carabine ISSF - Christian Alquier",
+       "v": 14
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/reglage-de-la-carabine.html",
+       "t": "Le réglage de la carabine – MonTirSportif Carabine",
+       "v": 8
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – MonTirSportif Carabine",
+       "v": 7
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/en/",
+       "t": "MonTirSportif – ISSF Rifle - Christian Alquier",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/la-position-a-genou.html",
+       "t": "La position à genou à la carabine – MonTirSportif Carabine",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/la-position-debout.html",
+       "t": "La position debout à la carabine – MonTirSportif Carabine",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/le-lacher.html",
+       "t": "Le lâcher à la carabine – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/christian-alquier.html",
+       "t": "Christian Alquier – MonTirSportif Carabine",
+       "v": 4
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/it/",
+       "t": "MonTirSportif – Carabina ISSF - Christian Alquier",
+       "v": 4
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 29,
+     "vues": 155,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 133,
+      "en": 9,
+      "de": 1,
+      "es": 3,
+      "it": 6,
+      "pt": 3
+     },
+     "top": [
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/",
+       "t": "MonTirSportif – Carabine ISSF - Christian Alquier",
+       "v": 63
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/index.html",
+       "t": "MonTirSportif – Carabine ISSF - Christian Alquier",
+       "v": 14
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/reglage-de-la-carabine.html",
+       "t": "Le réglage de la carabine – MonTirSportif Carabine",
+       "v": 8
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – MonTirSportif Carabine",
+       "v": 7
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/en/",
+       "t": "MonTirSportif – ISSF Rifle - Christian Alquier",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/la-position-a-genou.html",
+       "t": "La position à genou à la carabine – MonTirSportif Carabine",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/la-position-debout.html",
+       "t": "La position debout à la carabine – MonTirSportif Carabine",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/le-lacher.html",
+       "t": "Le lâcher à la carabine – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/christian-alquier.html",
+       "t": "Christian Alquier – MonTirSportif Carabine",
+       "v": 4
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/it/",
+       "t": "MonTirSportif – Carabina ISSF - Christian Alquier",
+       "v": 4
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 29,
+     "vues": 155,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 133,
+      "en": 9,
+      "de": 1,
+      "es": 3,
+      "it": 6,
+      "pt": 3
+     },
+     "top": [
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/",
+       "t": "MonTirSportif – Carabine ISSF - Christian Alquier",
+       "v": 63
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/index.html",
+       "t": "MonTirSportif – Carabine ISSF - Christian Alquier",
+       "v": 14
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/reglage-de-la-carabine.html",
+       "t": "Le réglage de la carabine – MonTirSportif Carabine",
+       "v": 8
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – MonTirSportif Carabine",
+       "v": 7
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/en/",
+       "t": "MonTirSportif – ISSF Rifle - Christian Alquier",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/la-position-a-genou.html",
+       "t": "La position à genou à la carabine – MonTirSportif Carabine",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/la-position-debout.html",
+       "t": "La position debout à la carabine – MonTirSportif Carabine",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/le-lacher.html",
+       "t": "Le lâcher à la carabine – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/christian-alquier.html",
+       "t": "Christian Alquier – MonTirSportif Carabine",
+       "v": 4
+      },
+      {
+       "h": "rifle.montirsportif.com",
+       "p": "/it/",
+       "t": "MonTirSportif – Carabina ISSF - Christian Alquier",
+       "v": 4
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    41
+   ]
   },
   {
    "site": "edt",
@@ -80,7 +1075,251 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 20,
+     "vues": 136,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 136,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/",
+       "t": "École de tir – MonTirSportif",
+       "v": 50
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/index.html",
+       "t": "École de tir – MonTirSportif",
+       "v": 40
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves de l’école de tir – MonTirSportif",
+       "v": 14
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – MonTirSportif École de tir",
+       "v": 8
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/exercices.html",
+       "t": "Exemples d’exercices pour l’école de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/progression-pedagogique.html",
+       "t": "La progression pédagogique à l’école de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/navigation.html",
+       "t": "Naviguer dans le site – École de tir – MonTirSportif",
+       "v": 4
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos – MonTirSportif École de tir",
+       "v": 3
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/animer-une-seance.html",
+       "t": "Animer une séance à l’école de tir – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/parents-cibles-couleur.html",
+       "t": "Le guide des parents – École de tir – MonTirSportif",
+       "v": 2
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 20,
+     "vues": 136,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 136,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/",
+       "t": "École de tir – MonTirSportif",
+       "v": 50
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/index.html",
+       "t": "École de tir – MonTirSportif",
+       "v": 40
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves de l’école de tir – MonTirSportif",
+       "v": 14
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – MonTirSportif École de tir",
+       "v": 8
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/exercices.html",
+       "t": "Exemples d’exercices pour l’école de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/progression-pedagogique.html",
+       "t": "La progression pédagogique à l’école de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/navigation.html",
+       "t": "Naviguer dans le site – École de tir – MonTirSportif",
+       "v": 4
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos – MonTirSportif École de tir",
+       "v": 3
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/animer-une-seance.html",
+       "t": "Animer une séance à l’école de tir – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/parents-cibles-couleur.html",
+       "t": "Le guide des parents – École de tir – MonTirSportif",
+       "v": 2
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 20,
+     "vues": 136,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 136,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/",
+       "t": "École de tir – MonTirSportif",
+       "v": 50
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/index.html",
+       "t": "École de tir – MonTirSportif",
+       "v": 40
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves de l’école de tir – MonTirSportif",
+       "v": 14
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – MonTirSportif École de tir",
+       "v": 8
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/exercices.html",
+       "t": "Exemples d’exercices pour l’école de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/progression-pedagogique.html",
+       "t": "La progression pédagogique à l’école de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/navigation.html",
+       "t": "Naviguer dans le site – École de tir – MonTirSportif",
+       "v": 4
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos – MonTirSportif École de tir",
+       "v": 3
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/animer-une-seance.html",
+       "t": "Animer une séance à l’école de tir – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "edt.montirsportif.com",
+       "p": "/parents-cibles-couleur.html",
+       "t": "Le guide des parents – École de tir – MonTirSportif",
+       "v": 2
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    98
+   ]
   },
   {
    "site": "tar",
@@ -96,7 +1335,251 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 42,
+     "vues": 152,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 152,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/",
+       "t": "Le Tir aux Armes Réglementaires (TAR) – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/index.html",
+       "t": "Le Tir aux Armes Réglementaires (TAR) – MonTirSportif",
+       "v": 21
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves – TAR – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/moniteur-tar.html",
+       "t": "Devenir moniteur TAR – TAR – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/technique.html",
+       "t": "La technique de base – TAR – MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/techniques-tar.html",
+       "t": "Les techniques propres au TAR – TAR – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/deroulement.html",
+       "t": "Le déroulement d’une épreuve – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/securite-pas-de-tir.html",
+       "t": "Sécurité et gestion du pas de tir – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/epreuves/820-carabine-initiation.html",
+       "t": "Carabine militaire d’initiation – MonTirSportif TAR",
+       "v": 2
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 42,
+     "vues": 152,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 152,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/",
+       "t": "Le Tir aux Armes Réglementaires (TAR) – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/index.html",
+       "t": "Le Tir aux Armes Réglementaires (TAR) – MonTirSportif",
+       "v": 21
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves – TAR – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/moniteur-tar.html",
+       "t": "Devenir moniteur TAR – TAR – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/technique.html",
+       "t": "La technique de base – TAR – MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/techniques-tar.html",
+       "t": "Les techniques propres au TAR – TAR – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/deroulement.html",
+       "t": "Le déroulement d’une épreuve – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/securite-pas-de-tir.html",
+       "t": "Sécurité et gestion du pas de tir – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/epreuves/820-carabine-initiation.html",
+       "t": "Carabine militaire d’initiation – MonTirSportif TAR",
+       "v": 2
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 42,
+     "vues": 152,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 152,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/",
+       "t": "Le Tir aux Armes Réglementaires (TAR) – MonTirSportif",
+       "v": 56
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/index.html",
+       "t": "Le Tir aux Armes Réglementaires (TAR) – MonTirSportif",
+       "v": 21
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves – TAR – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/moniteur-tar.html",
+       "t": "Devenir moniteur TAR – TAR – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/technique.html",
+       "t": "La technique de base – TAR – MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/techniques-tar.html",
+       "t": "Les techniques propres au TAR – TAR – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/deroulement.html",
+       "t": "Le déroulement d’une épreuve – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/securite-pas-de-tir.html",
+       "t": "Sécurité et gestion du pas de tir – TAR – MonTirSportif",
+       "v": 6
+      },
+      {
+       "h": "tar.montirsportif.com",
+       "p": "/epreuves/820-carabine-initiation.html",
+       "t": "Carabine militaire d’initiation – MonTirSportif TAR",
+       "v": 2
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    54
+   ]
   },
   {
    "site": "actu",
@@ -112,7 +1595,161 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 24,
+     "vues": 99,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 99,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/49e-cdf-10-18m-chalons.html",
+       "t": "49e Championnat de France 10/18 m, Châlons-en-Champagne, février 2027 – Actu – MonTirSportif",
+       "v": 53
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/",
+       "t": "Actu – L’actualité du tir sportif – MonTirSportif",
+       "v": 28
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/calendrier-fftir-2026-2027.html",
+       "t": "Calendrier sportif FFTir 2026-2027 : championnats de France – Actu – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/index.html",
+       "t": "Actu – L’actualité du tir sportif – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/qu-est-ce-qu-on-fait-la.html",
+       "t": "Qu’est-ce qu’on fait là ? – MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 24,
+     "vues": 99,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 99,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/49e-cdf-10-18m-chalons.html",
+       "t": "49e Championnat de France 10/18 m, Châlons-en-Champagne, février 2027 – Actu – MonTirSportif",
+       "v": 53
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/",
+       "t": "Actu – L’actualité du tir sportif – MonTirSportif",
+       "v": 28
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/calendrier-fftir-2026-2027.html",
+       "t": "Calendrier sportif FFTir 2026-2027 : championnats de France – Actu – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/index.html",
+       "t": "Actu – L’actualité du tir sportif – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/qu-est-ce-qu-on-fait-la.html",
+       "t": "Qu’est-ce qu’on fait là ? – MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 24,
+     "vues": 99,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 99,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/49e-cdf-10-18m-chalons.html",
+       "t": "49e Championnat de France 10/18 m, Châlons-en-Champagne, février 2027 – Actu – MonTirSportif",
+       "v": 53
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/",
+       "t": "Actu – L’actualité du tir sportif – MonTirSportif",
+       "v": 28
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/calendrier-fftir-2026-2027.html",
+       "t": "Calendrier sportif FFTir 2026-2027 : championnats de France – Actu – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/index.html",
+       "t": "Actu – L’actualité du tir sportif – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "actu.montirsportif.com",
+       "p": "/qu-est-ce-qu-on-fait-la.html",
+       "t": "Qu’est-ce qu’on fait là ? – MonTirSportif",
+       "v": 1
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11
+   ]
   },
   {
    "site": "thot",
@@ -128,7 +1765,233 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 34,
+     "vues": 91,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 91,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/",
+       "t": "Thot : dieu de l'écriture et mot de passe fort – MonTirSportif",
+       "v": 29
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos du site Thot – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/index.html",
+       "t": "Thot : le dieu de l’écriture et le mot de passe fort – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – Thot – MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/navigation.html",
+       "t": "Naviguer dans le site – Thot – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/thot-dieu-egyptien.html",
+       "t": "Thot, le dieu égyptien de l’écriture – MonTirSportif",
+       "v": 8
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/eden-paradis.html",
+       "t": "L’Éden, le paradis – Thot – MonTirSportif",
+       "v": 3
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – Thot – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/qu-est-ce-qu-on-fait-la.html",
+       "t": "Qu’est-ce qu’on fait là ? – MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 34,
+     "vues": 91,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 91,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/",
+       "t": "Thot : dieu de l'écriture et mot de passe fort – MonTirSportif",
+       "v": 29
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos du site Thot – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/index.html",
+       "t": "Thot : le dieu de l’écriture et le mot de passe fort – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – Thot – MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/navigation.html",
+       "t": "Naviguer dans le site – Thot – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/thot-dieu-egyptien.html",
+       "t": "Thot, le dieu égyptien de l’écriture – MonTirSportif",
+       "v": 8
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/eden-paradis.html",
+       "t": "L’Éden, le paradis – Thot – MonTirSportif",
+       "v": 3
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – Thot – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/qu-est-ce-qu-on-fait-la.html",
+       "t": "Qu’est-ce qu’on fait là ? – MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 34,
+     "vues": 91,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 91,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/",
+       "t": "Thot : dieu de l'écriture et mot de passe fort – MonTirSportif",
+       "v": 29
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos du site Thot – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/index.html",
+       "t": "Thot : le dieu de l’écriture et le mot de passe fort – MonTirSportif",
+       "v": 15
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – Thot – MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/navigation.html",
+       "t": "Naviguer dans le site – Thot – MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/thot-dieu-egyptien.html",
+       "t": "Thot, le dieu égyptien de l’écriture – MonTirSportif",
+       "v": 8
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/eden-paradis.html",
+       "t": "L’Éden, le paradis – Thot – MonTirSportif",
+       "v": 3
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – Thot – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "thot.montirsportif.com",
+       "p": "/qu-est-ce-qu-on-fait-la.html",
+       "t": "Qu’est-ce qu’on fait là ? – MonTirSportif",
+       "v": 1
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    17
+   ]
   },
   {
    "site": "club",
@@ -144,7 +2007,233 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 22,
+     "vues": 43,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 43,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "club.montirsportif.com",
+       "p": "/",
+       "t": "Club : faire vivre son club de tir – MonTirSportif",
+       "v": 29
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/index.html",
+       "t": "Club : faire vivre son club de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/installations.html",
+       "t": "Les installations – Club – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/juridique.html",
+       "t": "Affichage obligatoire dans les stands – Club – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/creer-et-gerer.html",
+       "t": "Créer et gérer le club – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/dirigeants.html",
+       "t": "Les instances dirigeantes – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/ressources.html",
+       "t": "Les ressources du dirigeant – Club – MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 22,
+     "vues": 43,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 43,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "club.montirsportif.com",
+       "p": "/",
+       "t": "Club : faire vivre son club de tir – MonTirSportif",
+       "v": 29
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/index.html",
+       "t": "Club : faire vivre son club de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/installations.html",
+       "t": "Les installations – Club – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/juridique.html",
+       "t": "Affichage obligatoire dans les stands – Club – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/creer-et-gerer.html",
+       "t": "Créer et gérer le club – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/dirigeants.html",
+       "t": "Les instances dirigeantes – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/ressources.html",
+       "t": "Les ressources du dirigeant – Club – MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 22,
+     "vues": 43,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 43,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "club.montirsportif.com",
+       "p": "/",
+       "t": "Club : faire vivre son club de tir – MonTirSportif",
+       "v": 29
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/index.html",
+       "t": "Club : faire vivre son club de tir – MonTirSportif",
+       "v": 5
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/installations.html",
+       "t": "Les installations – Club – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/juridique.html",
+       "t": "Affichage obligatoire dans les stands – Club – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/c-est-nouveau.html",
+       "t": "C’est nouveau – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/creer-et-gerer.html",
+       "t": "Créer et gérer le club – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/dirigeants.html",
+       "t": "Les instances dirigeantes – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/plan-du-site.html",
+       "t": "Plan du site – Club – MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "club.montirsportif.com",
+       "p": "/ressources.html",
+       "t": "Les ressources du dirigeant – Club – MonTirSportif",
+       "v": 1
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ]
   },
   {
    "site": "handi",
@@ -160,7 +2249,251 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 16,
+     "vues": 70,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 70,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/",
+       "t": "Handi : Handi-tir et Para-tir – MonTirSportif",
+       "v": 23
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/index.html",
+       "t": "Handi : Handi-tir et Para-tir – MonTirSportif",
+       "v": 21
+      },
+      {
+       "h": "handy.montirsportif.com",
+       "p": "/",
+       "t": "Handy : Handi-tir et Para-tir – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/epreuves/r1-carabine-10m-debout-sh1-hommes.html",
+       "t": "R1 · Carabine 10 m debout, hommes – MonTirSportif Handi",
+       "v": 3
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/annonce.html",
+       "t": "Mon annonce – Handi – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves du Para-tir – MonTirSportif Handi",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/questions-frequentes.html",
+       "t": "Questions fréquentes – MonTirSportif Handi",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos – MonTirSportif Handi",
+       "v": 1
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/accueillir-et-encadrer.html",
+       "t": "Accueillir et encadrer – MonTirSportif Handi",
+       "v": 1
+      },
+      {
+       "h": "handy.montirsportif.com",
+       "p": "/accueillir-et-encadrer.html",
+       "t": "Accueillir et encadrer – MonTirSportif Handy",
+       "v": 1
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 16,
+     "vues": 70,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 70,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/",
+       "t": "Handi : Handi-tir et Para-tir – MonTirSportif",
+       "v": 23
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/index.html",
+       "t": "Handi : Handi-tir et Para-tir – MonTirSportif",
+       "v": 21
+      },
+      {
+       "h": "handy.montirsportif.com",
+       "p": "/",
+       "t": "Handy : Handi-tir et Para-tir – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/epreuves/r1-carabine-10m-debout-sh1-hommes.html",
+       "t": "R1 · Carabine 10 m debout, hommes – MonTirSportif Handi",
+       "v": 3
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/annonce.html",
+       "t": "Mon annonce – Handi – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves du Para-tir – MonTirSportif Handi",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/questions-frequentes.html",
+       "t": "Questions fréquentes – MonTirSportif Handi",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos – MonTirSportif Handi",
+       "v": 1
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/accueillir-et-encadrer.html",
+       "t": "Accueillir et encadrer – MonTirSportif Handi",
+       "v": 1
+      },
+      {
+       "h": "handy.montirsportif.com",
+       "p": "/accueillir-et-encadrer.html",
+       "t": "Accueillir et encadrer – MonTirSportif Handy",
+       "v": 1
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 16,
+     "vues": 70,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 70,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/",
+       "t": "Handi : Handi-tir et Para-tir – MonTirSportif",
+       "v": 23
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/index.html",
+       "t": "Handi : Handi-tir et Para-tir – MonTirSportif",
+       "v": 21
+      },
+      {
+       "h": "handy.montirsportif.com",
+       "p": "/",
+       "t": "Handy : Handi-tir et Para-tir – MonTirSportif",
+       "v": 12
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/epreuves/r1-carabine-10m-debout-sh1-hommes.html",
+       "t": "R1 · Carabine 10 m debout, hommes – MonTirSportif Handi",
+       "v": 3
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/annonce.html",
+       "t": "Mon annonce – Handi – MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/epreuves.html",
+       "t": "Les épreuves du Para-tir – MonTirSportif Handi",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/questions-frequentes.html",
+       "t": "Questions fréquentes – MonTirSportif Handi",
+       "v": 2
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos – MonTirSportif Handi",
+       "v": 1
+      },
+      {
+       "h": "handi.montirsportif.com",
+       "p": "/accueillir-et-encadrer.html",
+       "t": "Accueillir et encadrer – MonTirSportif Handi",
+       "v": 1
+      },
+      {
+       "h": "handy.montirsportif.com",
+       "p": "/accueillir-et-encadrer.html",
+       "t": "Accueillir et encadrer – MonTirSportif Handy",
+       "v": 1
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    27
+   ]
   },
   {
    "site": "guide",
@@ -176,7 +2509,233 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 19,
+     "vues": 87,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 87,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/",
+       "t": "Le guide MonTirSportif – MonTirSportif",
+       "v": 49
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos du guide – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/mon-espace.html",
+       "t": "Mon espace – Le guide MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/toutes-les-pages.html",
+       "t": "Toutes les pages, par thème – Le guide MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/annonce.html",
+       "t": "L’annonce – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/lacher.html",
+       "t": "Le lâcher – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/visee.html",
+       "t": "La visée – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/outils.html",
+       "t": "Les outils – Le guide MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/position.html",
+       "t": "La position – Le guide MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 19,
+     "vues": 87,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 87,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/",
+       "t": "Le guide MonTirSportif – MonTirSportif",
+       "v": 49
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos du guide – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/mon-espace.html",
+       "t": "Mon espace – Le guide MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/toutes-les-pages.html",
+       "t": "Toutes les pages, par thème – Le guide MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/annonce.html",
+       "t": "L’annonce – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/lacher.html",
+       "t": "Le lâcher – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/visee.html",
+       "t": "La visée – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/outils.html",
+       "t": "Les outils – Le guide MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/position.html",
+       "t": "La position – Le guide MonTirSportif",
+       "v": 1
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 19,
+     "vues": 87,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 87,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/",
+       "t": "Le guide MonTirSportif – MonTirSportif",
+       "v": 49
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/a-propos.html",
+       "t": "À propos du guide – MonTirSportif",
+       "v": 11
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/mon-espace.html",
+       "t": "Mon espace – Le guide MonTirSportif",
+       "v": 10
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/toutes-les-pages.html",
+       "t": "Toutes les pages, par thème – Le guide MonTirSportif",
+       "v": 9
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/annonce.html",
+       "t": "L’annonce – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/lacher.html",
+       "t": "Le lâcher – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/visee.html",
+       "t": "La visée – Le guide MonTirSportif",
+       "v": 2
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/outils.html",
+       "t": "Les outils – Le guide MonTirSportif",
+       "v": 1
+      },
+      {
+       "h": "guide.montirsportif.com",
+       "p": "/position.html",
+       "t": "La position – Le guide MonTirSportif",
+       "v": 1
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   {
    "site": "mtsfr",
@@ -193,7 +2752,251 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 2994,
+     "vues": 6607,
+     "visiteurs_prec": 2393,
+     "vues_prec": 6297,
+     "langues": {
+      "fr": 6607,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/",
+       "t": "Mon Tir Sportif",
+       "v": 350
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - QCM de la FFTIR",
+       "v": 249
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir/se-preparer-au-qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - Se preparer au QCM de la FFTIR",
+       "v": 244
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir/se-tester-au-qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - Se tester au QCM de la FFTIR",
+       "v": 238
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/cest-nouveau",
+       "t": "Mon Tir Sportif",
+       "v": 194
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/la-licence-fftir-eden-itac/itac",
+       "t": "Mon Tir Sportif - ITAC",
+       "v": 150
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/ressources-a-imprimer/a-imprimer-les-cibles",
+       "t": "Mon Tir Sportif - a imprimer: les cibles",
+       "v": 149
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/des-idees-de-cadeaux",
+       "t": "Mon Tir Sportif - Des idees de cadeaux",
+       "v": 123
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/ressources-a-imprimer/a-imprimer-la-technique",
+       "t": "Mon Tir Sportif - a imprimer: La technique",
+       "v": 116
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/ressources-a-imprimer",
+       "t": "Mon Tir Sportif - Ressources a imprimer",
+       "v": 114
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 10866,
+     "vues": 27442,
+     "visiteurs_prec": 10438,
+     "vues_prec": 24199,
+     "langues": {
+      "fr": 27442,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/",
+       "t": "Mon Tir Sportif",
+       "v": 1359
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir/se-preparer-au-qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - Se preparer au QCM de la FFTIR",
+       "v": 1323
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - QCM de la FFTIR",
+       "v": 1259
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir/se-tester-au-qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - Se tester au QCM de la FFTIR",
+       "v": 1243
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/la-licence-fftir-eden-itac/itac",
+       "t": "Mon Tir Sportif - ITAC",
+       "v": 1131
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/la-licence-fftir-eden-itac/eden",
+       "t": "Mon Tir Sportif - EDEN",
+       "v": 916
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/isis-web",
+       "t": "Mon Tir Sportif - ISIS WEB",
+       "v": 734
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/ressources-a-imprimer/a-imprimer-les-cibles",
+       "t": "Mon Tir Sportif - a imprimer: les cibles",
+       "v": 730
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/cest-nouveau",
+       "t": "Mon Tir Sportif",
+       "v": 724
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/la-licence-fftir-eden-itac",
+       "t": "Mon Tir Sportif - La licence FFTIR EDEN ITAC",
+       "v": 665
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 34562,
+     "vues": 93622,
+     "visiteurs_prec": 37250,
+     "vues_prec": 124207,
+     "langues": {
+      "fr": 93622,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/",
+       "t": "Mon Tir Sportif",
+       "v": 5057
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir/se-preparer-au-qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - Se preparer au QCM de la FFTIR",
+       "v": 3888
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir/se-tester-au-qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - Se tester au QCM de la FFTIR",
+       "v": 3182
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/qcm-de-la-fftir",
+       "t": "Mon Tir Sportif - QCM de la FFTIR",
+       "v": 3064
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/cest-nouveau",
+       "t": "Mon Tir Sportif",
+       "v": 2921
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/la-licence-fftir-eden-itac/itac",
+       "t": "Mon Tir Sportif - ITAC",
+       "v": 2903
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/fftir/la-licence-fftir-eden-itac/eden",
+       "t": "Mon Tir Sportif - EDEN",
+       "v": 2653
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/ressources-a-imprimer/a-imprimer-les-cibles",
+       "t": "Mon Tir Sportif - a imprimer: les cibles",
+       "v": 2645
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/pratique-du-tir/les-disciplines/le-25-m",
+       "t": "Mon Tir Sportif - Le 25 m",
+       "v": 1887
+      },
+      {
+       "h": "www.montirsportif.fr",
+       "p": "/tableau-daffichage",
+       "t": "Mon Tir Sportif - Tableau d'affichage",
+       "v": 1745
+      }
+     ]
+    }
+   },
+   "mois": [
+    10913,
+    11814,
+    10490,
+    9143,
+    7563,
+    8295,
+    6008,
+    4470,
+    5253,
+    8148,
+    6894,
+    6865
+   ]
   },
   {
    "site": "mtscom",
@@ -210,7 +3013,251 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 1137,
+     "vues": 3205,
+     "visiteurs_prec": 1302,
+     "vues_prec": 3589,
+     "langues": {
+      "fr": 3205,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "www.montirsportif.com",
+       "p": "/qcm-fftir/",
+       "t": "QCM FFTir – MonTirSportif",
+       "v": 589
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/",
+       "t": "MonTirSportif",
+       "v": 314
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/le-classement-de-provence/",
+       "t": "Les classements de Provence – MonTirSportif",
+       "v": 270
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/hauteur-de-cible/",
+       "t": "Je calcule la hauteur de ma cible d’entrainement – MonTirSportif",
+       "v": 230
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/classement-de-provence/",
+       "t": "Matchs en Provence – MonTirSportif",
+       "v": 187
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/5-cibles-10m/",
+       "t": "5 Cibles 10m – MonTirSportif",
+       "v": 150
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/cible-10m-17x17cm/",
+       "t": "Cible 10m 17x17cm – MonTirSportif",
+       "v": 150
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/calendrier-provence/",
+       "t": "Calendrier Provence 2026/2027 – MonTirSportif",
+       "v": 104
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/cibles-scatt/",
+       "t": "Cibles SCATT – MonTirSportif",
+       "v": 93
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/arbitre-livret-1-quizz/",
+       "t": "Arbitre Livret 1 Quizz – MonTirSportif",
+       "v": 75
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 4545,
+     "vues": 12530,
+     "visiteurs_prec": 3492,
+     "vues_prec": 8590,
+     "langues": {
+      "fr": 12530,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "www.montirsportif.com",
+       "p": "/qcm-fftir/",
+       "t": "QCM FFTir – MonTirSportif",
+       "v": 2345
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/classement-de-provence/",
+       "t": "Matchs en Provence – MonTirSportif",
+       "v": 985
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/le-classement-de-provence/",
+       "t": "Les classements de Provence – MonTirSportif",
+       "v": 781
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/hauteur-de-cible/",
+       "t": "Je calcule la hauteur de ma cible d’entrainement – MonTirSportif",
+       "v": 718
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/cible-10m-17x17cm/",
+       "t": "Cible 10m 17x17cm – MonTirSportif",
+       "v": 706
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/",
+       "t": "MonTirSportif",
+       "v": 691
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/calendrier-provence/",
+       "t": "Calendrier Provence 2026/2027 – MonTirSportif",
+       "v": 651
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/5-cibles-10m/",
+       "t": "5 Cibles 10m – MonTirSportif",
+       "v": 626
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/challenge-national-issf/",
+       "t": "CHALLENGE NATIONAL ISSF – MonTirSportif",
+       "v": 508
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/cibles-scatt/",
+       "t": "Cibles SCATT – MonTirSportif",
+       "v": 352
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 8006,
+     "vues": 21120,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 21120,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "www.montirsportif.com",
+       "p": "/qcm-fftir/",
+       "t": "QCM FFTir – MonTirSportif",
+       "v": 3474
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/cible-10m-17x17cm/",
+       "t": "Cible 10m 17x17cm – MonTirSportif",
+       "v": 1458
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/5-cibles-10m/",
+       "t": "5 Cibles 10m – MonTirSportif",
+       "v": 1226
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/hauteur-de-cible/",
+       "t": "Je calcule la hauteur de ma cible d’entrainement – MonTirSportif",
+       "v": 1178
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/",
+       "t": "MonTirSportif",
+       "v": 1125
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/classement-de-provence/",
+       "t": "Matchs en Provence – MonTirSportif",
+       "v": 1021
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/le-classement-de-provence/",
+       "t": "Les classements de Provence – MonTirSportif",
+       "v": 793
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/cibles-scatt/",
+       "t": "Cibles SCATT – MonTirSportif",
+       "v": 702
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/calendrier-provence/",
+       "t": "Calendrier Provence 2026/2027 – MonTirSportif",
+       "v": 673
+      },
+      {
+       "h": "www.montirsportif.com",
+       "p": "/challenge-national-issf/",
+       "t": "CHALLENGE NATIONAL ISSF – MonTirSportif",
+       "v": 662
+      }
+     ]
+    }
+   },
+   "mois": [
+    0,
+    0,
+    0,
+    0,
+    501,
+    3184,
+    2501,
+    1771,
+    2213,
+    3020,
+    3252,
+    3625
+   ]
   },
   {
    "site": "mtsentr",
@@ -227,7 +3274,251 @@
     "es": 0,
     "it": 0,
     "pt": 0
-   }
+   },
+   "periodes": {
+    "30": {
+     "visiteurs": 241,
+     "vues": 671,
+     "visiteurs_prec": 146,
+     "vues_prec": 583,
+     "langues": {
+      "fr": 671,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/",
+       "t": "MTS Entrainement",
+       "v": 193
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique",
+       "t": "MTS Entrainement - Le tir en pratique",
+       "v": 65
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance/la-prépa-technique/la-visée",
+       "t": "MTS Entrainement - La visée",
+       "v": 37
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance",
+       "t": "MTS Entrainement - Les facteurs de la performance",
+       "v": 25
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie",
+       "t": "MTS Entrainement - Le tir en théorie",
+       "v": 22
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/les-raccourcis",
+       "t": "MTS Entrainement - Les raccourcis",
+       "v": 22
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance/la-prépa-technique/le-lâcher-en-théorie",
+       "t": "MTS Entrainement - Le lâcher en théorie",
+       "v": 18
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique/léchauffement-pratique",
+       "t": "MTS Entrainement - L'échauffement pratique",
+       "v": 16
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/accueil",
+       "t": "MTS Entrainement",
+       "v": 14
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-fondamentaux-du-tir-au-pistolet",
+       "t": "MTS Entrainement - Les fondamentaux du tir au pistolet",
+       "v": 14
+      }
+     ]
+    },
+    "120": {
+     "visiteurs": 687,
+     "vues": 2342,
+     "visiteurs_prec": 475,
+     "vues_prec": 2310,
+     "langues": {
+      "fr": 2342,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/",
+       "t": "MTS Entrainement",
+       "v": 530
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique",
+       "t": "MTS Entrainement - Le tir en pratique",
+       "v": 163
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance/la-prépa-technique/la-visée",
+       "t": "MTS Entrainement - La visée",
+       "v": 128
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie",
+       "t": "MTS Entrainement - Le tir en théorie",
+       "v": 108
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance",
+       "t": "MTS Entrainement - Les facteurs de la performance",
+       "v": 106
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/accueil",
+       "t": "MTS Entrainement",
+       "v": 97
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique/préparation-physique/reprise-en-début-de-saison",
+       "t": "MTS Entrainement - Reprise en début de saison",
+       "v": 91
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/les-raccourcis",
+       "t": "MTS Entrainement - Les raccourcis",
+       "v": 81
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-fondamentaux-du-tir-au-pistolet",
+       "t": "MTS Entrainement - Les fondamentaux du tir au pistolet",
+       "v": 69
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique/la-position-en-pratique",
+       "t": "MTS Entrainement - La position en pratique",
+       "v": 62
+      }
+     ]
+    },
+    "365": {
+     "visiteurs": 2347,
+     "vues": 9648,
+     "visiteurs_prec": 864,
+     "vues_prec": 5266,
+     "langues": {
+      "fr": 9648,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     },
+     "top": [
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/",
+       "t": "MTS Entrainement",
+       "v": 1832
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique",
+       "t": "MTS Entrainement - Le tir en pratique",
+       "v": 605
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance/la-prépa-technique/le-lâcher-en-théorie",
+       "t": "MTS Entrainement - Le lâcher en théorie",
+       "v": 537
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance",
+       "t": "MTS Entrainement - Les facteurs de la performance",
+       "v": 443
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/accueil",
+       "t": "MTS Entrainement",
+       "v": 418
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie",
+       "t": "MTS Entrainement - Le tir en théorie",
+       "v": 390
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-facteurs-de-la-performance/la-prépa-technique/la-visée",
+       "t": "MTS Entrainement - La visée",
+       "v": 309
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-théorie/les-fondamentaux-du-tir-au-pistolet",
+       "t": "MTS Entrainement - Les fondamentaux du tir au pistolet",
+       "v": 308
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique/le-lâcher-en-pratique",
+       "t": "MTS Entrainement - Le lâcher en pratique",
+       "v": 287
+      },
+      {
+       "h": "entrainement.montirsportif.fr",
+       "p": "/le-tir-en-pratique/la-position-en-pratique",
+       "t": "MTS Entrainement - La position en pratique",
+       "v": 268
+      }
+     ]
+    }
+   },
+   "mois": [
+    1519,
+    2167,
+    950,
+    787,
+    675,
+    766,
+    564,
+    445,
+    382,
+    653,
+    580,
+    654
+   ]
   }
  ]
 }
