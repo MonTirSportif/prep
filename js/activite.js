@@ -6,7 +6,7 @@
    - data-historiques : montre aussi les sites historiques (montirsportif.fr, montirsportif.com,
      entrainement.montirsportif.fr : "groupe": "historique"), en tête du tableau sous leur intertitre ;
    - data-complet : version détaillée (choix de la période, mini-courbe des 12 derniers mois,
-     évolution par rapport à la période précédente, sous-totaux, pages les plus lues) ;
+     évolution par rapport à la période précédente, sous-totaux) ;
    - data-sans-titre : sans le titre h3. */
 (function () {
   var URL_DATA = 'https://prep.montirsportif.com/data/activite.json';
@@ -21,12 +21,12 @@
   };
   /* Version détaillée (data-complet) */
   var C = {
-    fr: { per: ['30 jours', '120 jours', '12 mois'], perT: 'Période', evol: 'Évol.', evolT: 'Évolution par rapport aux {j} jours précédents', nouv: 'pas de période précédente comparable', sous: 'Sous-total', fro: 'français uniquement', m12: '12 mois', top: 'Pages les plus lues', tous: 'Tous les sites', vues: 'vues' },
-    en: { per: ['30 days', '120 days', '12 months'], perT: 'Period', evol: 'Change', evolT: 'Change vs the previous {j} days', nouv: 'no comparable previous period', sous: 'Subtotal', fro: 'French only', m12: '12 months', top: 'Most read pages', tous: 'All sites', vues: 'views' },
-    de: { per: ['30 Tage', '120 Tage', '12 Monate'], perT: 'Zeitraum', evol: 'Änd.', evolT: 'Veränderung gegenüber den {j} Tagen davor', nouv: 'kein vergleichbarer Vorzeitraum', sous: 'Zwischensumme', fro: 'nur Französisch', m12: '12 Monate', top: 'Meistgelesene Seiten', tous: 'Alle Websites', vues: 'Aufrufe' },
-    es: { per: ['30 días', '120 días', '12 meses'], perT: 'Periodo', evol: 'Evol.', evolT: 'Evolución respecto a los {j} días anteriores', nouv: 'sin periodo anterior comparable', sous: 'Subtotal', fro: 'solo en francés', m12: '12 meses', top: 'Páginas más leídas', tous: 'Todos los sitios', vues: 'vistas' },
-    it: { per: ['30 giorni', '120 giorni', '12 mesi'], perT: 'Periodo', evol: 'Var.', evolT: 'Variazione rispetto ai {j} giorni precedenti', nouv: 'nessun periodo precedente confrontabile', sous: 'Subtotale', fro: 'solo in francese', m12: '12 mesi', top: 'Pagine più lette', tous: 'Tutti i siti', vues: 'visualizzazioni' },
-    pt: { per: ['30 dias', '120 dias', '12 meses'], perT: 'Período', evol: 'Evol.', evolT: 'Evolução face aos {j} dias anteriores', nouv: 'sem período anterior comparável', sous: 'Subtotal', fro: 'só em francês', m12: '12 meses', top: 'Páginas mais lidas', tous: 'Todos os sites', vues: 'visualizações' }
+    fr: { per: ['30 jours', '120 jours', '12 mois'], perT: 'Période', evol: 'Évol.', evolT: 'Évolution par rapport aux {j} jours précédents', nouv: 'pas de période précédente comparable', sous: 'Sous-total', fro: 'français uniquement', m12: '12 mois' },
+    en: { per: ['30 days', '120 days', '12 months'], perT: 'Period', evol: 'Change', evolT: 'Change vs the previous {j} days', nouv: 'no comparable previous period', sous: 'Subtotal', fro: 'French only', m12: '12 months' },
+    de: { per: ['30 Tage', '120 Tage', '12 Monate'], perT: 'Zeitraum', evol: 'Änd.', evolT: 'Veränderung gegenüber den {j} Tagen davor', nouv: 'kein vergleichbarer Vorzeitraum', sous: 'Zwischensumme', fro: 'nur Französisch', m12: '12 Monate' },
+    es: { per: ['30 días', '120 días', '12 meses'], perT: 'Periodo', evol: 'Evol.', evolT: 'Evolución respecto a los {j} días anteriores', nouv: 'sin periodo anterior comparable', sous: 'Subtotal', fro: 'solo en francés', m12: '12 meses' },
+    it: { per: ['30 giorni', '120 giorni', '12 mesi'], perT: 'Periodo', evol: 'Var.', evolT: 'Variazione rispetto ai {j} giorni precedenti', nouv: 'nessun periodo precedente confrontabile', sous: 'Subtotale', fro: 'solo in francese', m12: '12 mesi' },
+    pt: { per: ['30 dias', '120 dias', '12 meses'], perT: 'Período', evol: 'Evol.', evolT: 'Evolução face aos {j} dias anteriores', nouv: 'sem período anterior comparável', sous: 'Subtotal', fro: 'só em francês', m12: '12 meses' }
   };
   var t = T[lang] || T.fr, c = C[lang] || C.fr;
   var li = ['fr', 'en', 'de', 'es', 'it', 'pt'].indexOf(lang); if (li < 0) li = 0;
@@ -73,11 +73,6 @@
       '.mts-act .act-per{display:flex;flex-wrap:wrap;gap:.35rem;margin:.1rem 0 .7rem}' +
       '.mts-act .act-per button{font:inherit;font-size:.8rem;padding:.25rem .7rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:transparent;color:var(--txt,#1b2430);cursor:pointer}' +
       '.mts-act .act-per button[aria-pressed="true"]{background:var(--acc,#e0601f);border-color:var(--acc,#e0601f);color:#fff}' +
-      '.mts-act .act-top{margin-top:1rem;border-top:1px solid var(--line,#d3d9e1);padding-top:.8rem}' +
-      '.mts-act .act-top-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem}' +
-      '.mts-act .act-top h4{margin:0;font-size:1rem}.mts-act .act-top select{font:inherit;font-size:.82rem;padding:.2rem .4rem;border-radius:8px;border:1px solid var(--line,#d3d9e1);background:var(--card,#fff);color:var(--txt,#1b2430)}' +
-      '.mts-act .act-top ol{margin:0;padding-left:1.4rem;font-size:.86rem}.mts-act .act-top li{margin:.25rem 0}' +
-      '.mts-act .act-top li a{color:var(--acc,#e0601f);text-decoration:none;font-weight:600;overflow-wrap:anywhere}.mts-act .act-top li small{color:var(--mut,#5a6676);margin-left:.35rem;white-space:nowrap}';
     document.head.appendChild(st);
   }
 
@@ -154,36 +149,15 @@
     if (anciens.length) groupe(anciens, t[8]);  /* sites historiques en premier, puis les sites actuels */
     if (sites.length) groupe(sites, t[9]);
     h += '</tbody><tfoot><tr><td>' + t[7] + '</td>' + cellules(tot) + '</tr></tfoot></table></div>';
-    if (complet) h += pagesLues(lignes, per, o.topSite);
     var dm = new Date(d.maj + 'T12:00:00');
     h += '<p class="act-maj">' + t[5] + ' ' + dm.toLocaleDateString(t[6], { day: 'numeric', month: 'long', year: 'numeric' }) + ' · Google Analytics</p>';
     return h;
   }
 
-  /* Pages les plus lues sur la période, tous sites confondus ou pour un site. */
-  function pagesLues(lignes, per, topSite) {
-    var choix = lignes.filter(function (s) { return !topSite || s.site === topSite; });
-    var pages = [];
-    choix.forEach(function (s) { (val(s, per).top || []).forEach(function (p) { pages.push({ s: s, p: p }); }); });
-    pages.sort(function (a, b) { return b.p.v - a.p.v; });
-    pages = pages.slice(0, 10);
-    if (!pages.length && !topSite) return '';
-    var opts = '<option value="">' + esc(c.tous) + '</option>' + lignes.map(function (s) {
-      return '<option value="' + esc(s.site) + '"' + (s.site === topSite ? ' selected' : '') + '>' + esc(nomDe(s)) + '</option>';
-    }).join('');
-    return '<div class="act-top"><div class="act-top-t"><h4>' + esc(c.top) + '</h4><select aria-label="' + esc(c.top) + '">' + opts + '</select></div><ol>' +
-      pages.map(function (x) {
-        var brut = (x.p.t || '').trim();
-        var titre = brut.replace(/\s*[–—|-]\s*Mon ?Tir ?Sportif\s*$/i, '').replace(/^(Mon ?Tir ?Sportif|MTS Entrainement)\s*[–—|:-]\s*/i, '') || brut || x.p.p;
-        return '<li><a href="https://' + esc(x.p.h + x.p.p) + '" target="_blank" rel="noopener">' + esc(titre) + '</a><small>' +
-          (topSite ? '' : esc(nomDe(x.s)) + ' · ') + fmt(x.p.v) + ' ' + esc(c.vues) + '</small></li>';
-      }).join('') + '</ol></div>';
-  }
-
   function dessiner(el, d) {
-    var etat = el.mtsAct || (el.mtsAct = { per: d.jours || 120, topSite: '' });
+    var etat = el.mtsAct || (el.mtsAct = { per: d.jours || 120 });
     if (d.periodes && d.periodes.map(String).indexOf(String(etat.per)) < 0) etat.per = d.periodes[0];
-    var h = html(d, { hist: el.hasAttribute('data-historiques'), complet: el.hasAttribute('data-complet'), per: etat.per, topSite: etat.topSite });
+    var h = html(d, { hist: el.hasAttribute('data-historiques'), complet: el.hasAttribute('data-complet'), per: etat.per });
     if (!h) return;
     el.classList.add('mts-act');
     el.innerHTML = el.hasAttribute('data-sans-titre') ? h.replace(/^<h3>.*?<\/h3>/, '') : h;
@@ -194,11 +168,6 @@
         var b = e.target.closest && e.target.closest('button[data-per]'); if (!b || !data) return;
         etat.per = b.getAttribute('data-per'); dessiner(el, data);
         var nb = el.querySelector('button[data-per="' + etat.per + '"]'); if (nb) nb.focus();
-      });
-      el.addEventListener('change', function (e) {
-        if (!e.target.matches || !e.target.matches('.act-top select') || !data) return;
-        etat.topSite = e.target.value; dessiner(el, data);
-        var sel = el.querySelector('.act-top select'); if (sel) sel.focus();
       });
     }
   }

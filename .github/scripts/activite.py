@@ -3,7 +3,7 @@ Lancé chaque nuit par .github/workflows/activite.yml. L'accès (lecture seule) 
 secret GitHub GA_CREDENTIALS, jamais écrit dans le dépôt.
 
 Pour chaque site : visiteurs et pages vues sur 30, 120 et 365 jours (avec la période précédente
-de même durée), pages vues par langue, les 10 pages les plus lues, et les pages vues des
+de même durée), pages vues par langue et les pages vues des
 12 derniers mois complets. Les champs « à plat » (visiteurs, vues, langues…) restent ceux des
 120 jours, pour les pages qui utilisent encore l'ancien affichage."""
 import json, os, re, datetime
@@ -13,7 +13,6 @@ from google.auth.transport.requests import AuthorizedSession
 PROPRIETE = os.environ.get("GA_PROPERTY", "565356596")
 PERIODES = [30, 120, 365]  # périodes proposées (en jours)
 DEFAUT = 120               # période des champs « à plat »
-TOP = 10                   # pages les plus lues gardées par site et par période
 # Villes de centres de données : visites surtout faites par des robots, écartées du compte.
 VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses Lake", "Weihai", "Lanzhou"]
 # Sites affichés, dans l'ordre ; d'autres adresses peuvent être rattachées à un site.
@@ -84,7 +83,7 @@ def langue_de(chemin):
 
 def vide():
     return {"periodes": {str(p): {"visiteurs": 0, "vues": 0, "visiteurs_prec": 0, "vues_prec": 0,
-                                  "langues": {l: 0 for l in LANGUES}, "pages": {}} for p in PERIODES},
+                                  "langues": {l: 0 for l in LANGUES}} for p in PERIODES},
             "mois": {m: 0 for m in MOIS}}
 
 
@@ -115,21 +114,18 @@ def releve(prop, site_de):
             suf = "" if nom[0] == "c" else "_prec"
             per["visiteurs" + suf] += u  # alias additionnés : approximation négligeable
             per["vues" + suf] += v
-    # 2) Pages : vues par langue (début de l'adresse : /en/, /de/… ; sinon français) et pages les plus lues.
+    # 2) Pages vues par langue (début de l'adresse : /en/, /de/… ; sinon français).
     lignes = rapport(prop, {"dateRanges": [plage(f"c{p}", f"{p}daysAgo", "yesterday") for p in PERIODES],
-                            "dimensions": [{"name": "hostName"}, {"name": "pagePath"}, {"name": "pageTitle"}],
+                            "dimensions": [{"name": "hostName"}, {"name": "pagePath"}],
                             "metrics": [{"name": "screenPageViews"}], "limit": 250000})
     for ligne in lignes:
-        hote, chemin, titre, nom = (x["value"] for x in ligne["dimensionValues"])
+        hote, chemin, nom = (x["value"] for x in ligne["dimensionValues"])
         k = cle(hote)
         if not k:
             continue
         v = int(ligne["metricValues"][0]["value"])
         per = res[k]["periodes"][nom[1:]]
         per["langues"][langue_de(chemin)] += v
-        pg = per["pages"].setdefault((hote.lower(), chemin), {"v": 0, "titres": {}})
-        pg["v"] += v
-        pg["titres"][titre] = pg["titres"].get(titre, 0) + v
     # 3) Pages vues par mois sur les 12 derniers mois complets.
     lignes = rapport(prop, {"dateRanges": [plage("m", debut_mois.isoformat(), fin_mois.isoformat())],
                             "dimensions": [{"name": "hostName"}, {"name": "yearMonth"}],
@@ -146,12 +142,7 @@ def releve(prop, site_de):
 def finir(cle_site, adresse, r, groupe=None):
     """Met en forme un site pour le JSON (champs à plat de la période par défaut + détail par période)."""
     r = r or vide()
-    periodes = {}
-    for p, per in r["periodes"].items():
-        pages = sorted(per.pop("pages").items(), key=lambda kv: -kv[1]["v"])[:TOP]
-        per["top"] = [{"h": h, "p": ch, "t": max(pg["titres"], key=pg["titres"].get).strip(), "v": pg["v"]}
-                      for (h, ch), pg in pages]
-        periodes[p] = per
+    periodes = r["periodes"]
     base = periodes[str(DEFAUT)]
     sortie = dict(site=cle_site, adresse=adresse)
     if groupe:
