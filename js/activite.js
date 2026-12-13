@@ -41,6 +41,9 @@
     thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot'],
     club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'],
     handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'],
+    juge: ['Juge', 'Refereeing', 'Kampfrichter', 'Arbitraje', 'Arbitraggio', 'Arbitragem'],
+    iau: ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta'],
+    prov: ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'],
     guide: ['Guide', 'Guide', 'Wegweiser', 'Guía', 'Guida', 'Guia']
   };
   var NOMS_FIXES = { mtsfr: 'MonTirSportif.fr', mtscom: 'MonTirSportif.com', mtsentr: 'Entrainement.MonTirSportif.fr' };
