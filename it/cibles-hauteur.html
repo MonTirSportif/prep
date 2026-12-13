@@ -31,7 +31,7 @@
 <meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../img/app/apple-touch-icon-v2.png">
-<link rel="stylesheet" href="../css/site.css?v=20261213stab2">
+<link rel="stylesheet" href="../css/site.css?v=20261213hc">
 <script src="../js/i18n-it.js?v=20261213cib"></script><script src="../js/routes.js" data-base=""></script>
 
 
@@ -61,10 +61,10 @@
 <label>Specialità<select id="hc-disc"><option value="10|140">10 m (centro a 140 cm)</option><option value="25|140">25 m (centro a 140 cm)</option><option value="50|75">50 m (centro a 75 cm)</option></select></label>
 <label>Distanza di allenamento (m)<input id="hc-dc" min="0.5" step="0.5" type="number" value="5"/></label>
 </div>
-<p class="hc-out" id="hc-out"></p></div>
+<p class="hc-out" id="hc-out"></p><figure class="hc-live" id="hc-svg" aria-hidden="true"></figure><script src="../js/hc-schema.js?v=1"></script><script>(function(){var box=document.getElementById('hc-svg');function d(){var ht=parseFloat(document.getElementById('hc-ht').value),v=document.getElementById('hc-disc').value.split('|'),dd=+v[0],hd=+v[1],dc=parseFloat(document.getElementById('hc-dc').value);if(!(ht>0)||!(dc>0)||dc>dd||!window.hcSchema){box.innerHTML='';return}var hc=(hd-ht)*dc/dd+ht,n=function(x){return String(Math.round(x*10)/10).replace('.',',')};box.innerHTML=hcSchema(ht,hd,dc,dd,{L:{ht:Math.round(ht)+' cm',hc:Math.round(hc)+' cm',hd:hd+' cm',dc:n(dc)+' m',dd:dd+' m'}})}['hc-ht','hc-disc','hc-dc'].forEach(function(i){var e=document.getElementById(i);e.addEventListener('input',d);e.addEventListener('change',d)});d()})();</script></div>
 <div>
 <div class="card"><h3><svg class="h3i" aria-hidden="true"><use href="../img/icones.svg#i-target"/></svg>La formula</h3><p style="font-family:ui-monospace,monospace">HC = ((HD − HT) × DC / DD) + HT</p>
-<figure class="schema"><img src="../img/schemas/auto/imprimer-ses-cibles-hauteur-cible-it.svg" alt="HC, HT, HD, DC, DD" loading="lazy" width="640" height="310"><figcaption>Calcolo l’altezza del mio bersaglio</figcaption></figure><ul class="check"><li><b>HC</b>: altezza del centro del bersaglio di allenamento</li><li><b>HT</b>: altezza dei tuoi occhi</li><li><b>HD</b>: altezza ufficiale (140 o 75 cm)</li><li><b>DC</b>: distanza di allenamento</li><li><b>DD</b>: distanza ufficiale (10, 25 o 50 m)</li></ul></div>
+<figure class="schema"><img src="../img/schemas/hauteur-cible-angle.svg" alt="Schema del calcolo dell’altezza del bersaglio" loading="lazy" width="720" height="330"><figcaption>Stesso angolo: il bersaglio di allenamento è sulla linea tra i vostri occhi e il bersaglio ufficiale.</figcaption></figure><ul class="check"><li><b>HC</b>: altezza del centro del bersaglio di allenamento</li><li><b>HT</b>: altezza dei tuoi occhi</li><li><b>HD</b>: altezza ufficiale (140 o 75 cm)</li><li><b>DC</b>: distanza di allenamento</li><li><b>DD</b>: distanza ufficiale (10, 25 o 50 m)</li></ul></div>
 </div>
 </div>
 <figure class="cib-fig"><img alt="Schema del calcolo dell’altezza del bersaglio" loading="lazy" src="https://www.montirsportif.com/wp-content/uploads/2026/02/Thales-hauteur-de-cible-1024x576.png"/></figure>

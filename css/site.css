@@ -504,3 +504,7 @@ header .bar>.logo{min-height:38px}
 @media(max-width:900px){header #nav{display:none!important}}
 @media print{.fav-btn.mts-favc,.mts-fh{display:none!important}.theme-head>.back{margin-top:0!important}.hero>div:first-child::before{display:none}.theme-head>.print-btn{display:none!important}}
 /* fin stabilité au chargement */
+/* Hauteur de la cible : schéma vivant sous le calculateur */
+.hc-live{margin:.8rem 0 0;border-radius:12px;overflow:hidden;background:var(--card,#fff);border:1px solid var(--line)}
+.hc-live svg{display:block;width:100%;height:auto}
+.hc-live:empty{display:none}

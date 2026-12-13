@@ -31,7 +31,7 @@
 <meta content="Vorbereitung" name="apple-mobile-web-app-title"/>
 <meta content="#e9ecf0" name="theme-color"/>
 <link href="../img/app/apple-touch-icon-v2.png" rel="apple-touch-icon"/>
-<link href="../css/site.css?v=20261213stab2" rel="stylesheet"/>
+<link href="../css/site.css?v=20261213hc" rel="stylesheet"/>
 <script data-base="" src="../js/routes.js"></script>
 <link as="font" crossorigin="" href="../fonts/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <meta content="summary_large_image" name="twitter:card"/>
@@ -55,10 +55,10 @@
 <label>Disziplin<select id="hc-disc"><option value="10|140">10 m (Mitte bei 140 cm)</option><option value="25|140">25 m (Mitte bei 140 cm)</option><option value="50|75">50 m (Mitte bei 75 cm)</option></select></label>
 <label>Trainingsdistanz (m)<input id="hc-dc" min="0.5" step="0.5" type="number" value="5"/></label>
 </div>
-<p class="hc-out" id="hc-out"></p></div>
+<p class="hc-out" id="hc-out"></p><figure class="hc-live" id="hc-svg" aria-hidden="true"></figure><script src="../js/hc-schema.js?v=1"></script><script>(function(){var box=document.getElementById('hc-svg');function d(){var ht=parseFloat(document.getElementById('hc-ht').value),v=document.getElementById('hc-disc').value.split('|'),dd=+v[0],hd=+v[1],dc=parseFloat(document.getElementById('hc-dc').value);if(!(ht>0)||!(dc>0)||dc>dd||!window.hcSchema){box.innerHTML='';return}var hc=(hd-ht)*dc/dd+ht,n=function(x){return String(Math.round(x*10)/10).replace('.',',')};box.innerHTML=hcSchema(ht,hd,dc,dd,{L:{ht:Math.round(ht)+' cm',hc:Math.round(hc)+' cm',hd:hd+' cm',dc:n(dc)+' m',dd:dd+' m'}})}['hc-ht','hc-disc','hc-dc'].forEach(function(i){var e=document.getElementById(i);e.addEventListener('input',d);e.addEventListener('change',d)});d()})();</script></div>
 <div>
 <div class="card"><h3><svg class="h3i" aria-hidden="true"><use href="../img/icones.svg#i-target"/></svg>Die Formel</h3><p style="font-family:ui-monospace,monospace">HC = ((HD − HT) × DC / DD) + HT</p>
-<figure class="schema"><img src="../img/schemas/auto/imprimer-ses-cibles-hauteur-cible-de.svg" alt="HC, HT, HD, DC, DD" loading="lazy" width="640" height="310"><figcaption>Ich berechne meine Scheibenhöhe</figcaption></figure><ul class="check"><li><b>HC</b>: Höhe der Mitte der Trainingsscheibe</li><li><b>HT</b>: deine Augenhöhe</li><li><b>HD</b>: offizielle Höhe (140 oder 75 cm)</li><li><b>DC</b>: Trainingsdistanz</li><li><b>DD</b>: offizielle Distanz (10, 25 oder 50 m)</li></ul></div>
+<figure class="schema"><img src="../img/schemas/hauteur-cible-angle.svg" alt="Schema der Berechnung der Scheibenhöhe" loading="lazy" width="720" height="330"><figcaption>Gleicher Winkel: Die Trainingsscheibe liegt auf der Linie zwischen deinen Augen und der offiziellen Scheibe.</figcaption></figure><ul class="check"><li><b>HC</b>: Höhe der Mitte der Trainingsscheibe</li><li><b>HT</b>: deine Augenhöhe</li><li><b>HD</b>: offizielle Höhe (140 oder 75 cm)</li><li><b>DC</b>: Trainingsdistanz</li><li><b>DD</b>: offizielle Distanz (10, 25 oder 50 m)</li></ul></div>
 </div>
 </div>
 <figure class="cib-fig"><img alt="Schema der Berechnung der Scheibenhöhe" loading="lazy" src="https://www.montirsportif.com/wp-content/uploads/2026/02/Thales-hauteur-de-cible-1024x576.png"/></figure>
