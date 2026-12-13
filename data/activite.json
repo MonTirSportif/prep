@@ -179,6 +179,23 @@
    }
   },
   {
+   "site": "mtsfr",
+   "adresse": "https://www.montirsportif.fr/",
+   "groupe": "historique",
+   "visiteurs": 10866,
+   "vues": 27442,
+   "visiteurs_prec": 10438,
+   "vues_prec": 24199,
+   "langues": {
+    "fr": 27442,
+    "en": 0,
+    "de": 0,
+    "es": 0,
+    "it": 0,
+    "pt": 0
+   }
+  },
+  {
    "site": "mtscom",
    "adresse": "https://www.montirsportif.com/",
    "groupe": "historique",
