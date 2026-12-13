@@ -1,6 +1,6 @@
 /* MonTirSportif – site Préparation du tireur : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-prep-2026-12-13-stab2';
+var VERSION = 'mts-prep-2026-12-13-cibles';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -29,6 +29,10 @@ var PRECACHE = [
   "s-entrainer.html",
   "journal-main-gauche.html",
   "imprimer-ses-cibles.html",
+  "cibles-hauteur.html",
+  "cibles-10m.html",
+  "cibles-vitesse-olympique.html",
+  "cibles-rink-scatt.html",
   "dopage.html",
   "tir-et-sante.html",
   "la-stabilite.html",
