@@ -173,7 +173,8 @@
     }).join('');
     return '<div class="act-top"><div class="act-top-t"><h4>' + esc(c.top) + '</h4><select aria-label="' + esc(c.top) + '">' + opts + '</select></div><ol>' +
       pages.map(function (x) {
-        var titre = (x.p.t || '').replace(/\s*[–—|-]\s*MonTirSportif\s*$/i, '') || x.p.p;
+        var brut = (x.p.t || '').trim();
+        var titre = brut.replace(/\s*[–—|-]\s*Mon ?Tir ?Sportif\s*$/i, '').replace(/^Mon ?Tir ?Sportif\s*[–—|:-]\s*/i, '') || brut || x.p.p;
         return '<li><a href="https://' + esc(x.p.h + x.p.p) + '" target="_blank" rel="noopener">' + esc(titre) + '</a><small>' +
           (topSite ? '' : esc(nomDe(x.s)) + ' · ') + fmt(x.p.v) + ' ' + esc(c.vues) + '</small></li>';
       }).join('') + '</ol></div>';
