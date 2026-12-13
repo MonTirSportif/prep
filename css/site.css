@@ -508,4 +508,4 @@ header .bar>.logo{min-height:38px}
 .hc-live{margin:.8rem 0 0;border-radius:12px;overflow:hidden;background:var(--card,#fff);border:1px solid var(--line)}
 .hc-live svg{display:block;width:100%;height:auto}
 .hc-live:empty{display:none}
-#hauteur-cible > .cib-fig{margin-left:auto;margin-right:auto}
+#hauteur-cible > .cib-fig{margin-left:auto;margin-right:auto;max-width:none}
