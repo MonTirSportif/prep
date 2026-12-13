@@ -3,17 +3,17 @@
    GitHub depuis Google Analytics. S'affiche dans #activite-sites et dans tout élément [data-mts-activite]
    (le pied de page commun de tous les sites en contient un).
    Les sites historiques (montirsportif.fr, montirsportif.com, entrainement.montirsportif.fr : "groupe": "historique") ne s'affichent
-   que dans les éléments portant l'attribut data-historiques, sous un intertitre à part. */
+   que dans les éléments portant l'attribut data-historiques : en tête du tableau, sous leur propre intertitre. */
 (function () {
   var URL_DATA = 'https://prep.montirsportif.com/data/activite.json';
   var lang = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
   var T = {
-    fr: ['Activité des sites', 'Pages vues sur les {j} derniers jours, par site et par langue des pages.', 'Site', 'Visiteurs', 'Total', 'Mis à jour le', 'fr-FR', 'Ensemble', 'Sites historiques'],
-    en: ['Site activity', 'Page views over the last {j} days, by site and page language.', 'Site', 'Visitors', 'Total', 'Updated on', 'en-GB', 'All sites', 'Original sites'],
-    de: ['Aktivität der Websites', 'Seitenaufrufe der letzten {j} Tage, nach Website und Sprache der Seiten.', 'Website', 'Besucher', 'Gesamt', 'Aktualisiert am', 'de-DE', 'Alle', 'Ursprüngliche Websites'],
-    es: ['Actividad de los sitios', 'Páginas vistas en los últimos {j} días, por sitio e idioma de las páginas.', 'Sitio', 'Visitantes', 'Total', 'Actualizado el', 'es-ES', 'Todos', 'Sitios originales'],
-    it: ['Attività dei siti', 'Pagine viste negli ultimi {j} giorni, per sito e lingua delle pagine.', 'Sito', 'Visitatori', 'Totale', 'Aggiornato il', 'it-IT', 'Tutti', 'Siti originali'],
-    pt: ['Atividade dos sites', 'Páginas vistas nos últimos {j} dias, por site e idioma das páginas.', 'Site', 'Visitantes', 'Total', 'Atualizado em', 'pt-PT', 'Todos', 'Sites originais']
+    fr: ['Activité des sites', 'Pages vues sur les {j} derniers jours, par site et par langue des pages.', 'Site', 'Visiteurs', 'Total', 'Mis à jour le', 'fr-FR', 'Ensemble', 'Sites historiques', 'Sites actuels'],
+    en: ['Site activity', 'Page views over the last {j} days, by site and page language.', 'Site', 'Visitors', 'Total', 'Updated on', 'en-GB', 'All sites', 'Original sites', 'Current sites'],
+    de: ['Aktivität der Websites', 'Seitenaufrufe der letzten {j} Tage, nach Website und Sprache der Seiten.', 'Website', 'Besucher', 'Gesamt', 'Aktualisiert am', 'de-DE', 'Alle', 'Ursprüngliche Websites', 'Aktuelle Websites'],
+    es: ['Actividad de los sitios', 'Páginas vistas en los últimos {j} días, por sitio e idioma de las páginas.', 'Sitio', 'Visitantes', 'Total', 'Actualizado el', 'es-ES', 'Todos', 'Sitios originales', 'Sitios actuales'],
+    it: ['Attività dei siti', 'Pagine viste negli ultimi {j} giorni, per sito e lingua delle pagine.', 'Sito', 'Visitatori', 'Totale', 'Aggiornato il', 'it-IT', 'Tutti', 'Siti originali', 'Siti attuali'],
+    pt: ['Atividade dos sites', 'Páginas vistas nos últimos {j} dias, por site e idioma das páginas.', 'Site', 'Visitantes', 'Total', 'Atualizado em', 'pt-PT', 'Todos', 'Sites originais', 'Sites atuais']
   };
   var t = T[lang] || T.fr;
   var li = ['fr', 'en', 'de', 'es', 'it', 'pt'].indexOf(lang); if (li < 0) li = 0;
@@ -49,7 +49,7 @@
       '.mts-act th:first-child,.mts-act td:first-child{text-align:left;position:sticky;left:0;background:var(--card,#fff)}' +
       '.mts-act thead th{border-top:0;color:var(--mut,#5a6676);font-weight:600;font-size:.78rem}' +
       '.mts-act td.tot,.mts-act th.tot{font-weight:700}.mts-act td.vis{color:var(--mut,#5a6676)}' +
-      '.mts-act tr.act-grp th{text-align:left;border-top:2px solid var(--line,#d3d9e1);padding-top:.6rem;color:var(--mut,#5a6676);font-weight:600;font-size:.78rem}' +
+      '.mts-act tbody tr.act-grp:first-child th{border-top:0;padding-top:.35rem}.mts-act tr.act-grp th{text-align:left;border-top:2px solid var(--line,#d3d9e1);padding-top:.6rem;color:var(--mut,#5a6676);font-weight:600;font-size:.78rem}' +
       '.mts-act tfoot td{border-top:2px solid var(--line,#d3d9e1);font-weight:700}' +
       '.mts-act td a{font-weight:600;text-decoration:none;color:var(--acc,#e0601f)}' +
       '.mts-act td i{display:block;height:3px;margin-top:3px;background:var(--acc,#e0601f);border-radius:9px;opacity:.55}';
@@ -76,11 +76,12 @@
       h += '<td class="tot">' + fmt(s.vues) + '</td></tr>';
       tot.vues += s.vues; if (s.visiteurs) tot.vis += s.visiteurs;
     };
-    sites.forEach(ligne);
-    if (anciens.length) {
-      h += '<tr class="act-grp"><th colspan="' + (3 + (aLangues ? LANGS.length : 0)) + '">' + t[8] + '</th></tr>';
-      anciens.forEach(ligne);
+    var grp = function (txt) { h += '<tr class="act-grp"><th colspan="' + (3 + (aLangues ? LANGS.length : 0)) + '">' + txt + '</th></tr>'; };
+    if (anciens.length) {  /* sites historiques en premier, puis les sites actuels */
+      grp(t[8]); anciens.forEach(ligne);
+      if (sites.length) grp(t[9]);
     }
+    sites.forEach(ligne);
     h += '</tbody><tfoot><tr><td>' + t[7] + '</td><td class="vis"></td>';
     if (aLangues) LANGS.forEach(function (l) { h += '<td>' + fmt(tot[l]) + '</td>'; });
     h += '<td class="tot">' + fmt(tot.vues) + '</td></tr></tfoot></table></div>';
