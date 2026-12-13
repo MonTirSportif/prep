@@ -251,7 +251,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     if (!bar || !nav) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'burger'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'mnav');
-    b.innerHTML = ico('menu') + 'Menu';
+    b.innerHTML = ico('menu') + '<span class="bl">Menu</span>';
     var srch = bar.querySelector('.srch-btn');
     bar.insertBefore(b, srch || null);
 
