@@ -127,6 +127,8 @@ def proprietes_par_mesure():
         r.raise_for_status()
         j = r.json()
         for compte in j.get("accountSummaries", []):
+            print(f"Compte Analytics visible : {compte.get('displayName', '?')} "
+                  f"({len(compte.get('propertySummaries', []))} propriété(s))")
             for p in compte.get("propertySummaries", []):
                 pid = p["property"].split("/")[-1]
                 rf = s.get(f"https://analyticsadmin.googleapis.com/v1beta/properties/{pid}/dataStreams",
@@ -141,6 +143,18 @@ def proprietes_par_mesure():
         if not jeton:
             return trouve
 
+
+# Diagnostic : adresse du compte Google de GA_CREDENTIALS, masquée en partie (journaux publics).
+try:
+    ti = s.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": cred.token}, timeout=30).json()
+    mel = ti.get("email", "")
+    if mel:
+        nom, _, dom = mel.partition("@")
+        print(f"Compte Google utilisé : {nom[:3]}{'*' * max(1, len(nom) - 3)}@{dom}")
+    else:
+        print("Compte Google utilisé : adresse non communiquée (droit « email » absent du jeton).")
+except Exception as e:
+    print(f"Compte Google utilisé : inconnu ({e}).")
 
 historiques, mesures = [], None
 for h in HISTORIQUES:
