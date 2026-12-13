@@ -1,17 +1,19 @@
 /* Activité des sites MonTirSportif : tableau des pages vues par site (lignes) et par langue (colonnes).
    Données : https://prep.montirsportif.com/data/activite.json, mises à jour chaque nuit par une tâche
    GitHub depuis Google Analytics. S'affiche dans #activite-sites et dans tout élément [data-mts-activite]
-   (le pied de page commun de tous les sites en contient un). */
+   (le pied de page commun de tous les sites en contient un).
+   Les sites historiques (montirsportif.fr, montirsportif.com : "groupe": "historique") ne s'affichent
+   que dans les éléments portant l'attribut data-historiques, sous un intertitre à part. */
 (function () {
   var URL_DATA = 'https://prep.montirsportif.com/data/activite.json';
   var lang = (document.documentElement.lang || 'fr').slice(0, 2).toLowerCase();
   var T = {
-    fr: ['Activité des sites', 'Pages vues sur les {j} derniers jours, par site et par langue des pages.', 'Site', 'Visiteurs', 'Total', 'Mis à jour le', 'fr-FR', 'Ensemble'],
-    en: ['Site activity', 'Page views over the last {j} days, by site and page language.', 'Site', 'Visitors', 'Total', 'Updated on', 'en-GB', 'All sites'],
-    de: ['Aktivität der Websites', 'Seitenaufrufe der letzten {j} Tage, nach Website und Sprache der Seiten.', 'Website', 'Besucher', 'Gesamt', 'Aktualisiert am', 'de-DE', 'Alle'],
-    es: ['Actividad de los sitios', 'Páginas vistas en los últimos {j} días, por sitio e idioma de las páginas.', 'Sitio', 'Visitantes', 'Total', 'Actualizado el', 'es-ES', 'Todos'],
-    it: ['Attività dei siti', 'Pagine viste negli ultimi {j} giorni, per sito e lingua delle pagine.', 'Sito', 'Visitatori', 'Totale', 'Aggiornato il', 'it-IT', 'Tutti'],
-    pt: ['Atividade dos sites', 'Páginas vistas nos últimos {j} dias, por site e idioma das páginas.', 'Site', 'Visitantes', 'Total', 'Atualizado em', 'pt-PT', 'Todos']
+    fr: ['Activité des sites', 'Pages vues sur les {j} derniers jours, par site et par langue des pages.', 'Site', 'Visiteurs', 'Total', 'Mis à jour le', 'fr-FR', 'Ensemble', 'Sites historiques'],
+    en: ['Site activity', 'Page views over the last {j} days, by site and page language.', 'Site', 'Visitors', 'Total', 'Updated on', 'en-GB', 'All sites', 'Original sites'],
+    de: ['Aktivität der Websites', 'Seitenaufrufe der letzten {j} Tage, nach Website und Sprache der Seiten.', 'Website', 'Besucher', 'Gesamt', 'Aktualisiert am', 'de-DE', 'Alle', 'Ursprüngliche Websites'],
+    es: ['Actividad de los sitios', 'Páginas vistas en los últimos {j} días, por sitio e idioma de las páginas.', 'Sitio', 'Visitantes', 'Total', 'Actualizado el', 'es-ES', 'Todos', 'Sitios originales'],
+    it: ['Attività dei siti', 'Pagine viste negli ultimi {j} giorni, per sito e lingua delle pagine.', 'Sito', 'Visitatori', 'Totale', 'Aggiornato il', 'it-IT', 'Tutti', 'Siti originali'],
+    pt: ['Atividade dos sites', 'Páginas vistas nos últimos {j} dias, por site e idioma das páginas.', 'Site', 'Visitantes', 'Total', 'Atualizado em', 'pt-PT', 'Todos', 'Sites originais']
   };
   var t = T[lang] || T.fr;
   var li = ['fr', 'en', 'de', 'es', 'it', 'pt'].indexOf(lang); if (li < 0) li = 0;
@@ -26,7 +28,9 @@
     thot: ['Thot', 'Thot', 'Thot', 'Thot', 'Thot', 'Thot'],
     club: ['Club', 'Club', 'Verein', 'Club', 'Club', 'Clube'],
     handi: ['Handi', 'Para shooting', 'Para-Schießen', 'Para-tiro', 'Para-tiro', 'Para-tiro'],
-    guide: ['Guide', 'Guide', 'Wegweiser', 'Guía', 'Guida', 'Guia']
+    guide: ['Guide', 'Guide', 'Wegweiser', 'Guía', 'Guida', 'Guia'],
+    mtsfr: ['MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr', 'MonTirSportif.fr'],
+    mtscom: ['MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com', 'MonTirSportif.com']
   };
   var LANGS = ['fr', 'en', 'de', 'es', 'it', 'pt'];
   var fmt = function (n) { return n == null ? '–' : (n === 0 ? '·' : n.toLocaleString(t[6])); };
@@ -44,28 +48,38 @@
       '.mts-act th:first-child,.mts-act td:first-child{text-align:left;position:sticky;left:0;background:var(--card,#fff)}' +
       '.mts-act thead th{border-top:0;color:var(--mut,#5a6676);font-weight:600;font-size:.78rem}' +
       '.mts-act td.tot,.mts-act th.tot{font-weight:700}.mts-act td.vis{color:var(--mut,#5a6676)}' +
+      '.mts-act tr.act-grp th{text-align:left;border-top:2px solid var(--line,#d3d9e1);padding-top:.6rem;color:var(--mut,#5a6676);font-weight:600;font-size:.78rem}' +
       '.mts-act tfoot td{border-top:2px solid var(--line,#d3d9e1);font-weight:700}' +
       '.mts-act td a{font-weight:600;text-decoration:none;color:var(--acc,#e0601f)}' +
       '.mts-act td i{display:block;height:3px;margin-top:3px;background:var(--acc,#e0601f);border-radius:9px;opacity:.55}';
     document.head.appendChild(st);
   }
 
-  function html(d) {
-    var sites = (d.sites || []).filter(function (s) { return s.vues > 0; }).sort(function (a, b) { return b.vues - a.vues; });
-    if (!sites.length) return '';
-    var max = sites[0].vues, tot = { vis: 0, vues: 0 }, aLangues = sites.some(function (s) { return s.langues; });
+  function html(d, hist) {
+    var tri = function (a, b) { return b.vues - a.vues; };
+    var tous = (d.sites || []).filter(function (s) { return s.vues > 0; });
+    var sites = tous.filter(function (s) { return s.groupe !== 'historique'; }).sort(tri);
+    var anciens = hist ? tous.filter(function (s) { return s.groupe === 'historique'; }).sort(tri) : [];
+    var lignes = sites.concat(anciens);
+    if (!lignes.length) return '';
+    var max = Math.max.apply(null, lignes.map(function (s) { return s.vues; })), tot = { vis: 0, vues: 0 }, aLangues = lignes.some(function (s) { return s.langues; });
     LANGS.forEach(function (l) { tot[l] = 0; });
     var h = '<h3>' + t[0] + '</h3><p class="act-sub">' + t[1].replace('{j}', d.jours || 30) + '</p><div class="act-wrap"><table><thead><tr><th>' + t[2] + '</th><th>' + t[3] + '</th>';
     if (aLangues) LANGS.forEach(function (l) { h += '<th>' + l.toUpperCase() + '</th>'; });
     h += '<th class="tot">' + t[4] + '</th></tr></thead><tbody>';
-    sites.forEach(function (s) {
+    var ligne = function (s) {
       var nom = (N[s.site] || [s.site])[li] || s.site;
       h += '<tr><td><a href="' + s.adresse + '" target="_blank" rel="noopener">' + nom + '</a><i style="width:' + Math.max(4, Math.round(100 * Math.sqrt(s.vues / max))) + '%"></i></td>' +
         '<td class="vis">' + fmt(s.visiteurs) + '</td>';
       if (aLangues) LANGS.forEach(function (l) { var v = s.langues ? s.langues[l] : null; h += '<td>' + fmt(v) + '</td>'; if (v) tot[l] += v; });
       h += '<td class="tot">' + fmt(s.vues) + '</td></tr>';
       tot.vues += s.vues; if (s.visiteurs) tot.vis += s.visiteurs;
-    });
+    };
+    sites.forEach(ligne);
+    if (anciens.length) {
+      h += '<tr class="act-grp"><th colspan="' + (3 + (aLangues ? LANGS.length : 0)) + '">' + t[8] + '</th></tr>';
+      anciens.forEach(ligne);
+    }
     h += '</tbody><tfoot><tr><td>' + t[7] + '</td><td class="vis"></td>';
     if (aLangues) LANGS.forEach(function (l) { h += '<td>' + fmt(tot[l]) + '</td>'; });
     h += '<td class="tot">' + fmt(tot.vues) + '</td></tr></tfoot></table></div>';
@@ -79,8 +93,9 @@
     if (!cibles.length || !window.fetch) return;
     style();
     var go = function (d) {
-      var h = html(d); if (!h) return;
-      Array.prototype.forEach.call(cibles, function (c) { c.classList.add('mts-act'); c.innerHTML = c.hasAttribute('data-sans-titre') ? h.replace(/^<h3>.*?<\/h3>/, '') : h; c.hidden = false; });
+      Array.prototype.forEach.call(cibles, function (c) {
+        var h = html(d, c.hasAttribute('data-historiques')); if (!h) return;
+        c.classList.add('mts-act'); c.innerHTML = c.hasAttribute('data-sans-titre') ? h.replace(/^<h3>.*?<\/h3>/, '') : h; c.hidden = false; });
     };
     if (data) return go(data);
     if (!chargement) {
