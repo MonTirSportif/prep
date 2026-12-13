@@ -764,7 +764,7 @@
   {
    "site": "juge",
    "adresse": "https://juge.montirsportif.com/",
-   "visiteurs": 10,
+   "visiteurs": 11,
    "vues": 11,
    "visiteurs_prec": 0,
    "vues_prec": 0,
@@ -778,7 +778,7 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 10,
+     "visiteurs": 11,
      "vues": 11,
      "visiteurs_prec": 0,
      "vues_prec": 0,
@@ -792,7 +792,7 @@
      }
     },
     "120": {
-     "visiteurs": 10,
+     "visiteurs": 11,
      "vues": 11,
      "visiteurs_prec": 0,
      "vues_prec": 0,
@@ -806,7 +806,7 @@
      }
     },
     "365": {
-     "visiteurs": 10,
+     "visiteurs": 11,
      "vues": 11,
      "visiteurs_prec": 0,
      "vues_prec": 0,
@@ -1061,7 +1061,7 @@
    "site": "mtsfr",
    "adresse": "https://www.montirsportif.fr/",
    "groupe": "historique",
-   "visiteurs": 10866,
+   "visiteurs": 10868,
    "vues": 27442,
    "visiteurs_prec": 10438,
    "vues_prec": 24199,
@@ -1075,7 +1075,7 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 2994,
+     "visiteurs": 2995,
      "vues": 6607,
      "visiteurs_prec": 2393,
      "vues_prec": 6297,
@@ -1089,7 +1089,7 @@
      }
     },
     "120": {
-     "visiteurs": 10866,
+     "visiteurs": 10868,
      "vues": 27442,
      "visiteurs_prec": 10438,
      "vues_prec": 24199,
