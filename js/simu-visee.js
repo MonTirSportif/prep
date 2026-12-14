@@ -6,12 +6,12 @@
   if (!box) return;
   var LG = (document.documentElement.lang || 'fr').slice(0, 2);
   var I = {
-    fr: { slide: 'Glissez le doigt n’importe où sur l’image', locked: 'Fixé : cliquez sur l’image pour le déplacer à nouveau', tolock: 'Cliquez sur l’image pour fixer', eang: 'Erreur angulaire', epar: 'Erreur parallèle', atpost: 'au guidon', ontg: 'en cible', help: 'Choisissez ce que bouge la souris (ou le doigt) sur l’image de visée : le guidon seul, ou le cran de mire avec le guidon. Le point rouge montre où part le coup sur la cible.', ma: 'Bouger le guidon (erreur angulaire)', mp: 'Bouger le cran de mire (erreur parallèle)', notch: 'Cran de mire', post: 'Guidon', right: 'à droite', left: 'à gauche', up: 'en haut', down: 'en bas', centred: 'bien aligné', imp: 'Impact', from: 'du centre', zone: 'zone', miss: 'hors cible', rule: 'À 10 m : 1 mm de décalage du guidon dans le cran ≈ 29 mm en cible ; 1 mm de décalage du cran de mire et du guidon ensemble ≈ 1 mm en cible.', zoom: 'Les décalages du guidon dans le cran sont agrandis 3 fois pour être visibles.', center: 'Recentrer', scene: 'Image de visée : cran de mire, guidon et cible', target: 'Cible pistolet 10 m avec l’impact' },
-    en: { slide: 'Slide your finger anywhere on the picture', locked: 'Locked: click the picture to move it again', tolock: 'Click the picture to lock', eang: 'Angular error', epar: 'Parallel error', atpost: 'at the front sight', ontg: 'on the target', help: 'Choose what the mouse (or your finger) moves on the sight picture: the front sight alone, or the rear notch together with the front sight. The red dot shows where the shot goes on the target.', ma: 'Move the front sight (angular error)', mp: 'Move the rear notch (parallel error)', notch: 'Rear notch', post: 'Front sight', right: 'right', left: 'left', up: 'high', down: 'low', centred: 'well aligned', imp: 'Impact', from: 'from the centre', zone: 'ring', miss: 'off the target', rule: 'At 10 m: a 1 mm front sight shift in the notch ≈ 29 mm on the target; a 1 mm shift of notch and front sight together ≈ 1 mm on the target.', zoom: 'Front sight shifts in the notch are magnified 3 times to make them visible.', center: 'Re-centre', scene: 'Sight picture: rear notch, front sight and target', target: '10 m pistol target with the impact' },
-    de: { slide: 'Ziehen Sie den Finger irgendwo über das Bild', locked: 'Fixiert: klicken Sie auf das Bild, um wieder zu bewegen', tolock: 'Klicken Sie auf das Bild, um zu fixieren', eang: 'Winkelfehler', epar: 'Parallelfehler', atpost: 'am Korn', ontg: 'auf der Scheibe', help: 'Wählen Sie, was die Maus (oder der Finger) im Visierbild bewegt: nur das Korn oder die Kimme mit dem Korn. Der rote Punkt zeigt, wo der Schuss auf der Scheibe sitzt.', ma: 'Korn bewegen (Winkelfehler)', mp: 'Kimme bewegen (Parallelfehler)', notch: 'Kimme', post: 'Korn', right: 'rechts', left: 'links', up: 'hoch', down: 'tief', centred: 'gut ausgerichtet', imp: 'Treffer', from: 'von der Mitte', zone: 'Ring', miss: 'außerhalb der Scheibe', rule: 'In 10 m: 1 mm Kornabweichung in der Kimme ≈ 29 mm auf der Scheibe; 1 mm Verschiebung von Kimme und Korn zusammen ≈ 1 mm auf der Scheibe.', zoom: 'Die Kornverschiebungen in der Kimme sind dreifach vergrößert, damit man sie sieht.', center: 'Zentrieren', scene: 'Visierbild: Kimme, Korn und Scheibe', target: 'Luftpistolenscheibe 10 m mit dem Treffer' },
-    es: { slide: 'Desliza el dedo por cualquier parte de la imagen', locked: 'Fijado: haz clic en la imagen para moverlo de nuevo', tolock: 'Haz clic en la imagen para fijar', eang: 'Error angular', epar: 'Error paralelo', atpost: 'en el punto de mira', ontg: 'en el blanco', help: 'Elige qué mueve el ratón (o el dedo) en la imagen de puntería: solo el punto de mira, o la muesca con el punto de mira. El punto rojo muestra dónde va el disparo en el blanco.', ma: 'Mover el punto de mira (error angular)', mp: 'Mover la muesca (error paralelo)', notch: 'Muesca', post: 'Punto de mira', right: 'a la derecha', left: 'a la izquierda', up: 'arriba', down: 'abajo', centred: 'bien alineado', imp: 'Impacto', from: 'del centro', zone: 'zona', miss: 'fuera del blanco', rule: 'A 10 m: 1 mm de desplazamiento del punto de mira en la muesca ≈ 29 mm en el blanco; 1 mm de desplazamiento de muesca y punto de mira juntos ≈ 1 mm en el blanco.', zoom: 'Los desplazamientos del punto de mira en la muesca se amplían 3 veces para que se vean.', center: 'Recentrar', scene: 'Imagen de puntería: muesca, punto de mira y blanco', target: 'Blanco de pistola 10 m con el impacto' },
-    it: { slide: 'Fai scorrere il dito in un punto qualsiasi dell’immagine', locked: 'Bloccato: clicca sull’immagine per spostarlo di nuovo', tolock: 'Clicca sull’immagine per bloccare', eang: 'Errore angolare', epar: 'Errore parallelo', atpost: 'al mirino', ontg: 'sul bersaglio', help: 'Scegli cosa muove il mouse (o il dito) sull’immagine di mira: solo il mirino, oppure la tacca di mira con il mirino. Il punto rosso mostra dove va il colpo sul bersaglio.', ma: 'Muovere il mirino (errore angolare)', mp: 'Muovere la tacca di mira (errore parallelo)', notch: 'Tacca di mira', post: 'Mirino', right: 'a destra', left: 'a sinistra', up: 'in alto', down: 'in basso', centred: 'ben allineato', imp: 'Impatto', from: 'dal centro', zone: 'zona', miss: 'fuori bersaglio', rule: 'A 10 m: 1 mm di spostamento del mirino nella tacca ≈ 29 mm sul bersaglio; 1 mm di spostamento di tacca e mirino insieme ≈ 1 mm sul bersaglio.', zoom: 'Gli spostamenti del mirino nella tacca sono ingranditi 3 volte per renderli visibili.', center: 'Ricentra', scene: 'Immagine di mira: tacca, mirino e bersaglio', target: 'Bersaglio pistola 10 m con l’impatto' },
-    pt: { slide: 'Deslize o dedo em qualquer ponto da imagem', locked: 'Fixado: clique na imagem para o mover de novo', tolock: 'Clique na imagem para fixar', eang: 'Erro angular', epar: 'Erro paralelo', atpost: 'no ponto de mira', ontg: 'no alvo', help: 'Escolha o que o rato (ou o dedo) move na imagem de pontaria: só o ponto de mira, ou o entalhe com o ponto de mira. O ponto vermelho mostra onde vai o tiro no alvo.', ma: 'Mover o ponto de mira (erro angular)', mp: 'Mover o entalhe (erro paralelo)', notch: 'Entalhe', post: 'Ponto de mira', right: 'à direita', left: 'à esquerda', up: 'em cima', down: 'em baixo', centred: 'bem alinhado', imp: 'Impacto', from: 'do centro', zone: 'zona', miss: 'fora do alvo', rule: 'A 10 m: 1 mm de desvio do ponto de mira no entalhe ≈ 29 mm no alvo; 1 mm de desvio do entalhe e do ponto de mira juntos ≈ 1 mm no alvo.', zoom: 'Os desvios do ponto de mira no entalhe são ampliados 3 vezes para serem visíveis.', center: 'Recentrar', scene: 'Imagem de pontaria: entalhe, ponto de mira e alvo', target: 'Alvo de pistola 10 m com o impacto' }
+    fr: { pick: 'Cliquez sur le guidon ou sur le cran de mire pour le déplacer', gpost: 'Guidon : cliquez pour le fixer', gnotch: 'Cran de mire : cliquez pour le fixer', tpick: 'Touchez le guidon ou le cran de mire, puis glissez', slide: 'Glissez le doigt n’importe où sur l’image', locked: 'Fixé : cliquez sur l’image pour le déplacer à nouveau', tolock: 'Cliquez sur l’image pour fixer', eang: 'Erreur angulaire', epar: 'Erreur parallèle', atpost: 'au guidon', ontg: 'en cible', help: 'Cliquez sur le guidon pour le déplacer (erreur angulaire), ou sur le cran de mire pour déplacer le cran et le guidon ensemble (erreur parallèle). Un nouveau clic les fixe. Le point rouge montre où part le coup sur la cible.', ma: 'Bouger le guidon (erreur angulaire)', mp: 'Bouger le cran de mire (erreur parallèle)', notch: 'Cran de mire', post: 'Guidon', right: 'à droite', left: 'à gauche', up: 'en haut', down: 'en bas', centred: 'bien aligné', imp: 'Impact', from: 'du centre', zone: 'zone', miss: 'hors cible', rule: 'À 10 m : 1 mm de décalage du guidon dans le cran ≈ 29 mm en cible ; 1 mm de décalage du cran de mire et du guidon ensemble ≈ 1 mm en cible.', zoom: 'Les décalages du guidon dans le cran sont agrandis 3 fois pour être visibles.', center: 'Recentrer', scene: 'Image de visée : cran de mire, guidon et cible', target: 'Cible pistolet 10 m avec l’impact' },
+    en: { pick: 'Click the front sight or the rear notch to move it', gpost: 'Front sight: click to lock it', gnotch: 'Rear notch: click to lock it', tpick: 'Touch the front sight or the rear notch, then slide', slide: 'Slide your finger anywhere on the picture', locked: 'Locked: click the picture to move it again', tolock: 'Click the picture to lock', eang: 'Angular error', epar: 'Parallel error', atpost: 'at the front sight', ontg: 'on the target', help: 'Click the front sight to move it (angular error), or the rear notch to move notch and front sight together (parallel error). Click again to lock them. The red dot shows where the shot goes on the target.', ma: 'Move the front sight (angular error)', mp: 'Move the rear notch (parallel error)', notch: 'Rear notch', post: 'Front sight', right: 'right', left: 'left', up: 'high', down: 'low', centred: 'well aligned', imp: 'Impact', from: 'from the centre', zone: 'ring', miss: 'off the target', rule: 'At 10 m: a 1 mm front sight shift in the notch ≈ 29 mm on the target; a 1 mm shift of notch and front sight together ≈ 1 mm on the target.', zoom: 'Front sight shifts in the notch are magnified 3 times to make them visible.', center: 'Re-centre', scene: 'Sight picture: rear notch, front sight and target', target: '10 m pistol target with the impact' },
+    de: { pick: 'Klicken Sie auf das Korn oder die Kimme, um es zu bewegen', gpost: 'Korn: zum Fixieren klicken', gnotch: 'Kimme: zum Fixieren klicken', tpick: 'Tippen Sie auf Korn oder Kimme und ziehen Sie dann', slide: 'Ziehen Sie den Finger irgendwo über das Bild', locked: 'Fixiert: klicken Sie auf das Bild, um wieder zu bewegen', tolock: 'Klicken Sie auf das Bild, um zu fixieren', eang: 'Winkelfehler', epar: 'Parallelfehler', atpost: 'am Korn', ontg: 'auf der Scheibe', help: 'Klicken Sie auf das Korn, um es zu bewegen (Winkelfehler), oder auf die Kimme, um Kimme und Korn zusammen zu bewegen (Parallelfehler). Ein weiterer Klick fixiert sie. Der rote Punkt zeigt, wo der Schuss auf der Scheibe sitzt.', ma: 'Korn bewegen (Winkelfehler)', mp: 'Kimme bewegen (Parallelfehler)', notch: 'Kimme', post: 'Korn', right: 'rechts', left: 'links', up: 'hoch', down: 'tief', centred: 'gut ausgerichtet', imp: 'Treffer', from: 'von der Mitte', zone: 'Ring', miss: 'außerhalb der Scheibe', rule: 'In 10 m: 1 mm Kornabweichung in der Kimme ≈ 29 mm auf der Scheibe; 1 mm Verschiebung von Kimme und Korn zusammen ≈ 1 mm auf der Scheibe.', zoom: 'Die Kornverschiebungen in der Kimme sind dreifach vergrößert, damit man sie sieht.', center: 'Zentrieren', scene: 'Visierbild: Kimme, Korn und Scheibe', target: 'Luftpistolenscheibe 10 m mit dem Treffer' },
+    es: { pick: 'Haz clic en el punto de mira o en la muesca para moverlo', gpost: 'Punto de mira: haz clic para fijarlo', gnotch: 'Muesca: haz clic para fijarla', tpick: 'Toca el punto de mira o la muesca y desliza', slide: 'Desliza el dedo por cualquier parte de la imagen', locked: 'Fijado: haz clic en la imagen para moverlo de nuevo', tolock: 'Haz clic en la imagen para fijar', eang: 'Error angular', epar: 'Error paralelo', atpost: 'en el punto de mira', ontg: 'en el blanco', help: 'Haz clic en el punto de mira para moverlo (error angular), o en la muesca para mover muesca y punto de mira juntos (error paralelo). Un nuevo clic los fija. El punto rojo muestra dónde va el disparo en el blanco.', ma: 'Mover el punto de mira (error angular)', mp: 'Mover la muesca (error paralelo)', notch: 'Muesca', post: 'Punto de mira', right: 'a la derecha', left: 'a la izquierda', up: 'arriba', down: 'abajo', centred: 'bien alineado', imp: 'Impacto', from: 'del centro', zone: 'zona', miss: 'fuera del blanco', rule: 'A 10 m: 1 mm de desplazamiento del punto de mira en la muesca ≈ 29 mm en el blanco; 1 mm de desplazamiento de muesca y punto de mira juntos ≈ 1 mm en el blanco.', zoom: 'Los desplazamientos del punto de mira en la muesca se amplían 3 veces para que se vean.', center: 'Recentrar', scene: 'Imagen de puntería: muesca, punto de mira y blanco', target: 'Blanco de pistola 10 m con el impacto' },
+    it: { pick: 'Clicca sul mirino o sulla tacca di mira per spostarlo', gpost: 'Mirino: clicca per bloccarlo', gnotch: 'Tacca di mira: clicca per bloccarla', tpick: 'Tocca il mirino o la tacca di mira, poi fai scorrere', slide: 'Fai scorrere il dito in un punto qualsiasi dell’immagine', locked: 'Bloccato: clicca sull’immagine per spostarlo di nuovo', tolock: 'Clicca sull’immagine per bloccare', eang: 'Errore angolare', epar: 'Errore parallelo', atpost: 'al mirino', ontg: 'sul bersaglio', help: 'Clicca sul mirino per spostarlo (errore angolare), oppure sulla tacca di mira per spostare tacca e mirino insieme (errore parallelo). Un nuovo clic li blocca. Il punto rosso mostra dove va il colpo sul bersaglio.', ma: 'Muovere il mirino (errore angolare)', mp: 'Muovere la tacca di mira (errore parallelo)', notch: 'Tacca di mira', post: 'Mirino', right: 'a destra', left: 'a sinistra', up: 'in alto', down: 'in basso', centred: 'ben allineato', imp: 'Impatto', from: 'dal centro', zone: 'zona', miss: 'fuori bersaglio', rule: 'A 10 m: 1 mm di spostamento del mirino nella tacca ≈ 29 mm sul bersaglio; 1 mm di spostamento di tacca e mirino insieme ≈ 1 mm sul bersaglio.', zoom: 'Gli spostamenti del mirino nella tacca sono ingranditi 3 volte per renderli visibili.', center: 'Ricentra', scene: 'Immagine di mira: tacca, mirino e bersaglio', target: 'Bersaglio pistola 10 m con l’impatto' },
+    pt: { pick: 'Clique no ponto de mira ou no entalhe para o mover', gpost: 'Ponto de mira: clique para o fixar', gnotch: 'Entalhe: clique para o fixar', tpick: 'Toque no ponto de mira ou no entalhe e deslize', slide: 'Deslize o dedo em qualquer ponto da imagem', locked: 'Fixado: clique na imagem para o mover de novo', tolock: 'Clique na imagem para fixar', eang: 'Erro angular', epar: 'Erro paralelo', atpost: 'no ponto de mira', ontg: 'no alvo', help: 'Clique no ponto de mira para o mover (erro angular), ou no entalhe para mover entalhe e ponto de mira juntos (erro paralelo). Um novo clique fixa-os. O ponto vermelho mostra onde vai o tiro no alvo.', ma: 'Mover o ponto de mira (erro angular)', mp: 'Mover o entalhe (erro paralelo)', notch: 'Entalhe', post: 'Ponto de mira', right: 'à direita', left: 'à esquerda', up: 'em cima', down: 'em baixo', centred: 'bem alinhado', imp: 'Impacto', from: 'do centro', zone: 'zona', miss: 'fora do alvo', rule: 'A 10 m: 1 mm de desvio do ponto de mira no entalhe ≈ 29 mm no alvo; 1 mm de desvio do entalhe e do ponto de mira juntos ≈ 1 mm no alvo.', zoom: 'Os desvios do ponto de mira no entalhe são ampliados 3 vezes para serem visíveis.', center: 'Recentrar', scene: 'Imagem de pontaria: entalhe, ponto de mira e alvo', target: 'Alvo de pistola 10 m com o impacto' }
   };
   var T = I[LG] || I.fr, CL = LG === 'fr' ? ' : ' : ': ';
   function nf(x, d) { return Number(x).toLocaleString(LG === 'en' ? 'en-GB' : LG, { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -21,9 +21,9 @@
   function ring(d) { if (d - RP > RMAX) return 0; if (d <= R10 + RP) return 10; return Math.max(1, 10 - Math.ceil((d - R10 - RP) / STEP)); }
 
   var css = '.sv-app{box-sizing:border-box;width:calc(100vw - 32px);margin:1rem 0 1rem calc(50% - 50vw + 16px);background:#fff;border:1px solid var(--line,#d3d9e1);border-radius:14px;padding:1rem}' +
-    '.sv-help{margin:0 0 .7rem;font-size:.95rem}.sv-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:center}' +
-    '.sv-cv{display:block;width:100%;max-width:calc(70vh * 560 / 360);height:auto;margin:0 auto;border-radius:12px;background:#dfe3e8;touch-action:none;cursor:crosshair}' +
-    '.sv-tg svg{display:block;width:100%;max-width:min(440px,60vh);height:auto;margin:0 auto}' +
+    '.sv-help{margin:0 0 .7rem;font-size:.95rem}.sv-grid{display:grid;grid-template-columns:1fr;gap:.8rem;align-items:center}.sv-tg{order:-1}' +
+    '.sv-cv{display:block;width:100%;max-width:calc(55vh * 560 / 360);height:auto;margin:0 auto;border-radius:12px;background:#dfe3e8;touch-action:none;cursor:default}' +
+    '.sv-tg svg{display:block;width:100%;max-width:min(380px,42vh);height:auto;margin:0 auto}' +
     '.sv-live{margin:.7rem 0 .2rem;font-size:1rem;min-height:1.4em}.sv-live b{font-variant-numeric:tabular-nums}.sv-z{display:inline-block;min-width:2.2em;text-align:center;padding:.05rem .45rem;border-radius:8px;background:var(--acc,#e0601f);color:#fff;font-weight:700}' +
     '.sv-foot{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.82rem;color:var(--mut,#5a6676)}.sv-foot button{font:inherit;font-size:.9rem;padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:#fff;color:var(--txt,#1b2430);cursor:pointer}' +
     '.sv-mode{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .7rem}.sv-mode button{font:inherit;font-size:.92rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:#fff;color:var(--txt,#1b2430);cursor:pointer}.sv-mode button[aria-pressed=true]{background:var(--acc,#e0601f);border-color:var(--acc,#e0601f);color:#fff;font-weight:700}' +
@@ -40,14 +40,14 @@
   svg += '<circle class="sv-pt" r="' + RP + '" fill="#e8201a" stroke="#fff" stroke-width=".7"/></svg>';
 
   box.className = 'sv-app';
-  box.innerHTML = '<p class="sv-help">' + T.help + '</p><div class="sv-mode"><button type="button" data-m="a" aria-pressed="true">' + T.ma + '</button><button type="button" data-m="p" aria-pressed="false">' + T.mp + '</button></div><div class="sv-grid"><canvas class="sv-cv" width="560" height="360" role="img" aria-label="' + T.scene + '"></canvas><div class="sv-tg">' + svg + '</div></div>' +
+  box.innerHTML = '<p class="sv-help">' + T.help + '</p><div class="sv-grid"><canvas class="sv-cv" width="560" height="360" role="img" aria-label="' + T.scene + '"></canvas><div class="sv-tg">' + svg + '</div></div>' +
     '<div class="sv-ind"><div data-i="a"><div class="sv-it"><b>' + T.eang + '</b><span></span></div><div class="sv-bar"><i></i></div></div><div data-i="p"><div class="sv-it"><b>' + T.epar + '</b><span></span></div><div class="sv-bar"><i></i></div></div></div><p class="sv-live" aria-live="polite"></p><div class="sv-foot"><button type="button">' + T.center + '</button><span>' + T.rule + '</span></div>';
   var cv = box.querySelector('canvas'), c = cv.getContext('2d'), pt = box.querySelector('.sv-pt'), live = box.querySelector('.sv-live');
   var W = 560, H = 360, DPR = Math.min(2, window.devicePixelRatio || 1);
   cv.width = W * DPR; cv.height = H * DPR; c.scale(DPR, DPR);
 
   var SX = 21, CX = W / 2, TOPY = 232, PW = 85, NW = 112, KP = 1.5, VR = 29.75 * KP, CARD = 85 * KP, VY = TOPY - 42 - VR;
-  var A = { x: 0, y: 0 }, P = { x: 0, y: 0 }, MODE = 'a', LOCK = false, MOUSE = false, TOUCH = false, DRAG = null;   /* A : guidon dans le cran (mm) ; P : cran + guidon décalés ensemble (mm en cible) */                             /* décalage du guidon dans le cran (mm) */
+  var A = { x: 0, y: 0 }, P = { x: 0, y: 0 }, GRAB = null, HOVER = null, LASTW = 'a', MOUSE = false, TOUCH = false;   /* A : guidon dans le cran (mm) ; P : cran + guidon décalés ensemble (mm en cible) */                             /* décalage du guidon dans le cran (mm) */
   var FILT = false; try { c.filter = 'blur(2px)'; FILT = c.filter === 'blur(2px)'; c.filter = 'none'; } catch (e) {}
 
   function draw() {
@@ -60,11 +60,19 @@
     c.beginPath(); c.arc(CX + x * KP, VY - y * KP, 4.5, 0, 7); c.fillStyle = '#e8201a'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke();
     c.fillStyle = '#15181c'; c.fillRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
     c.fillStyle = '#1f2328'; c.fillRect(-W, TOPY + oy, W + CX + ox - NW / 2, H); c.fillRect(CX + ox + NW / 2, TOPY + oy, W * 2, H);
-    if (MOUSE || (TOUCH && !DRAG)) {
-      var tx = TOUCH && !MOUSE ? T.slide : LOCK ? T.locked : T.tolock; c.font = '600 13px system-ui,sans-serif'; c.textAlign = 'left';
-      var w = c.measureText(tx).width + 20; c.fillStyle = LOCK ? 'rgba(224,96,31,.92)' : 'rgba(27,36,48,.7)';
-      c.beginPath(); if (c.roundRect) c.roundRect(10, 10, w, 26, 13); else c.rect(10, 10, w, 26); c.fill();
-      c.fillStyle = '#fff'; c.fillText(tx, 20, 28);
+    if (GRAB || HOVER) {                              /* objet saisi ou survolé : contour orange */
+      var wsel = GRAB ? GRAB.w : HOVER; c.lineWidth = GRAB ? 4 : 2; c.strokeStyle = '#e0601f';
+      if (wsel === 'a') c.strokeRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
+      else { c.beginPath(); c.moveTo(0, TOPY + oy); c.lineTo(CX + ox - NW / 2, TOPY + oy); c.lineTo(CX + ox - NW / 2, H); c.moveTo(W, TOPY + oy); c.lineTo(CX + ox + NW / 2, TOPY + oy); c.lineTo(CX + ox + NW / 2, H); c.stroke(); }
+    }
+    if (MOUSE || TOUCH) {
+      var tx = GRAB && !GRAB.touch ? (GRAB.w === 'a' ? T.gpost : T.gnotch) : TOUCH && !MOUSE ? T.tpick : T.pick;
+      if (!(GRAB && GRAB.touch)) {
+        c.font = '600 13px system-ui,sans-serif'; c.textAlign = 'left';
+        var w = c.measureText(tx).width + 20; c.fillStyle = GRAB ? 'rgba(224,96,31,.92)' : 'rgba(27,36,48,.7)';
+        c.beginPath(); if (c.roundRect) c.roundRect(10, 10, w, 26, 13); else c.rect(10, 10, w, 26); c.fill();
+        c.fillStyle = '#fff'; c.fillText(tx, 20, 28);
+      }
     }
     pt.setAttribute('cx', x.toFixed(2)); pt.setAttribute('cy', (-y).toFixed(2));
     pt.style.display = Math.hypot(x, y) > 80 ? 'none' : '';
@@ -79,32 +87,38 @@
     ind('p', '<b>' + nf(ep, 0) + ' mm</b> ' + T.ontg, ep);
     live.innerHTML = T.post + CL + '<b>' + h + '</b> · ' + T.notch + CL + '<b>' + hp + '</b>' + (hp === T.centred ? '' : ' (' + T.ontg + ')') + ' → ' + T.imp + CL + '<b>' + nf(d, 0) + ' mm</b> ' + T.from + ' · ' + (r ? T.zone + ' <span class="sv-z">' + r + '</span>' : '<span class="sv-z" style="background:#5a6676">' + T.miss + '</span>');
   }
-  function move(e) {
-    var b = cv.getBoundingClientRect(), k = W / b.width;
-    var mx = (e.clientX - b.left) * k, my = (e.clientY - b.top) * k;
-    if (MODE === 'a') {
-      A.x = Math.max(-2.5, Math.min(2.5, (mx - CX - P.x * KP) / SX));
-      A.y = Math.max(-2, Math.min(2, (TOPY - P.y * KP - my) / SX));
-    } else {
-      P.x = Math.max(-75, Math.min(75, (mx - CX) / KP));
-      P.y = Math.max(-60, Math.min(60, (TOPY - my) / KP));
-    }
-    draw();
+  function pos(e) { var b = cv.getBoundingClientRect(), k = W / b.width; return { x: (e.clientX - b.left) * k, y: (e.clientY - b.top) * k }; }
+  function hit(m, tol) {                              /* guidon, cran de mire ou rien */
+    var ox = P.x * KP, oy = -P.y * KP, gx = CX + ox + A.x * SX - PW / 2, gy = TOPY + oy - A.y * SX;
+    if (m.x >= gx - tol && m.x <= gx + PW + tol && m.y >= gy - tol) return 'a';
+    if (m.y >= TOPY + oy - tol) return 'p';
+    return null;
   }
-  cv.addEventListener('pointermove', function (e) {
-    if (e.pointerType === 'mouse') { MOUSE = true; if (!LOCK) move(e); else draw(); return; }
-    if (!DRAG) return;                                /* doigt : déplacement relatif, le doigt peut rester loin du guidon */
-    var b = cv.getBoundingClientRect(), k = W / b.width, dx = (e.clientX - DRAG.x) * k, dy = (e.clientY - DRAG.y) * k;
-    if (MODE === 'a') { A.x = Math.max(-2.5, Math.min(2.5, DRAG.ax + dx / SX / 2)); A.y = Math.max(-2, Math.min(2, DRAG.ay - dy / SX / 2)); }
-    else { P.x = Math.max(-75, Math.min(75, DRAG.px + dx / KP)); P.y = Math.max(-60, Math.min(60, DRAG.py - dy / KP)); }
-    draw();
-  });
-  ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { if (DRAG) { DRAG = null; draw(); } }); });
+  function grab(w, m, touch) { GRAB = { w: w, x: m.x, y: m.y, ax: A.x, ay: A.y, px: P.x, py: P.y, touch: touch }; LASTW = w; }
+  function drag(m) {
+    var dx = m.x - GRAB.x, dy = m.y - GRAB.y, f = GRAB.touch ? 2 : 1;   /* au doigt, guidon deux fois plus fin */
+    if (GRAB.w === 'a') { A.x = Math.max(-2.5, Math.min(2.5, GRAB.ax + dx / SX / f)); A.y = Math.max(-2, Math.min(2, GRAB.ay - dy / SX / f)); }
+    else { P.x = Math.max(-75, Math.min(75, GRAB.px + dx / KP)); P.y = Math.max(-60, Math.min(60, GRAB.py - dy / KP)); }
+  }
   cv.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse') { MOUSE = true; LOCK = !LOCK; if (!LOCK) move(e); else draw(); return; }
-    TOUCH = true; cv.setPointerCapture(e.pointerId); DRAG = { x: e.clientX, y: e.clientY, ax: A.x, ay: A.y, px: P.x, py: P.y }; draw();
+    var m = pos(e);
+    if (e.pointerType === 'mouse') {
+      MOUSE = true;
+      if (GRAB) GRAB = null;                          /* nouveau clic : on fixe */
+      else { var w = hit(m, 4); if (w) grab(w, m, false); }
+    } else {
+      TOUCH = true; cv.setPointerCapture(e.pointerId);
+      grab(hit(m, 18) || LASTW, m, true);             /* touché ailleurs : on reprend le dernier choisi, sans le cacher */
+    }
+    HOVER = null; draw();
   });
+  cv.addEventListener('pointermove', function (e) {
+    var m = pos(e);
+    if (GRAB) { drag(m); draw(); return; }
+    if (e.pointerType === 'mouse') { MOUSE = true; var h = hit(m, 4); if (h !== HOVER) { HOVER = h; cv.style.cursor = h ? 'pointer' : 'default'; draw(); } }
+  });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function (e) { if (GRAB && GRAB.touch) { GRAB = null; draw(); } }); });
+  cv.addEventListener('pointerleave', function () { if (HOVER) { HOVER = null; draw(); } });
   box.querySelector('.sv-foot button').addEventListener('click', function () { A.x = 0; A.y = 0; P.x = 0; P.y = 0; draw(); });
-  box.querySelector('.sv-mode').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; MODE = b.dataset.m; LOCK = false; draw(); box.querySelectorAll('.sv-mode button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); });
   draw();
 })();
