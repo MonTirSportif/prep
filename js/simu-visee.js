@@ -38,12 +38,12 @@
 
   box.className = 'sv-app';
   box.innerHTML = '<p class="sv-help">' + T.help + '</p><div class="sv-grid"><canvas class="sv-cv" width="560" height="360" role="img" aria-label="' + T.scene + '"></canvas><div class="sv-tg">' + svg + '</div></div>' +
-    '<p class="sv-live" aria-live="polite"></p><div class="sv-foot"><button type="button">' + T.center + '</button><span>' + T.rule + '</span><span>' + T.zoom + '</span></div>';
+    '<p class="sv-live" aria-live="polite"></p><div class="sv-foot"><button type="button">' + T.center + '</button><span>' + T.rule + '</span></div>';
   var cv = box.querySelector('canvas'), c = cv.getContext('2d'), pt = box.querySelector('.sv-pt'), live = box.querySelector('.sv-live');
   var W = 560, H = 360, DPR = Math.min(2, window.devicePixelRatio || 1);
   cv.width = W * DPR; cv.height = H * DPR; c.scale(DPR, DPR);
 
-  var SX = 63, CX = W / 2, TOPY = 232, PW = 85, NW = 112, KP = 1.5, VR = 29.75 * KP, CARD = 85 * KP, VY = TOPY - 42 - VR;
+  var SX = 21, CX = W / 2, TOPY = 232, PW = 85, NW = 112, KP = 1.5, VR = 29.75 * KP, CARD = 85 * KP, VY = TOPY - 42 - VR;
   var A = { x: 0, y: 0 };                             /* décalage du guidon dans le cran (mm) */
   var FILT = false; try { c.filter = 'blur(2px)'; FILT = c.filter === 'blur(2px)'; c.filter = 'none'; } catch (e) {}
 
@@ -66,8 +66,8 @@
   }
   function move(e) {
     var b = cv.getBoundingClientRect(), k = W / b.width;
-    A.x = Math.max(-1.2, Math.min(1.2, ((e.clientX - b.left) * k - CX) / SX));
-    A.y = Math.max(-0.8, Math.min(0.8, (TOPY - (e.clientY - b.top) * k) / SX));
+    A.x = Math.max(-2.5, Math.min(2.5, ((e.clientX - b.left) * k - CX) / SX));
+    A.y = Math.max(-2, Math.min(2, (TOPY - (e.clientY - b.top) * k) / SX));
     draw();
   }
   cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) move(e); });
