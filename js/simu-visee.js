@@ -60,7 +60,7 @@
   cv.width = W * DPR; cv.height = H * DPR; c.scale(DPR, DPR);
 
   var SX = 21, CX = W / 2, TOPY = 232, PW = 85, NW = 112, KP = 1.5, VR = 29.75 * KP, CARD = 85 * KP, VY = TOPY - 42 - VR;
-  var A = { x: 0, y: 0 }, P = { x: 0, y: 0 }, GRAB = null, HOVER = null, LASTW = 'a', MOUSE = false, TOUCH = false;   /* A : guidon dans le cran (mm) ; P : cran + guidon décalés ensemble (mm en cible) */                             /* décalage du guidon dans le cran (mm) */
+  var A = { x: 0, y: 0 }, P = { x: 0, y: 0 }, GRAB = null, FADE = 0, HOVER = null, LASTW = 'a', MOUSE = false, TOUCH = false;   /* A : guidon dans le cran (mm) ; P : cran + guidon décalés ensemble (mm en cible) */                             /* décalage du guidon dans le cran (mm) */
   var FILT = false; try { c.filter = 'blur(2px)'; FILT = c.filter === 'blur(2px)'; c.filter = 'none'; } catch (e) {}
 
   function draw() {
@@ -74,6 +74,13 @@
     var bl = GRAB && Math.floor(performance.now() / 80) % 2;   /* la pièce déplacée scintille */
     c.fillStyle = bl && GRAB.w === 'a' ? '#6b7380' : '#15181c'; c.fillRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
     c.fillStyle = bl && GRAB.w === 'p' ? '#6b7380' : '#1f2328'; c.fillRect(-W, TOPY + oy, W + CX + ox - NW / 2, H); c.fillRect(CX + ox + NW / 2, TOPY + oy, W * 2, H);
+    var la = GRAB ? 1 : FADE ? Math.max(0, 1 - (performance.now() - FADE) / 900) : 0;   /* ombre guidon → impact */
+    if (la > 0) {
+      var gx = CX + ox + A.x * SX, gy = TOPY + oy - A.y * SX, ix2 = CX + x * KP, iy2 = VY - y * KP;
+      c.save(); c.lineCap = 'round'; c.shadowColor = 'rgba(0,0,0,' + (0.5 * la) + ')'; c.shadowBlur = 8;
+      c.strokeStyle = 'rgba(20,24,30,' + (0.28 * la) + ')'; c.lineWidth = 7; c.beginPath(); c.moveTo(gx, gy); c.lineTo(ix2, iy2); c.stroke();
+      c.shadowBlur = 0; c.strokeStyle = 'rgba(20,24,30,' + (0.45 * la) + ')'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx, gy); c.lineTo(ix2, iy2); c.stroke(); c.restore();
+    }
     if (MOUSE || TOUCH) {
       var tx = TOUCH && !MOUSE ? T.tpick : T.pick;
       if (!GRAB) {
@@ -106,8 +113,8 @@
     if (m.y >= TOPY + oy - tol) return 'p';
     return null;
   }
-  function blink() { if (GRAB) { draw(); requestAnimationFrame(blink); } }
-  function grab(w, m, touch) { GRAB = { w: w, x: m.x, y: m.y, ax: A.x, ay: A.y, px: P.x, py: P.y, touch: touch }; LASTW = w; requestAnimationFrame(blink); }
+  function blink() { if (GRAB || (FADE && performance.now() - FADE < 950)) { draw(); requestAnimationFrame(blink); } else if (FADE) { FADE = 0; draw(); } }
+  function grab(w, m, touch) { FADE = 0; GRAB = { w: w, x: m.x, y: m.y, ax: A.x, ay: A.y, px: P.x, py: P.y, touch: touch }; LASTW = w; requestAnimationFrame(blink); }
   function drag(m) {
     var dx = m.x - GRAB.x, dy = m.y - GRAB.y, f = GRAB.touch ? 2 : 1;   /* au doigt, guidon deux fois plus fin */
     if (GRAB.w === 'a') { A.x = Math.max(-2.5, Math.min(2.5, GRAB.ax + dx / SX / f)); A.y = Math.max(-2, Math.min(2, GRAB.ay - dy / SX / f)); }
@@ -135,7 +142,7 @@
     if (GRAB) { drag(m); draw(); return; }
     if (e.pointerType === 'mouse') { MOUSE = true; var h = hit(m, 4); if (h !== HOVER) { HOVER = h; cv.style.cursor = h ? 'grab' : 'default'; } }
   });
-  ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function (e) { if (GRAB) { GRAB = null; draw(); } }); });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function (e) { if (GRAB) { GRAB = null; FADE = performance.now(); requestAnimationFrame(blink); } }); });
   cv.addEventListener('pointerleave', function () { HOVER = null; });
   var dlg = box.querySelector('.sv-dlg');
   box.querySelector('[data-a=help]').addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
