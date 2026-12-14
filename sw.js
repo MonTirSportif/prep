@@ -49,7 +49,7 @@ var PRECACHE = [
   "js/footer-commun.js",
   "js/listen.js",
   "js/nav.js",
-  "js/nav.js?v=20261213stabq14",
+  "js/nav.js?v=20261214secu",
   "js/routes.js",
   "js/search-index.js",
   "js/search.js?v=20261207ptq14",

@@ -16,7 +16,7 @@ DEFAUT = 120               # période des champs « à plat »
 # Villes de centres de données : visites surtout faites par des robots, écartées du compte.
 VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses Lake", "Weihai", "Lanzhou"]
 # Sites affichés, dans l'ordre ; d'autres adresses peuvent être rattachées à un site.
-SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi", "juge", "qcm", "iau", "prov", "guide"]
+SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi", "juge", "qcm", "secu", "iau", "prov", "guide"]
 ALIAS = {"handy": "handi"}
 # Sites historiques (montirsportif.fr, montirsportif.com, entrainement.montirsportif.fr), mesurés dans
 # leurs propres propriétés Google Analytics. La propriété est retrouvée d'elle-même à partir de
