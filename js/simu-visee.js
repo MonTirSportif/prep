@@ -48,7 +48,7 @@
     return g;
   }
   svg += dial('a', -64, -66, T.sang) + dial('p', 64, -66, T.spar);
-  svg += '<g><circle cx="64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.spts + '</text><text class="sv-sc" x="64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#e0601f">10,9</text></g>';
+  svg += '<g><circle cx="64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="64" y="55" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.spts + '</text><text class="sv-sc" x="64" y="66.5" font-size="10" font-weight="800" text-anchor="middle" fill="#e0601f">10,9</text><text class="sv-lost" x="64" y="74.5" font-size="4.6" font-weight="800" text-anchor="middle" fill="#2e9d5b">+0,9</text></g>';
   svg += '<circle class="sv-pt" r="' + RP + '" fill="#e8201a" stroke="#fff" stroke-width=".7"/></svg>';
 
   box.className = 'sv-app';
@@ -111,6 +111,8 @@
     }
     setDial('a', et); setDial('p', ep);
     var sc = dec(d); box.querySelector('.sv-sc').textContent = sc ? nf(sc, 1) : '0';
+    var lo = Math.round((sc - 10) * 10) / 10, le = box.querySelector('.sv-lost');   /* point moins 10 */
+    le.textContent = (lo > 0 ? '+' : lo < 0 ? '−' : '') + nf(Math.abs(lo), 1); le.setAttribute('fill', lo < 0 ? '#d9534f' : '#2e9d5b');
     live.innerHTML = T.post + CL + '<b>' + h + '</b> · ' + T.notch + CL + '<b>' + hp + '</b>' + (hp === T.centred ? '' : ' (' + T.ontg + ')') + ' → ' + T.imp + CL + '<b>' + nf(d, 0) + ' mm</b> ' + T.from + ' · ' + (r ? T.zone + ' <span class="sv-z">' + r + '</span>' : '<span class="sv-z" style="background:#5a6676">' + T.miss + '</span>');
   }
   function pos(e) { var b = cv.getBoundingClientRect(), k = W / b.width; return { x: (e.clientX - b.left) * k, y: (e.clientY - b.top) * k }; }
