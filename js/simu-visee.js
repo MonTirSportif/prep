@@ -36,10 +36,11 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* cible : anneaux fixes + point rouge */
-  var svg = '<svg viewBox="-82 -82 164 164" role="img" aria-label="' + T.target + '"><rect x="-82" y="-82" width="164" height="164" rx="6" fill="#f6f1e4"/><circle r="29.75" fill="#1b2430"/>';
-  for (var z = 1; z <= 10; z++) svg += '<circle r="' + (R10 + (10 - z) * STEP) + '" fill="none" stroke="' + (z >= 7 ? '#f6f1e4' : '#1b2430') + '" stroke-width=".35"/>';
-  svg += '<circle r="2.5" fill="none" stroke="#f6f1e4" stroke-width=".3"/>';
-  for (z = 1; z <= 8; z++) svg += '<text x="0" y="' + (-(R10 + (10 - z) * STEP - 4) + 1.4) + '" font-size="4" text-anchor="middle" fill="' + (z >= 7 ? '#f6f1e4' : '#1b2430') + '">' + z + '</text>';
+  /* cible pistolet 10 m au style Sport Quantum (fond blanc, visuel noir, chiffres sur 4 axes) */
+  var svg = '<svg viewBox="-82 -82 164 164" role="img" aria-label="' + T.target + '"><rect x="-82" y="-82" width="164" height="164" rx="6" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/>';
+  for (var z = 1; z <= 10; z++) { var rz = R10 + (10 - z) * STEP, bk = z >= 7; svg += '<circle r="' + rz + '" fill="' + (bk ? '#000' : '#fff') + '" stroke="' + (bk ? '#fff' : '#000') + '" stroke-width=".2"/>'; }
+  svg += '<circle r="2.5" fill="none" stroke="#fff" stroke-width=".2"/>';
+  for (z = 1; z <= 8; z++) { var m = R10 + (9.5 - z) * STEP, cz = z >= 7 ? '#fff' : '#000'; [[m, 0], [-m, 0], [0, m], [0, -m]].forEach(function (q) { svg += '<text x="' + q[0] + '" y="' + q[1] + '" font-size="3.4" fill="' + cz + '" text-anchor="middle" dominant-baseline="central" font-family="Arial">' + z + '</text>'; }); }
   function arc(cx, cy, r, a0, a1) { return 'M' + (cx + r * Math.cos(a0)).toFixed(2) + ' ' + (cy + r * Math.sin(a0)).toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + r * Math.cos(a1)).toFixed(2) + ' ' + (cy + r * Math.sin(a1)).toFixed(2); }
   function dial(k, cx, cy, lab) {                     /* même format que les points : titre + grand chiffre (mm en cible) */
     return '<g data-d="' + k + '"><circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="' + cx + '" y="' + (cy - 6.5) + '" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + lab + ' (mm)</text><text x="' + cx + '" y="' + (cy + 7) + '" font-weight="800" text-anchor="middle"><tspan class="v" font-size="11" fill="#2e9d5b">0</tspan><tspan class="w" font-size="4.6" fill="#5a6676" dx="1">/0</tspan></text></g>';
