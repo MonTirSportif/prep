@@ -111,8 +111,8 @@
       [(lx + px0) / 2, (px0 + PW + lx + NW) / 2].forEach(function (gx2, i) {   /* deux flèches vers les lumières */
         var tx2 = gx2 + (i ? 40 : -40), ty2 = TOPY + oy - 58 - 4 * pu, hx = gx2, hy = TOPY + oy + 14;
         c.strokeStyle = '#e0601f'; c.fillStyle = '#e0601f'; c.lineWidth = 3.5; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(tx2, ty2); c.lineTo(hx, hy - 10); c.stroke();
-        var an = Math.atan2(hy - ty2, hx - tx2); c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx - 13 * Math.cos(an - 0.45), hy - 13 * Math.sin(an - 0.45)); c.lineTo(hx - 13 * Math.cos(an + 0.45), hy - 13 * Math.sin(an + 0.45)); c.closePath(); c.fill();
+        var an = Math.atan2(hy - ty2, hx - tx2);
+        c.beginPath(); c.moveTo(tx2, ty2); c.lineTo(hx - 10 * Math.cos(an), hy - 10 * Math.sin(an)); c.stroke();   /* trait dans l'axe de la pointe */ c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx - 13 * Math.cos(an - 0.45), hy - 13 * Math.sin(an - 0.45)); c.lineTo(hx - 13 * Math.cos(an + 0.45), hy - 13 * Math.sin(an + 0.45)); c.closePath(); c.fill();
       }); }
     if (on('top')) { c.setLineDash([8, 6]); c.beginPath(); c.moveTo(CX + ox - NW / 2 - 60, TOPY + oy); c.lineTo(CX + ox + NW / 2 + 60, TOPY + oy); c.stroke(); c.setLineDash([]); }
     c.restore();
