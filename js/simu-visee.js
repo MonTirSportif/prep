@@ -270,9 +270,10 @@
   function ou(x, tau, sig, dt) { return x - x / tau * dt + sig * Math.sqrt(2 * dt / tau) * gauss(); }
 
   /* ---------- état ---------- */
-  var BG = [0, 0.5, 1, 1.6];
-  var S = { mode: 'fire', lv: 1, bg: 2, post: 1, notch: 1, marge: 2, focus: 'post' };
-  try { var sv = JSON.parse(localStorage.getItem('mts-simu-visee') || 'null'); if (sv) ['lv', 'bg', 'post', 'notch', 'marge', 'focus'].forEach(function (k) { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
+  function BGF() { return S.bg / 60; }  /* 0 % = arme posée, 60 % = bouger normal, 100 % = fort */
+  var S = { mode: 'fire', lv: 1, bg: 60, post: 1, notch: 1, marge: 2, focus: 'post' };
+  try { var sv = JSON.parse(localStorage.getItem('mts-simu-visee') || 'null'); if (sv && sv.bg !== undefined && sv.bg <= 3) sv.bg = [0, 30, 60, 100][sv.bg];
+  if (sv) ['lv', 'bg', 'post', 'notch', 'marge', 'focus'].forEach(function (k) { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
   function save() { try { localStorage.setItem('mts-simu-visee', JSON.stringify({ lv: S.lv, bg: S.bg, post: S.post, notch: S.notch, marge: S.marge, focus: S.focus })); } catch (e) {} }
   var P = { x: 0, y: 0 }, A = { x: 0, y: 0 }, DP = { x: 0, y: 0 };       /* tenue (mm en cible), guidon dans le cran (mm) */
   var AL = { run: false, t: 0, ok: 0, sum: 0, done: false };
@@ -295,7 +296,7 @@
     '.sv-split{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:.3rem 0}.sv-split i{display:block;height:100%}' +
     '.sv-gauge{position:relative;display:flex;height:22px;border-radius:99px;margin:.5rem 0 .2rem}.sv-gauge span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;font-size:.68rem;font-weight:700;line-height:22px;text-align:center;padding:0 2px}.sv-gauge span:first-child{border-radius:99px 0 0 99px}.sv-gauge span:nth-child(4){border-radius:0 99px 99px 0}.sv-gauge i{position:absolute;top:-4px;width:4px;height:30px;background:#1b2430;border-radius:2px;transform:translateX(-2px);left:0;box-shadow:0 0 0 1.5px #fff}' +
     '.sv-note{font-size:.88rem;margin:.5rem 0 0;padding:.45rem .7rem;background:var(--bg,#f4f6f8);border-radius:10px}' +
-    '.sv-lb{display:inline-block;width:40px;height:8px;background:var(--bg,#eef1f4);border:1px solid var(--line,#d3d9e1);border-radius:4px;vertical-align:middle;overflow:hidden}.sv-lb i{display:block;height:100%;background:#f0b45a}.sv-hide{display:none!important}@media (max-width:760px){.sv-grid{grid-template-columns:1fr}.sv-opt>span{min-width:100%}}';
+    '.sv-lb{display:inline-block;width:40px;height:8px;background:var(--bg,#eef1f4);border:1px solid var(--line,#d3d9e1);border-radius:4px;vertical-align:middle;overflow:hidden}.sv-lb i{display:block;height:100%;background:#f0b45a}.sv-rg input{flex:1 1 160px;max-width:320px;accent-color:var(--acc,#e0601f)}.sv-rg b{min-width:3.2rem;font-variant-numeric:tabular-nums;color:var(--acc,#e0601f)}.sv-hide{display:none!important}@media (max-width:760px){.sv-grid{grid-template-columns:1fr}.sv-opt>span{min-width:100%}}';
   if (!document.getElementById('sv-css')) { var st = document.createElement('style'); st.id = 'sv-css'; st.textContent = css; document.head.appendChild(st); }
 
   /* ---------- interface ---------- */
@@ -306,7 +307,7 @@
     '<div class="sv-tabs" role="tablist">' + MODES.map(function (m) { return '<button type="button" role="tab" data-m="' + m + '">' + T['m_' + m] + '</button>'; }).join('') + '</div>' +
     '<p class="sv-d" data-o="d"></p>' +
     '<div class="sv-opt" data-k="lv"><span>' + T.level + '</span>' + [0, 1, 2].map(function (i) { return '<button type="button" data-v="' + i + '" aria-pressed="false">' + T['lv' + i] + '</button>'; }).join('') + '</div>' +
-    opt('bg', [[0, T.b0], [1, T.b1], [2, T.b2], [3, T.b3]]) + '<p class="sv-note sv-hide" data-o="bnote">' + T.n_nobg + '</p>' +
+    '<div class="sv-opt sv-rg"><span>' + T.s_bg + '</span><input type="range" min="0" max="100" step="5" data-o="bgr" aria-label="' + esc(T.s_bg) + '"><b data-o="bgv"></b></div>' + '<p class="sv-note sv-hide" data-o="bnote">' + T.n_nobg + '</p>' +
     '<div data-o="cmpopt">' + opt('post', [[0, T.o_thin], [1, T.o_med], [2, T.o_wide]]) + opt('notch', [[0, T.o_narrow], [1, T.o_med], [2, T.o_wide]]) +
       opt('marge', [[0, T.g0], [1, T.g1], [2, T.g2], [3, T.g3]]) + opt('focus', [['post', T.f_post], ['target', T.f_target]]) + '</div>' +
     '<div class="sv-grid"><div><canvas class="sv-cv" width="560" height="360" tabindex="0" role="img" aria-label="' + esc(T.a_scene) + '"></canvas>' +
@@ -427,13 +428,13 @@
     if (S.marge === 0) n.push(T.n_marge0); else if (S.marge === 3) n.push(T.n_marge3);
     return '<p class="sv-note">' + (n.length ? n.join(' ') : T.n_ok) + '</p>';
   }
-  function label() { return T.s_bg + ' ' + [T.b0, T.b1, T.b2, T.b3][S.bg] + ' / ' + [T.o_thin, T.o_med, T.o_wide][S.post] + ' / ' + [T.o_narrow, T.o_med, T.o_wide][S.notch] + ' / ' + [T.g0, T.g1, T.g2, T.g3][S.marge] + ' / ' + (S.focus === 'post' ? T.f_post : T.f_target); }
+  function label() { return T.s_bg + ' ' + S.bg + '\u00a0% / ' + [T.o_thin, T.o_med, T.o_wide][S.post] + ' / ' + [T.o_narrow, T.o_med, T.o_wide][S.notch] + ' / ' + [T.g0, T.g1, T.g2, T.g3][S.marge] + ' / ' + (S.focus === 'post' ? T.f_post : T.f_target); }
   function simCmp() {
     var f = cmpFactors(), lv = LV[S.lv], sh = [];
     if (!CMP.n) { CMP.n = []; for (var k = 0; k < 80; k++) CMP.n.push(gauss()); }
     var q = 0, gn = function () { return CMP.n[q++]; };
     for (var i = 0; i < 20; i++) {
-      var px = gn() * lv.sp * f.fp * BG[S.bg], py = gn() * lv.sp * f.fp * f.fv * BG[S.bg], ax = gn() * lv.sa * f.fa * KA, ay = gn() * lv.sa * f.fa * KA * (S.marge === 0 ? 1.3 : 1);
+      var px = gn() * lv.sp * f.fp * BGF(), py = gn() * lv.sp * f.fp * f.fv * BGF(), ax = gn() * lv.sa * f.fa * KA, ay = gn() * lv.sa * f.fa * KA * (S.marge === 0 ? 1.3 : 1);
       var x = px + ax, y = py + ay; sh.push({ x: x, y: y, px: px, py: py, ax: ax, ay: ay, z: ring(Math.hypot(x, y)) });
     }
     if (CMP.cur) CMP.prev = CMP.cur;
@@ -492,12 +493,16 @@
   }
   box.querySelector('.sv-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
   function syncOpts() {
-    $('bnote').classList.toggle('sv-hide', S.bg !== 0);
+    $('bnote').classList.toggle('sv-hide', S.bg !== 0); $('bgr').value = S.bg; $('bgv').textContent = S.bg + '\u00a0%';
     box.querySelectorAll('.sv-opt').forEach(function (o) { var k = o.dataset.k; o.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(S[k]) === b.dataset.v); }); });
   }
+  box.addEventListener('input', function (e) {
+    if (e.target.dataset.o !== 'bgr') return;
+    S.bg = +e.target.value; if (S.bg === 0) { P.x = 0; P.y = 0; } save(); syncOpts(); if (S.mode === 'cmp') showCmp();
+  });
   box.addEventListener('click', function (e) {
     var b = e.target.closest('.sv-opt button'); if (!b) return;
-    var k = b.parentNode.dataset.k, v = b.dataset.v; S[k] = (k === 'focus') ? v : +v; save(); syncOpts(); if (k === 'bg' && S.bg === 0) { P.x = 0; P.y = 0; }
+    var k = b.parentNode.dataset.k, v = b.dataset.v; S[k] = (k === 'focus') ? v : +v; save(); syncOpts();
     if (S.mode === 'cmp') showCmp();
   });
 
@@ -531,7 +536,7 @@
     var lv = LV[S.lv], fb = 0, down = false;
     if (pause > 0) pause -= dt;
     if (S.mode === 'align') {
-      P.x = ou(P.x, 1.5, 1.2 * BG[S.bg], dt); P.y = ou(P.y, 1.5, 1.2 * BG[S.bg], dt);
+      P.x = ou(P.x, 1.5, 1.2 * BGF(), dt); P.y = ou(P.y, 1.5, 1.2 * BGF(), dt);
       if (AL.run) {
         A.x += lv.dr * Math.sqrt(dt) * gauss() + 0.012 * dt; A.y += lv.dr * 0.7 * Math.sqrt(dt) * gauss();
         A.x = Math.max(-0.45, Math.min(0.45, A.x)); A.y = Math.max(-0.35, Math.min(0.35, A.y));
@@ -545,7 +550,7 @@
         if (TM.up) {
           TM.t += dt; var t = TM.t;
           g = t < 1.5 ? 3 - 1.7 * t / 1.5 : t < 3 ? 1.3 - 0.3 * (t - 1.5) / 1.5 : t <= 7 ? 1 : t <= 11 ? 1 + 1.2 * (t - 7) / 4 : 2.2 + 0.25 * (t - 11);
-          ent = 45 * Math.min(1, BG[S.bg]) * Math.exp(-t / 0.6);
+          ent = 45 * Math.min(1, BGF()) * Math.exp(-t / 0.6);
           fb = t > 7 ? Math.min(6, (t - 7) * 1.3) : 0;
           box.querySelector('.sv-gauge i').style.left = Math.min(100, t / 14 * 100) + '%';
           $('live').innerHTML = '<span>' + T.time + CL + '<b>' + nf(t, 1) + ' s</b></span><span style="font-weight:700">' + (t < 3 ? T.z_settle : t <= 7 ? T.z_good : t <= 11 ? T.z_tired : T.z_rest) + '</span>';
@@ -554,7 +559,7 @@
       } else if (S.mode === 'fire') $('live').innerHTML = SH.fire.length < 10 ? '<span>' + T.hint_fire + '</span>' : '';
       else $('live').textContent = '';
       var f = S.mode === 'cmp' ? cmpFactors() : { fa: 1, fp: 1, fv: 1 };
-      P.x = ou(P.x, 1.1, lv.sp * f.fp * BG[S.bg], dt); P.y = ou(P.y, 1.1, lv.sp * f.fp * BG[S.bg], dt);
+      P.x = ou(P.x, 1.1, lv.sp * f.fp * BGF(), dt); P.y = ou(P.y, 1.1, lv.sp * f.fp * BGF(), dt);
       A.x = ou(A.x, 0.8, lv.sa * f.fa, dt); A.y = ou(A.y, 0.8, lv.sa * f.fa * 0.8, dt);
       var px = P.x, py = P.y; P.x = px * g; P.y = py * g + ent; DP.x = P.x; DP.y = P.y; draw(fb, down); P.x = px; P.y = py;
       return;
