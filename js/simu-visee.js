@@ -29,7 +29,7 @@
     '.sv-mode{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .7rem}.sv-mode button{font:inherit;font-size:.92rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:#fff;color:var(--txt,#1b2430);cursor:pointer}.sv-mode button[aria-pressed=true]{background:var(--acc,#e0601f);border-color:var(--acc,#e0601f);color:#fff;font-weight:700}' +
     '.sv-ind{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0 0}.sv-ind>div{background:var(--bg,#f4f6f8);border:1px solid var(--line,#d3d9e1);border-radius:12px;padding:.55rem .75rem}.sv-it{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.9rem}.sv-it span{font-variant-numeric:tabular-nums}.sv-bar{position:relative;height:12px;border-radius:99px;background:#e3e7ec;margin-top:.4rem;overflow:hidden}.sv-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;transition:width .08s}' +
     '@media (max-width:760px){.sv-ind{grid-template-columns:1fr}}' +
-    '@media (max-width:760px){.sv-grid{grid-template-columns:1fr}}';
+    '@media (max-width:760px){.sv-grid{grid-template-columns:1fr;gap:.6rem}.sv-tg{order:-1}.sv-tg svg{max-width:min(72vw,40vh)}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* cible : anneaux fixes + point rouge */
