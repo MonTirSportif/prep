@@ -24,8 +24,8 @@
 
   var css = '.sv-app{box-sizing:border-box;width:calc(100vw - 32px);margin:1rem 0 1rem calc(50% - 50vw + 16px);background:#fff;border:1px solid var(--line,#d3d9e1);border-radius:14px;padding:1rem}' +
     '.sv-help{margin:0 0 .7rem;font-size:.95rem}.sv-grid{display:grid;grid-template-columns:1fr;gap:.8rem;align-items:center}.sv-tg{order:-1}.sv-cv{order:1}' +
-    '.sv-cv{display:block;width:100%;max-width:calc(36vh * 560 / 360);height:auto;margin:0 auto;border-radius:12px;background:#dfe3e8;touch-action:none;cursor:default}' +
-    '.sv-tg svg{display:block;width:100%;max-width:min(320px,33vh);height:auto;margin:0 auto}' +
+    '.sv-cv{display:block;width:100%;max-width:calc(36vh * 560 / 360);height:auto;margin:0 auto;border-radius:12px;background:#e7e5e3;touch-action:none;cursor:default}' +
+    '.sv-tg svg{display:block;width:100%;max-width:min(380px,38vh);height:auto;margin:0 auto}' +
     '.sv-live{margin:.7rem 0 .2rem;font-size:1rem;min-height:1.4em}.sv-live b{font-variant-numeric:tabular-nums}.sv-z{display:inline-block;min-width:2.2em;text-align:center;padding:.05rem .45rem;border-radius:8px;background:var(--acc,#e0601f);color:#fff;font-weight:700}' +
     '.sv-dlg{max-width:min(560px,92vw);border:none;border-radius:16px;padding:1.2rem 1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--txt,#1b2430)}.sv-dlg::backdrop{background:rgba(15,20,28,.55)}.sv-dlg h3{margin:0 0 .6rem}.sv-dlg ul{margin:0 0 1rem;padding-left:1.2rem}.sv-dlg li{margin:.45rem 0;line-height:1.45}.sv-dlg form{text-align:right}.sv-dlg form button{font:inherit;padding:.45rem 1.2rem;border-radius:999px;border:none;background:var(--acc,#e0601f);color:#fff;font-weight:700;cursor:pointer}' +
     '.sv-cap{order:0;min-height:2.9em;display:flex;align-items:center;justify-content:center;line-height:1.35;margin:0 auto;max-width:640px;text-align:center;font-size:.95rem;font-weight:600;color:var(--txt,#1b2430)}' +
@@ -38,17 +38,17 @@
 
   /* cible : anneaux fixes + point vert */
   /* cible pistolet 10 m au style Sport Quantum (fond blanc, visuel noir, chiffres sur 4 axes) */
-  var svg = '<svg viewBox="-82 -82 164 164" role="img" aria-label="' + T.target + '"><rect x="-82" y="-82" width="164" height="164" rx="6" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/>';
-  for (var z = 1; z <= 10; z++) { var rz = R10 + (10 - z) * STEP, bk = z >= 7; svg += '<circle r="' + rz + '" fill="' + (bk ? '#000' : '#fff') + '" stroke="' + (bk ? '#fff' : '#000') + '" stroke-width=".2"/>'; }
-  svg += '<circle r="2.5" fill="none" stroke="#fff" stroke-width=".2"/>';
-  for (z = 1; z <= 8; z++) { var m = R10 + (9.5 - z) * STEP, cz = z >= 7 ? '#fff' : '#000'; [[m, 0], [-m, 0], [0, m], [0, -m]].forEach(function (q) { svg += '<text x="' + q[0] + '" y="' + q[1] + '" font-size="3.4" fill="' + cz + '" text-anchor="middle" dominant-baseline="central" font-family="Arial">' + z + '</text>'; }); }
+  var svg = '<svg viewBox="-112 -112 224 224" role="img" aria-label="' + T.target + '"><rect x="-112" y="-112" width="224" height="224" rx="10" fill="#e7e5e3"/><rect x="-100" y="-100" width="200" height="200" rx="3" fill="#25806F"/><rect x="-81" y="-81" width="162" height="162" fill="#FFC983"/>';   /* boîtier gris, écran vert, carton orangé (style cible électronique) */
+  for (var z = 1; z <= 10; z++) { var rz = R10 + (10 - z) * STEP, bk = z >= 7; svg += '<circle r="' + rz + '" fill="' + (bk ? '#000' : 'none') + '" stroke="' + (bk ? '#FFC983' : '#000') + '" stroke-width=".25"/>'; }
+  svg += '<circle r="2.5" fill="none" stroke="#FFC983" stroke-width=".25"/>';
+  for (z = 1; z <= 8; z++) { var m = R10 + (9.5 - z) * STEP, cz = z >= 7 ? '#FFC983' : '#000'; [[m, 0], [-m, 0], [0, m], [0, -m]].forEach(function (q) { svg += '<text x="' + q[0] + '" y="' + q[1] + '" font-size="3.4" fill="' + cz + '" text-anchor="middle" dominant-baseline="central" font-family="Arial">' + z + '</text>'; }); }
   function arc(cx, cy, r, a0, a1) { return 'M' + (cx + r * Math.cos(a0)).toFixed(2) + ' ' + (cy + r * Math.sin(a0)).toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + r * Math.cos(a1)).toFixed(2) + ' ' + (cy + r * Math.sin(a1)).toFixed(2); }
   function dial(k, cx, cy, lab) {                     /* même format que les points : titre + grand chiffre (mm en cible) */
     return '<g data-d="' + k + '"><circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="' + cx + '" y="' + (cy - 6.5) + '" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + lab + ' (mm)</text><text x="' + cx + '" y="' + (cy + 7) + '" font-weight="800" text-anchor="middle"><tspan class="v" font-size="11" fill="#2e9d5b">0</tspan><tspan class="w" font-size="4.6" fill="#5a6676" dx="1">/0</tspan></text></g>';
   }
-  svg += dial('a', -64, -64, T.sang) + dial('p', 64, -64, T.spar);
-  svg += '<g><circle cx="64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.spts + '</text><text class="sv-sc" x="64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#e0601f">10,9</text></g>' +
-    '<g><circle cx="-64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="-64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.s10 + '</text><text class="sv-lost" x="-64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#2e9d5b">+0,9</text></g>';
+  svg += dial('a', -92, -92, T.sang) + dial('p', 92, -92, T.spar);
+  svg += '<g><circle cx="92" cy="92" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="92" y="85.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.spts + '</text><text class="sv-sc" x="92" y="99" font-size="11" font-weight="800" text-anchor="middle" fill="#e0601f">10,9</text></g>' +
+    '<g><circle cx="-92" cy="92" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="-92" y="85.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.s10 + '</text><text class="sv-lost" x="-92" y="99" font-size="11" font-weight="800" text-anchor="middle" fill="#2e9d5b">+0,9</text></g>';
   svg += '<circle class="sv-pt" r="' + RP + '" fill="' + SQG + '" stroke="#0D6B5A" stroke-width=".55"/></svg>';
 
   box.className = 'sv-app';
@@ -64,10 +64,11 @@
   var FILT = false; try { c.filter = 'blur(2px)'; FILT = c.filter === 'blur(2px)'; c.filter = 'none'; } catch (e) {}
 
   function draw() {
-    c.fillStyle = '#dfe3e8'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#e7e5e3'; c.fillRect(0, 0, W, H);
     if (FILT) c.filter = 'blur(4px)';
-    c.fillStyle = '#fff'; c.fillRect(CX - CARD, VY - CARD, CARD * 2, CARD * 2);
-    c.fillStyle = '#4a4d52'; c.beginPath(); c.arc(CX, VY, VR, 0, 7); c.fill();
+    c.fillStyle = '#25806F'; c.fillRect(CX - 1.95 * CARD, VY - 2.2 * CARD, 3.9 * CARD, 4.4 * CARD);
+    c.fillStyle = '#FFC983'; c.fillRect(CX - CARD, VY - CARD, CARD * 2, CARD * 2);
+    c.fillStyle = '#26282b'; c.beginPath(); c.arc(CX, VY, VR, 0, 7); c.fill();
     c.filter = 'none';
     var ox = P.x * KP, oy = -P.y * KP, x = P.x + A.x * KA, y = P.y + A.y * KA;
     c.beginPath(); c.arc(CX + x * KP, VY - y * KP, 5.5, 0, 7); c.fillStyle = SQG; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke();
