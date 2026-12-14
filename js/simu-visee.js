@@ -79,7 +79,12 @@
       var gx = CX + ox + A.x * SX, gy = TOPY + oy - A.y * SX, ix2 = CX + x * KP, iy2 = VY - y * KP;
       c.save(); c.lineCap = 'round'; c.shadowColor = 'rgba(0,0,0,' + (0.5 * la) + ')'; c.shadowBlur = 8;
       c.strokeStyle = 'rgba(20,24,30,' + (0.28 * la) + ')'; c.lineWidth = 7; c.beginPath(); c.moveTo(gx, gy); c.lineTo(ix2, iy2); c.stroke();
-      c.shadowBlur = 0; c.strokeStyle = 'rgba(20,24,30,' + (0.45 * la) + ')'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx, gy); c.lineTo(ix2, iy2); c.stroke(); c.restore();
+      c.shadowBlur = 0; c.strokeStyle = 'rgba(20,24,30,' + (0.45 * la) + ')'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx, gy); c.lineTo(ix2, iy2); c.stroke();
+      var ang = Math.atan(Math.hypot(A.x, A.y) / 350) * 180 / Math.PI, lab = nf(ang, 3) + '°';   /* angle de la ligne de mire avec l'axe du canon */
+      c.font = '700 14px system-ui,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+      var mx2 = (gx + ix2) / 2 + 10, my2 = (gy + iy2) / 2;
+      c.globalAlpha = la; c.lineWidth = 4; c.strokeStyle = '#fff'; c.strokeText(lab, mx2, my2); c.fillStyle = '#1b2430'; c.fillText(lab, mx2, my2);
+      c.globalAlpha = 1; c.textBaseline = 'alphabetic'; c.restore();
     }
     if (false) {                                      /* étiquette retirée */
       var tx = TOUCH && !MOUSE ? T.tpick : T.pick;
