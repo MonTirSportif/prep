@@ -100,6 +100,12 @@
         c.fillStyle = '#fff'; c.fillText(tx, 20, 28);
       }
     }
+    if (DEMO) {                                       /* bandeau « Démo » en diagonale dans le coin */
+      c.save(); c.translate(0, 0); c.rotate(-Math.PI / 4);
+      c.fillStyle = 'rgba(224,96,31,.95)'; c.fillRect(-90, 44, 180, 26);
+      c.fillStyle = '#fff'; c.font = '800 13px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(T.demo.length > 6 ? 'DEMO' : T.demo.toUpperCase(), 0, 57.5); c.restore(); c.textBaseline = 'alphabetic';
+    }
     pt.setAttribute('cx', x.toFixed(2)); pt.setAttribute('cy', (-y).toFixed(2));
     pt.style.display = Math.hypot(x, y) > 80 ? 'none' : '';
     var d = Math.hypot(x, y), r = ring(d);
