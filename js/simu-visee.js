@@ -175,6 +175,7 @@
   cv.addEventListener('pointerleave', function () { HOVER = null; });
   /* ---------- mode démo ---------- */
   var cap = box.querySelector('.sv-cap'), dbtn = box.querySelector('[data-a=demo]');
+  var USER = false, LOOPT = 0;
   var STEPS = [ /* [légende, guidon x, guidon y, cran x, cran y, pièce qui bouge, éléments mis en évidence] */
     [0, 0, 0, 0, 0, null], [1, 0, 0, 0, 0, null, ['p']], [2, 0, 0, 0, 0, null, ['a']], [3, 0, 0, 0, 0, null, ['tgt', 'dot']],
     [4, 0, 0, 0, 0, null, ['light']], [5, 0, 0, 0, 0, null, ['top']], [6, 0, 0, 0, 0, null, ['pts', 'dot']],
@@ -188,14 +189,14 @@
     var f = DEMO.from; A.x = f.ax + (st[1] - f.ax) * e; A.y = f.ay + (st[2] - f.ay) * e; P.x = f.px + (st[3] - f.px) * e; P.y = f.py + (st[4] - f.py) * e;
     var hl = st[6] || []; DEMO.hl = hl; DEMO.w = k < 1 && st[5] ? st[5] : hl.indexOf('a') >= 0 ? 'a' : hl.indexOf('p') >= 0 ? 'p' : null; draw();
     if (t > 2.6 + T.dcap[st[0]].length / 22) {         /* temps de lecture selon la longueur du texte */
-       DEMO.i++; DEMO.t0 = now; if (DEMO.i >= STEPS.length) { DEMO.i = STEPS.length - 1; demoStop(true); return; } }
+       DEMO.i++; DEMO.t0 = now; if (DEMO.i >= STEPS.length) { DEMO.i = STEPS.length - 1; demoStop(true); clearTimeout(LOOPT); LOOPT = setTimeout(function () { if (!USER && !DEMO && !GRAB) demoStart(); }, 5000); return; }   /* en boucle tant que l'usager n'intervient pas */ }
     requestAnimationFrame(demoRun);
   }
   dbtn.addEventListener('click', function () {
-    if (DEMO) { demoStop(false); return; }
-    demoStart();
+    if (DEMO) { USER = true; demoStop(false); return; }
+    USER = false; demoStart();
   });
-  cv.addEventListener('pointerdown', function () { if (DEMO) demoStop(false); }, true);
+  cv.addEventListener('pointerdown', function () { USER = true; clearTimeout(LOOPT); if (DEMO) demoStop(false); }, true);
   function demoStart() { if (DEMO) return; GRAB = null; DEMO = { i: 0, k: -1, t0: performance.now(), w: null }; dbtn.textContent = T.demostop; requestAnimationFrame(demoRun); }
   var DEMO_AUTO = false;                              /* démo lancée d'office quand l'application apparaît à l'écran */
   if ('IntersectionObserver' in window) {
