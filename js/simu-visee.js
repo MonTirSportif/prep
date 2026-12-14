@@ -67,13 +67,9 @@
     c.filter = 'none';
     var ox = P.x * KP, oy = -P.y * KP, x = P.x + A.x * KA, y = P.y + A.y * KA;
     c.beginPath(); c.arc(CX + x * KP, VY - y * KP, 4.5, 0, 7); c.fillStyle = '#e8201a'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke();
-    c.fillStyle = '#15181c'; c.fillRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
-    c.fillStyle = '#1f2328'; c.fillRect(-W, TOPY + oy, W + CX + ox - NW / 2, H); c.fillRect(CX + ox + NW / 2, TOPY + oy, W * 2, H);
-    if (GRAB || HOVER) {                              /* objet saisi ou survolé : contour orange */
-      var wsel = GRAB ? GRAB.w : HOVER; c.lineWidth = GRAB ? 4 : 2; c.strokeStyle = '#e0601f';
-      if (wsel === 'a') c.strokeRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
-      else { c.beginPath(); c.moveTo(0, TOPY + oy); c.lineTo(CX + ox - NW / 2, TOPY + oy); c.lineTo(CX + ox - NW / 2, H); c.moveTo(W, TOPY + oy); c.lineTo(CX + ox + NW / 2, TOPY + oy); c.lineTo(CX + ox + NW / 2, H); c.stroke(); }
-    }
+    var bl = GRAB && Math.floor(performance.now() / 80) % 2;   /* la pièce déplacée scintille */
+    c.fillStyle = bl && GRAB.w === 'a' ? '#6b7380' : '#15181c'; c.fillRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
+    c.fillStyle = bl && GRAB.w === 'p' ? '#6b7380' : '#1f2328'; c.fillRect(-W, TOPY + oy, W + CX + ox - NW / 2, H); c.fillRect(CX + ox + NW / 2, TOPY + oy, W * 2, H);
     if (MOUSE || TOUCH) {
       var tx = TOUCH && !MOUSE ? T.tpick : T.pick;
       if (!GRAB) {
@@ -105,7 +101,8 @@
     if (m.y >= TOPY + oy - tol) return 'p';
     return null;
   }
-  function grab(w, m, touch) { GRAB = { w: w, x: m.x, y: m.y, ax: A.x, ay: A.y, px: P.x, py: P.y, touch: touch }; LASTW = w; }
+  function blink() { if (GRAB) { draw(); requestAnimationFrame(blink); } }
+  function grab(w, m, touch) { GRAB = { w: w, x: m.x, y: m.y, ax: A.x, ay: A.y, px: P.x, py: P.y, touch: touch }; LASTW = w; requestAnimationFrame(blink); }
   function drag(m) {
     var dx = m.x - GRAB.x, dy = m.y - GRAB.y, f = GRAB.touch ? 2 : 1;   /* au doigt, guidon deux fois plus fin */
     if (GRAB.w === 'a') { A.x = Math.max(-2.5, Math.min(2.5, GRAB.ax + dx / SX / f)); A.y = Math.max(-2, Math.min(2, GRAB.ay - dy / SX / f)); }
@@ -124,10 +121,10 @@
   cv.addEventListener('pointermove', function (e) {
     var m = pos(e);
     if (GRAB) { drag(m); draw(); return; }
-    if (e.pointerType === 'mouse') { MOUSE = true; var h = hit(m, 4); if (h !== HOVER) { HOVER = h; cv.style.cursor = h ? 'pointer' : 'default'; draw(); } }
+    if (e.pointerType === 'mouse') { MOUSE = true; var h = hit(m, 4); if (h !== HOVER) { HOVER = h; cv.style.cursor = h ? 'grab' : 'default'; } }
   });
   ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function (e) { if (GRAB) { GRAB = null; draw(); } }); });
-  cv.addEventListener('pointerleave', function () { if (HOVER) { HOVER = null; draw(); } });
+  cv.addEventListener('pointerleave', function () { HOVER = null; });
   box.querySelector('.sv-foot button').addEventListener('click', function () { A.x = 0; A.y = 0; P.x = 0; P.y = 0; draw(); });
   draw();
 })();
