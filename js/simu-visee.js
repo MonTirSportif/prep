@@ -177,7 +177,7 @@
   var cap = box.querySelector('.sv-cap'), dbtn = box.querySelector('[data-a=demo]');
   var USER = false, LOOPT = 0;
   var STEPS = [ /* [légende, guidon x, guidon y, cran x, cran y, pièce qui bouge, éléments mis en évidence] */
-    [0, 0, 0, 0, 0, null], [1, 0, 0, 0, 0, null, ['p']], [2, 0, 0, 0, 0, null, ['a']], [3, 0, 0, 0, 0, null, ['tgt', 'dot']],
+    [0, 0, 0, 0, 0, null], [1, 0, 0, 0, 0, null, ['p']], [2, 0, 0, 0, 0, null, ['a']], [3, 0, 0, 0, 0, null, ['dot']],
     [4, 0, 0, 0, 0, null, ['light']], [5, 0, 0, 0, 0, null, ['top']], [6, 0, 0, 0, 0, null, ['pts', 'dot']],
     [7, 0.3, 0, 0, 0, 'a', ['r10', 'pts']], [8, 0.6, 0, 0, 0, 'a', ['ang', 'light']], [9, 0, 0.4, 0, 0, 'a', ['top', 'dot']], [10, 0, -0.4, 0, 0, 'a', ['top', 'dot']], [11, 0, 0, 0, 0, 'a', ['pts']],
     [12, 0, 0, 8, 0, 'p', ['par']], [13, 0, 0, 8, 0, null, ['dot', 'pts']], [14, 0, 0, 17, 0, 'p', ['par']], [15, 0.6, 0, 0, 0, 'a', ['ang']], [16, 0, 0, 0, 0, 'a', ['a', 'light']], [17, 0, 0, 0, 0, null]];
