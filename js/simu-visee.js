@@ -44,6 +44,7 @@
       a_scene: 'Image de visée : cran de mire, guidon et cible', a_target: 'Cible pistolet 10 m avec les impacts',
       done: 'Série terminée', s: 's', hint_fire: 'Touchez « Tir » au bon moment.', hint_raise: 'Touchez « Lever l’arme » pour commencer.',
       empty: 'Les impacts s’affichent ici.',
+      s_bg: 'Bouger', b0: 'aucun', b1: 'faible', b2: 'normal', b3: 'fort', n_nobg: 'Sans bouger, comme l’arme posée sur un coussin : il ne reste que l’alignement (et le lâcher).',
       cmp_same: 'Chaque simulation reprend la même série de coups : seul le réglage change.'
     },
     en: {
@@ -84,6 +85,7 @@
       a_scene: 'Sight picture: rear notch, front sight and target', a_target: '10 m pistol target with the impacts',
       done: 'Series finished', s: 's', hint_fire: 'Tap “Fire” at the right moment.', hint_raise: 'Tap “Raise the gun” to start.',
       empty: 'The impacts are shown here.',
+      s_bg: 'Wobble', b0: 'none', b1: 'low', b2: 'normal', b3: 'strong', n_nobg: 'No wobble, like a gun resting on a cushion: only alignment (and the release) remain.',
       cmp_same: 'Each simulation uses the same series of shots: only the setting changes.'
     },
     de: {
@@ -124,6 +126,7 @@
       a_scene: 'Visierbild: Kimme, Korn und Scheibe', a_target: 'Luftpistolenscheibe 10 m mit den Treffern',
       done: 'Serie beendet', s: 's', hint_fire: 'Tippen Sie im richtigen Moment auf „Schuss“.', hint_raise: 'Tippen Sie auf „Waffe heben“, um zu beginnen.',
       empty: 'Die Treffer erscheinen hier.',
+      s_bg: 'Bewegung', b0: 'keine', b1: 'gering', b2: 'normal', b3: 'stark', n_nobg: 'Ohne Bewegung, wie mit aufgelegter Waffe auf einem Kissen: es bleiben nur die Visierung (und das Abziehen).',
       cmp_same: 'Jede Simulation verwendet dieselbe Schussserie: nur die Einstellung ändert sich.'
     },
     es: {
@@ -164,6 +167,7 @@
       a_scene: 'Imagen de puntería: muesca, punto de mira y blanco', a_target: 'Blanco de pistola 10 m con los impactos',
       done: 'Serie terminada', s: 's', hint_fire: 'Pulsa «Disparo» en el momento justo.', hint_raise: 'Pulsa «Levantar el arma» para empezar.',
       empty: 'Los impactos aparecen aquí.',
+      s_bg: 'Movimiento', b0: 'ninguno', b1: 'débil', b2: 'normal', b3: 'fuerte', n_nobg: 'Sin movimiento, como con el arma apoyada en un cojín: solo queda la alineación (y el disparo).',
       cmp_same: 'Cada simulación usa la misma serie de disparos: solo cambia el ajuste.'
     },
     it: {
@@ -204,6 +208,7 @@
       a_scene: 'Immagine di mira: tacca, mirino e bersaglio', a_target: 'Bersaglio pistola 10 m con gli impatti',
       done: 'Serie terminata', s: 's', hint_fire: 'Tocca «Tiro» al momento giusto.', hint_raise: 'Tocca «Alza l’arma» per iniziare.',
       empty: 'Gli impatti compaiono qui.',
+      s_bg: 'Movimento', b0: 'nessuno', b1: 'debole', b2: 'normale', b3: 'forte', n_nobg: 'Senza movimento, come con l’arma appoggiata su un cuscino: resta solo l’allineamento (e lo sgancio).',
       cmp_same: 'Ogni simulazione usa la stessa serie di colpi: cambia solo la regolazione.'
     },
     pt: {
@@ -244,6 +249,7 @@
       a_scene: 'Imagem de pontaria: entalhe, ponto de mira e alvo', a_target: 'Alvo de pistola 10 m com os impactos',
       done: 'Série terminada', s: 's', hint_fire: 'Toque em «Tiro» no momento certo.', hint_raise: 'Toque em «Levantar a arma» para começar.',
       empty: 'Os impactos aparecem aqui.',
+      s_bg: 'Movimento', b0: 'nenhum', b1: 'fraco', b2: 'normal', b3: 'forte', n_nobg: 'Sem movimento, como com a arma apoiada numa almofada: só resta o alinhamento (e o disparo).',
       cmp_same: 'Cada simulação usa a mesma série de tiros: só muda a afinação.'
     }
   };
@@ -264,9 +270,10 @@
   function ou(x, tau, sig, dt) { return x - x / tau * dt + sig * Math.sqrt(2 * dt / tau) * gauss(); }
 
   /* ---------- état ---------- */
-  var S = { mode: 'fire', lv: 1, post: 1, notch: 1, marge: 2, focus: 'post' };
-  try { var sv = JSON.parse(localStorage.getItem('mts-simu-visee') || 'null'); if (sv) ['lv', 'post', 'notch', 'marge', 'focus'].forEach(function (k) { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
-  function save() { try { localStorage.setItem('mts-simu-visee', JSON.stringify({ lv: S.lv, post: S.post, notch: S.notch, marge: S.marge, focus: S.focus })); } catch (e) {} }
+  var BG = [0, 0.5, 1, 1.6];
+  var S = { mode: 'fire', lv: 1, bg: 2, post: 1, notch: 1, marge: 2, focus: 'post' };
+  try { var sv = JSON.parse(localStorage.getItem('mts-simu-visee') || 'null'); if (sv) ['lv', 'bg', 'post', 'notch', 'marge', 'focus'].forEach(function (k) { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
+  function save() { try { localStorage.setItem('mts-simu-visee', JSON.stringify({ lv: S.lv, bg: S.bg, post: S.post, notch: S.notch, marge: S.marge, focus: S.focus })); } catch (e) {} }
   var P = { x: 0, y: 0 }, A = { x: 0, y: 0 }, DP = { x: 0, y: 0 };       /* tenue (mm en cible), guidon dans le cran (mm) */
   var AL = { run: false, t: 0, ok: 0, sum: 0, done: false };
   var TM = { up: false, t: 0 };
@@ -299,6 +306,7 @@
     '<div class="sv-tabs" role="tablist">' + MODES.map(function (m) { return '<button type="button" role="tab" data-m="' + m + '">' + T['m_' + m] + '</button>'; }).join('') + '</div>' +
     '<p class="sv-d" data-o="d"></p>' +
     '<div class="sv-opt" data-k="lv"><span>' + T.level + '</span>' + [0, 1, 2].map(function (i) { return '<button type="button" data-v="' + i + '" aria-pressed="false">' + T['lv' + i] + '</button>'; }).join('') + '</div>' +
+    opt('bg', [[0, T.b0], [1, T.b1], [2, T.b2], [3, T.b3]]) + '<p class="sv-note sv-hide" data-o="bnote">' + T.n_nobg + '</p>' +
     '<div data-o="cmpopt">' + opt('post', [[0, T.o_thin], [1, T.o_med], [2, T.o_wide]]) + opt('notch', [[0, T.o_narrow], [1, T.o_med], [2, T.o_wide]]) +
       opt('marge', [[0, T.g0], [1, T.g1], [2, T.g2], [3, T.g3]]) + opt('focus', [['post', T.f_post], ['target', T.f_target]]) + '</div>' +
     '<div class="sv-grid"><div><canvas class="sv-cv" width="560" height="360" tabindex="0" role="img" aria-label="' + esc(T.a_scene) + '"></canvas>' +
@@ -419,13 +427,13 @@
     if (S.marge === 0) n.push(T.n_marge0); else if (S.marge === 3) n.push(T.n_marge3);
     return '<p class="sv-note">' + (n.length ? n.join(' ') : T.n_ok) + '</p>';
   }
-  function label() { return [T.o_thin, T.o_med, T.o_wide][S.post] + ' / ' + [T.o_narrow, T.o_med, T.o_wide][S.notch] + ' / ' + [T.g0, T.g1, T.g2, T.g3][S.marge] + ' / ' + (S.focus === 'post' ? T.f_post : T.f_target); }
+  function label() { return T.s_bg + ' ' + [T.b0, T.b1, T.b2, T.b3][S.bg] + ' / ' + [T.o_thin, T.o_med, T.o_wide][S.post] + ' / ' + [T.o_narrow, T.o_med, T.o_wide][S.notch] + ' / ' + [T.g0, T.g1, T.g2, T.g3][S.marge] + ' / ' + (S.focus === 'post' ? T.f_post : T.f_target); }
   function simCmp() {
     var f = cmpFactors(), lv = LV[S.lv], sh = [];
     if (!CMP.n) { CMP.n = []; for (var k = 0; k < 80; k++) CMP.n.push(gauss()); }
     var q = 0, gn = function () { return CMP.n[q++]; };
     for (var i = 0; i < 20; i++) {
-      var px = gn() * lv.sp * f.fp, py = gn() * lv.sp * f.fp * f.fv, ax = gn() * lv.sa * f.fa * KA, ay = gn() * lv.sa * f.fa * KA * (S.marge === 0 ? 1.3 : 1);
+      var px = gn() * lv.sp * f.fp * BG[S.bg], py = gn() * lv.sp * f.fp * f.fv * BG[S.bg], ax = gn() * lv.sa * f.fa * KA, ay = gn() * lv.sa * f.fa * KA * (S.marge === 0 ? 1.3 : 1);
       var x = px + ax, y = py + ay; sh.push({ x: x, y: y, px: px, py: py, ax: ax, ay: ay, z: ring(Math.hypot(x, y)) });
     }
     if (CMP.cur) CMP.prev = CMP.cur;
@@ -484,11 +492,12 @@
   }
   box.querySelector('.sv-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
   function syncOpts() {
+    $('bnote').classList.toggle('sv-hide', S.bg !== 0);
     box.querySelectorAll('.sv-opt').forEach(function (o) { var k = o.dataset.k; o.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(S[k]) === b.dataset.v); }); });
   }
   box.addEventListener('click', function (e) {
     var b = e.target.closest('.sv-opt button'); if (!b) return;
-    var k = b.parentNode.dataset.k, v = b.dataset.v; S[k] = (k === 'focus') ? v : +v; save(); syncOpts();
+    var k = b.parentNode.dataset.k, v = b.dataset.v; S[k] = (k === 'focus') ? v : +v; save(); syncOpts(); if (k === 'bg' && S.bg === 0) { P.x = 0; P.y = 0; }
     if (S.mode === 'cmp') showCmp();
   });
 
@@ -522,7 +531,7 @@
     var lv = LV[S.lv], fb = 0, down = false;
     if (pause > 0) pause -= dt;
     if (S.mode === 'align') {
-      P.x = ou(P.x, 1.5, 1.2, dt); P.y = ou(P.y, 1.5, 1.2, dt);
+      P.x = ou(P.x, 1.5, 1.2 * BG[S.bg], dt); P.y = ou(P.y, 1.5, 1.2 * BG[S.bg], dt);
       if (AL.run) {
         A.x += lv.dr * Math.sqrt(dt) * gauss() + 0.012 * dt; A.y += lv.dr * 0.7 * Math.sqrt(dt) * gauss();
         A.x = Math.max(-0.45, Math.min(0.45, A.x)); A.y = Math.max(-0.35, Math.min(0.35, A.y));
@@ -536,7 +545,7 @@
         if (TM.up) {
           TM.t += dt; var t = TM.t;
           g = t < 1.5 ? 3 - 1.7 * t / 1.5 : t < 3 ? 1.3 - 0.3 * (t - 1.5) / 1.5 : t <= 7 ? 1 : t <= 11 ? 1 + 1.2 * (t - 7) / 4 : 2.2 + 0.25 * (t - 11);
-          ent = 45 * Math.exp(-t / 0.6);
+          ent = 45 * Math.min(1, BG[S.bg]) * Math.exp(-t / 0.6);
           fb = t > 7 ? Math.min(6, (t - 7) * 1.3) : 0;
           box.querySelector('.sv-gauge i').style.left = Math.min(100, t / 14 * 100) + '%';
           $('live').innerHTML = '<span>' + T.time + CL + '<b>' + nf(t, 1) + ' s</b></span><span style="font-weight:700">' + (t < 3 ? T.z_settle : t <= 7 ? T.z_good : t <= 11 ? T.z_tired : T.z_rest) + '</span>';
@@ -545,7 +554,7 @@
       } else if (S.mode === 'fire') $('live').innerHTML = SH.fire.length < 10 ? '<span>' + T.hint_fire + '</span>' : '';
       else $('live').textContent = '';
       var f = S.mode === 'cmp' ? cmpFactors() : { fa: 1, fp: 1, fv: 1 };
-      P.x = ou(P.x, 1.1, lv.sp * f.fp, dt); P.y = ou(P.y, 1.1, lv.sp * f.fp, dt);
+      P.x = ou(P.x, 1.1, lv.sp * f.fp * BG[S.bg], dt); P.y = ou(P.y, 1.1, lv.sp * f.fp * BG[S.bg], dt);
       A.x = ou(A.x, 0.8, lv.sa * f.fa, dt); A.y = ou(A.y, 0.8, lv.sa * f.fa * 0.8, dt);
       var px = P.x, py = P.y; P.x = px * g; P.y = py * g + ent; DP.x = P.x; DP.y = P.y; draw(fb, down); P.x = px; P.y = py;
       return;
