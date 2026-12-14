@@ -22,12 +22,12 @@
   function ring(d) { if (d - RP > RMAX) return 0; if (d <= R10 + RP) return 10; return Math.max(1, 10 - Math.ceil((d - R10 - RP) / STEP)); }
 
   var css = '.sv-app{box-sizing:border-box;width:calc(100vw - 32px);margin:1rem 0 1rem calc(50% - 50vw + 16px);background:#fff;border:1px solid var(--line,#d3d9e1);border-radius:14px;padding:1rem}' +
-    '.sv-help{margin:0 0 .7rem;font-size:.95rem}.sv-grid{display:grid;grid-template-columns:1fr;gap:.8rem;align-items:center}.sv-tg{order:-1}' +
-    '.sv-cv{display:block;width:100%;max-width:calc(40vh * 560 / 360);height:auto;margin:0 auto;border-radius:12px;background:#dfe3e8;touch-action:none;cursor:default}' +
-    '.sv-tg svg{display:block;width:100%;max-width:min(340px,36vh);height:auto;margin:0 auto}' +
+    '.sv-help{margin:0 0 .7rem;font-size:.95rem}.sv-grid{display:grid;grid-template-columns:1fr;gap:.8rem;align-items:center}.sv-tg{order:-1}.sv-cv{order:1}' +
+    '.sv-cv{display:block;width:100%;max-width:calc(36vh * 560 / 360);height:auto;margin:0 auto;border-radius:12px;background:#dfe3e8;touch-action:none;cursor:default}' +
+    '.sv-tg svg{display:block;width:100%;max-width:min(320px,33vh);height:auto;margin:0 auto}' +
     '.sv-live{margin:.7rem 0 .2rem;font-size:1rem;min-height:1.4em}.sv-live b{font-variant-numeric:tabular-nums}.sv-z{display:inline-block;min-width:2.2em;text-align:center;padding:.05rem .45rem;border-radius:8px;background:var(--acc,#e0601f);color:#fff;font-weight:700}' +
     '.sv-dlg{max-width:min(560px,92vw);border:none;border-radius:16px;padding:1.2rem 1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--txt,#1b2430)}.sv-dlg::backdrop{background:rgba(15,20,28,.55)}.sv-dlg h3{margin:0 0 .6rem}.sv-dlg ul{margin:0 0 1rem;padding-left:1.2rem}.sv-dlg li{margin:.45rem 0;line-height:1.45}.sv-dlg form{text-align:right}.sv-dlg form button{font:inherit;padding:.45rem 1.2rem;border-radius:999px;border:none;background:var(--acc,#e0601f);color:#fff;font-weight:700;cursor:pointer}' +
-    '.sv-cap{min-height:1.4em;margin:.6rem auto 0;max-width:640px;text-align:center;font-size:.95rem;font-weight:600;color:var(--txt,#1b2430)}.sv-cap:empty{display:none}' +
+    '.sv-cap{order:0;min-height:2.9em;display:flex;align-items:center;justify-content:center;line-height:1.35;margin:0 auto;max-width:640px;text-align:center;font-size:.95rem;font-weight:600;color:var(--txt,#1b2430)}' +
     '.sv-foot{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:center;font-size:.82rem;color:var(--mut,#5a6676)}.sv-foot button{font:inherit;font-size:.9rem;padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:#fff;color:var(--txt,#1b2430);cursor:pointer}' +
     '.sv-mode{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .7rem}.sv-mode button{font:inherit;font-size:.92rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:#fff;color:var(--txt,#1b2430);cursor:pointer}.sv-mode button[aria-pressed=true]{background:var(--acc,#e0601f);border-color:var(--acc,#e0601f);color:#fff;font-weight:700}' +
     '.sv-ind{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0 0}.sv-ind>div{background:var(--bg,#f4f6f8);border:1px solid var(--line,#d3d9e1);border-radius:12px;padding:.55rem .75rem}.sv-it{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.9rem}.sv-it span{font-variant-numeric:tabular-nums}.sv-bar{position:relative;height:12px;border-radius:99px;background:#e3e7ec;margin-top:.4rem;overflow:hidden}.sv-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;transition:width .08s}' +
@@ -51,8 +51,8 @@
   svg += '<circle class="sv-pt" r="' + RP + '" fill="#e8201a" stroke="#fff" stroke-width=".7"/></svg>';
 
   box.className = 'sv-app';
-  box.innerHTML = '<div class="sv-grid"><canvas class="sv-cv" width="560" height="360" role="img" aria-label="' + T.scene + '"></canvas><div class="sv-tg">' + svg + '</div></div>' +
-    '<p class="sv-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p><p class="sv-cap" aria-live="polite"></p><div class="sv-foot"><button type="button" data-a="demo">' + T.demo + '</button><button type="button" data-a="help">' + T.mbtn + '</button></div>' +
+  box.innerHTML = '<div class="sv-grid"><p class="sv-cap" aria-live="polite"></p><canvas class="sv-cv" width="560" height="360" role="img" aria-label="' + T.scene + '"></canvas><div class="sv-tg">' + svg + '</div></div>' +
+    '<p class="sv-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p><div class="sv-foot"><button type="button" data-a="demo">' + T.demo + '</button><button type="button" data-a="help">' + T.mbtn + '</button></div>' +
     '<dialog class="sv-dlg"><h3>' + T.mbtn + '</h3><ul>' + T.mlist + '</ul><form method="dialog"><button>' + T.mclose + '</button></form></dialog>';
   var cv = box.querySelector('canvas'), c = cv.getContext('2d'), pt = box.querySelector('.sv-pt'), live = box.querySelector('.sv-live');
   var W = 560, H = 360, DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -171,9 +171,15 @@
   }
   dbtn.addEventListener('click', function () {
     if (DEMO) { demoStop(false); return; }
-    GRAB = null; DEMO = { i: 0, k: -1, t0: performance.now(), w: null }; dbtn.textContent = T.demostop; requestAnimationFrame(demoRun);
+    demoStart();
   });
   cv.addEventListener('pointerdown', function () { if (DEMO) demoStop(false); }, true);
+  function demoStart() { if (DEMO) return; GRAB = null; DEMO = { i: 0, k: -1, t0: performance.now(), w: null }; dbtn.textContent = T.demostop; requestAnimationFrame(demoRun); }
+  var DEMO_AUTO = false;                              /* démo lancée d'office quand l'application apparaît à l'écran */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !DEMO_AUTO) { DEMO_AUTO = true; io.disconnect(); demoStart(); } }, { threshold: 0.35 });
+    io.observe(box);
+  } else demoStart();
   /* lien « Simuler sa visée » (menu, sommaire) : centrer l'application à l'écran */
   function centre(smooth) { box.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); }
   document.addEventListener('click', function (e) {
