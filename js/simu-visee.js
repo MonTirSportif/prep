@@ -40,14 +40,10 @@
   svg += '<circle r="2.5" fill="none" stroke="#f6f1e4" stroke-width=".3"/>';
   for (z = 1; z <= 8; z++) svg += '<text x="0" y="' + (-(R10 + (10 - z) * STEP - 4) + 1.4) + '" font-size="4" text-anchor="middle" fill="' + (z >= 7 ? '#f6f1e4' : '#1b2430') + '">' + z + '</text>';
   function arc(cx, cy, r, a0, a1) { return 'M' + (cx + r * Math.cos(a0)).toFixed(2) + ' ' + (cy + r * Math.sin(a0)).toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + r * Math.cos(a1)).toFixed(2) + ' ' + (cy + r * Math.sin(a1)).toFixed(2); }
-  function dial(k, cx, cy, lab) {                     /* petit cadran 0-40 mm en cible : vert (10), orange, rouge */
-    var r = 10, g = '<g class="sv-dial" data-d="' + k + '"><circle cx="' + cx + '" cy="' + (cy + 2.5) + '" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/>';
-    [[0, 8, '#2e9d5b'], [8, 16, '#e9a23b'], [16, 40, '#d9534f']].forEach(function (z) { g += '<path d="' + arc(cx, cy, r, Math.PI + z[0] / 40 * Math.PI, Math.PI + z[1] / 40 * Math.PI) + '" fill="none" stroke="' + z[2] + '" stroke-width="2.8"/>'; });
-    g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx - r + 1) + '" y2="' + cy + '" stroke="#1b2430" stroke-width="1" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="1.3" fill="#1b2430"/>';
-    g += '<text x="' + cx + '" y="' + (cy + 5.6) + '" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + lab + '</text><text class="v" x="' + cx + '" y="' + (cy + 10.6) + '" font-size="4.4" font-weight="800" text-anchor="middle" fill="#1b2430">0 mm</text></g>';
-    return g;
+  function dial(k, cx, cy, lab) {                     /* même format que les points : titre + grand chiffre (mm en cible) */
+    return '<g data-d="' + k + '"><circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="' + cx + '" y="' + (cy - 6.5) + '" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + lab + ' (mm)</text><text class="v" x="' + cx + '" y="' + (cy + 7) + '" font-size="11" font-weight="800" text-anchor="middle" fill="#2e9d5b">0</text></g>';
   }
-  svg += dial('a', -64, -66, T.sang) + dial('p', 64, -66, T.spar);
+  svg += dial('a', -64, -64, T.sang) + dial('p', 64, -64, T.spar);
   svg += '<g><circle cx="64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.spts + '</text><text class="sv-sc" x="64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#e0601f">10,9</text></g>' +
     '<g><circle cx="-64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="-64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.s10 + '</text><text class="sv-lost" x="-64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#2e9d5b">+0,9</text></g>';
   svg += '<circle class="sv-pt" r="' + RP + '" fill="#e8201a" stroke="#fff" stroke-width=".7"/></svg>';
@@ -108,9 +104,8 @@
     var hp = [dir(P.x, T.right, T.left), dir(P.y, T.up, T.down)].filter(Boolean).join(', ') || T.centred;
     var ea = Math.hypot(A.x, A.y), et = ea * KA, ep = Math.hypot(P.x, P.y);
     function setDial(k, v) {
-      var g = box.querySelector('[data-d=' + k + ']'), cx = k === 'a' ? -64 : 64, cy = -66, a = Math.PI + Math.min(40, v) / 40 * Math.PI, ln = g.querySelector('line');
-      ln.setAttribute('x2', (cx + 9 * Math.cos(a)).toFixed(2)); ln.setAttribute('y2', (cy + 9 * Math.sin(a)).toFixed(2));
-      g.querySelector('.v').textContent = nf(v, 0) + ' mm';
+      var t = box.querySelector('[data-d=' + k + '] .v'); t.textContent = nf(v, 0);
+      t.setAttribute('fill', v <= 8 ? '#2e9d5b' : v <= 16 ? '#e9a23b' : '#d9534f');
     }
     setDial('a', et); setDial('p', ep);
     var sc = dec(d); box.querySelector('.sv-sc').textContent = sc ? nf(sc, 1) : '0';
