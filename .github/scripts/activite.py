@@ -227,3 +227,36 @@ sortie = {
 with open("data/activite.json", "w", encoding="utf-8") as f:
     json.dump(sortie, f, ensure_ascii=False, indent=1)
 print(f"{len(sites)} sites écrits ; mois {sortie['mois'][0]} → {sortie['mois'][-1]}.")
+
+
+# ---------- QCM : questions justes, fausses ou sans réponse (événements anonymes du site qcm) ----------
+# js/qcm.js du site qcm envoie, au premier calcul du score de chaque visite, un événement par question
+# (qcm_fftir_q04_faux, …_juste, …_vide) et un pour le résultat (qcm_fftir_reussi / _echec).
+# On compte ces événements sur 30 jours et 12 mois, et on écrit data/qcm.json. Une erreur ici
+# n'empêche jamais l'écriture de data/activite.json (déjà faite au-dessus).
+try:
+    qcm = {"maj": aujourdhui.isoformat(), "periodes": {}}
+    for jours in (30, 365):
+        debut = (aujourdhui - datetime.timedelta(days=jours)).isoformat()
+        corps = {"dateRanges": [{"startDate": debut, "endDate": "yesterday"}],
+                 "dimensions": [{"name": "eventName"}], "metrics": [{"name": "eventCount"}],
+                 "dimensionFilter": {"andGroup": {"expressions": [FILTRE, {"filter": {"fieldName": "eventName",
+                     "stringFilter": {"matchType": "BEGINS_WITH", "value": "qcm_"}}}]}}, "limit": 1000}
+        r = s.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{PROPRIETE}:runReport", json=corps, timeout=180)
+        r.raise_for_status()
+        per = {}
+        for row in r.json().get("rows", []):
+            nom = row["dimensionValues"][0]["value"]; n = int(row["metricValues"][0]["value"])
+            m = re.fullmatch(r"qcm_([a-z0-9]+)_(?:q(\d+)_(juste|faux|vide)|(reussi|echec))", nom)
+            if not m: continue
+            q = per.setdefault(m.group(1), {"questions": {}, "reussi": 0, "echec": 0})
+            if m.group(2):
+                q["questions"].setdefault(str(int(m.group(2))), {"juste": 0, "faux": 0, "vide": 0})[m.group(3)] += n
+            else:
+                q[m.group(4)] += n
+        qcm["periodes"][str(jours)] = per
+    with open("data/qcm.json", "w", encoding="utf-8") as f:
+        json.dump(qcm, f, ensure_ascii=False, indent=1)
+    print("QCM :", {j: sum(v["reussi"] + v["echec"] for v in p.values()) for j, p in qcm["periodes"].items()}, "essais.")
+except Exception as e:  # noqa: BLE001
+    print("QCM : statistiques non lues (" + type(e).__name__ + ")")
