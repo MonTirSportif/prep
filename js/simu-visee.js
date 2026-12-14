@@ -81,7 +81,7 @@
       c.strokeStyle = 'rgba(20,24,30,' + (0.28 * la) + ')'; c.lineWidth = 7; c.beginPath(); c.moveTo(gx, gy); c.lineTo(ix2, iy2); c.stroke();
       c.shadowBlur = 0; c.strokeStyle = 'rgba(20,24,30,' + (0.45 * la) + ')'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx, gy); c.lineTo(ix2, iy2); c.stroke(); c.restore();
     }
-    if (MOUSE || TOUCH) {
+    if (false) {                                      /* étiquette retirée */
       var tx = TOUCH && !MOUSE ? T.tpick : T.pick;
       if (!GRAB) {
         c.font = '600 13px system-ui,sans-serif'; c.textAlign = 'left';
