@@ -71,9 +71,9 @@
     c.filter = 'none';
     var ox = P.x * KP, oy = -P.y * KP, x = P.x + A.x * KA, y = P.y + A.y * KA;
     c.beginPath(); c.arc(CX + x * KP, VY - y * KP, 5.5, 0, 7); c.fillStyle = SQG; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke();
-    var MW = GRAB ? GRAB.w : DEMO ? DEMO.w : null, bl = MW && Math.floor(performance.now() / 80) % 2;   /* la pièce déplacée scintille */
-    c.fillStyle = bl && MW === 'a' ? '#6b7380' : '#15181c'; c.fillRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
-    c.fillStyle = bl && MW === 'p' ? '#6b7380' : '#1f2328'; c.fillRect(-W, TOPY + oy, W + CX + ox - NW / 2, H); c.fillRect(CX + ox + NW / 2, TOPY + oy, W * 2, H);
+    var MW = GRAB ? GRAB.w : DEMO ? DEMO.w : null, bl = MW && Math.floor(performance.now() / 180) % 2;   /* la pièce déplacée scintille */
+    c.fillStyle = bl && MW === 'a' ? '#3a4049' : '#15181c'; c.fillRect(CX + ox + A.x * SX - PW / 2, TOPY + oy - A.y * SX, PW, H);
+    c.fillStyle = bl && MW === 'p' ? '#3a4049' : '#1f2328'; c.fillRect(-W, TOPY + oy, W + CX + ox - NW / 2, H); c.fillRect(CX + ox + NW / 2, TOPY + oy, W * 2, H);
     var la = GRAB || DEMO ? 1 : FADE ? Math.max(0, 1 - (performance.now() - FADE) / 900) : 0;   /* ombre guidon → impact */
     if (la > 0) {
       c.save(); c.translate(CX, (VY + VR + TOPY) / 2); c.scale(1, 22 / (VR * 1.05));   /* zone de visée : ombre grise douce sous le visuel */
