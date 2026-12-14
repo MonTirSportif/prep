@@ -44,7 +44,7 @@
       a_scene: 'Image de visée : cran de mire, guidon et cible', a_target: 'Cible pistolet 10 m avec les impacts',
       done: 'Série terminée', s: 's', hint_fire: 'Touchez « Tir » au bon moment.', hint_raise: 'Touchez « Lever l’arme » pour commencer.',
       empty: 'Les impacts s’affichent ici.',
-      s_bg: 'Bouger du bras', s_bga: 'Bouger du guidon', n_noga: 'Guidon immobile dans le cran : l’alignement reste parfait, il ne reste que la tenue.', b0: 'aucun', b1: 'faible', b2: 'normal', b3: 'fort', n_nobg: 'Sans bouger, comme l’arme posée sur un coussin : il ne reste que l’alignement (et le lâcher).',
+      s_pt: 'Impact potentiel', n_pt: 'Le point rouge montre où partirait le coup si vous tiriez maintenant.', s_bg: 'Bouger du bras', s_bga: 'Bouger du guidon', n_noga: 'Guidon immobile dans le cran : l’alignement reste parfait, il ne reste que la tenue.', b0: 'aucun', b1: 'faible', b2: 'normal', b3: 'fort', n_nobg: 'Sans bouger, comme l’arme posée sur un coussin : il ne reste que l’alignement (et le lâcher).',
       cmp_same: 'Chaque simulation reprend la même série de coups : seul le réglage change.'
     },
     en: {
@@ -85,7 +85,7 @@
       a_scene: 'Sight picture: rear notch, front sight and target', a_target: '10 m pistol target with the impacts',
       done: 'Series finished', s: 's', hint_fire: 'Tap “Fire” at the right moment.', hint_raise: 'Tap “Raise the gun” to start.',
       empty: 'The impacts are shown here.',
-      s_bg: 'Arm wobble', s_bga: 'Front sight wobble', n_noga: 'Front sight still in the notch: alignment stays perfect, only the hold remains.', b0: 'none', b1: 'low', b2: 'normal', b3: 'strong', n_nobg: 'No wobble, like a gun resting on a cushion: only alignment (and the release) remain.',
+      s_pt: 'Potential impact', n_pt: 'The red dot shows where the shot would go if you fired now.', s_bg: 'Arm wobble', s_bga: 'Front sight wobble', n_noga: 'Front sight still in the notch: alignment stays perfect, only the hold remains.', b0: 'none', b1: 'low', b2: 'normal', b3: 'strong', n_nobg: 'No wobble, like a gun resting on a cushion: only alignment (and the release) remain.',
       cmp_same: 'Each simulation uses the same series of shots: only the setting changes.'
     },
     de: {
@@ -126,7 +126,7 @@
       a_scene: 'Visierbild: Kimme, Korn und Scheibe', a_target: 'Luftpistolenscheibe 10 m mit den Treffern',
       done: 'Serie beendet', s: 's', hint_fire: 'Tippen Sie im richtigen Moment auf „Schuss“.', hint_raise: 'Tippen Sie auf „Waffe heben“, um zu beginnen.',
       empty: 'Die Treffer erscheinen hier.',
-      s_bg: 'Armbewegung', s_bga: 'Kornbewegung', n_noga: 'Korn ruhig in der Kimme: die Visierung bleibt perfekt, es bleibt nur das Halten.', b0: 'keine', b1: 'gering', b2: 'normal', b3: 'stark', n_nobg: 'Ohne Bewegung, wie mit aufgelegter Waffe auf einem Kissen: es bleiben nur die Visierung (und das Abziehen).',
+      s_pt: 'Möglicher Treffer', n_pt: 'Der rote Punkt zeigt, wo der Schuss sitzen würde, wenn Sie jetzt auslösen.', s_bg: 'Armbewegung', s_bga: 'Kornbewegung', n_noga: 'Korn ruhig in der Kimme: die Visierung bleibt perfekt, es bleibt nur das Halten.', b0: 'keine', b1: 'gering', b2: 'normal', b3: 'stark', n_nobg: 'Ohne Bewegung, wie mit aufgelegter Waffe auf einem Kissen: es bleiben nur die Visierung (und das Abziehen).',
       cmp_same: 'Jede Simulation verwendet dieselbe Schussserie: nur die Einstellung ändert sich.'
     },
     es: {
@@ -167,7 +167,7 @@
       a_scene: 'Imagen de puntería: muesca, punto de mira y blanco', a_target: 'Blanco de pistola 10 m con los impactos',
       done: 'Serie terminada', s: 's', hint_fire: 'Pulsa «Disparo» en el momento justo.', hint_raise: 'Pulsa «Levantar el arma» para empezar.',
       empty: 'Los impactos aparecen aquí.',
-      s_bg: 'Movimiento del brazo', s_bga: 'Movimiento del punto de mira', n_noga: 'Punto de mira inmóvil en la muesca: la alineación es perfecta, solo queda la sujeción.', b0: 'ninguno', b1: 'débil', b2: 'normal', b3: 'fuerte', n_nobg: 'Sin movimiento, como con el arma apoyada en un cojín: solo queda la alineación (y el disparo).',
+      s_pt: 'Impacto potencial', n_pt: 'El punto rojo muestra dónde iría el disparo si disparases ahora.', s_bg: 'Movimiento del brazo', s_bga: 'Movimiento del punto de mira', n_noga: 'Punto de mira inmóvil en la muesca: la alineación es perfecta, solo queda la sujeción.', b0: 'ninguno', b1: 'débil', b2: 'normal', b3: 'fuerte', n_nobg: 'Sin movimiento, como con el arma apoyada en un cojín: solo queda la alineación (y el disparo).',
       cmp_same: 'Cada simulación usa la misma serie de disparos: solo cambia el ajuste.'
     },
     it: {
@@ -208,7 +208,7 @@
       a_scene: 'Immagine di mira: tacca, mirino e bersaglio', a_target: 'Bersaglio pistola 10 m con gli impatti',
       done: 'Serie terminata', s: 's', hint_fire: 'Tocca «Tiro» al momento giusto.', hint_raise: 'Tocca «Alza l’arma» per iniziare.',
       empty: 'Gli impatti compaiono qui.',
-      s_bg: 'Movimento del braccio', s_bga: 'Movimento del mirino', n_noga: 'Mirino immobile nella tacca: l’allineamento resta perfetto, resta solo la tenuta.', b0: 'nessuno', b1: 'debole', b2: 'normale', b3: 'forte', n_nobg: 'Senza movimento, come con l’arma appoggiata su un cuscino: resta solo l’allineamento (e lo sgancio).',
+      s_pt: 'Impatto potenziale', n_pt: 'Il punto rosso mostra dove andrebbe il colpo se sparassi adesso.', s_bg: 'Movimento del braccio', s_bga: 'Movimento del mirino', n_noga: 'Mirino immobile nella tacca: l’allineamento resta perfetto, resta solo la tenuta.', b0: 'nessuno', b1: 'debole', b2: 'normale', b3: 'forte', n_nobg: 'Senza movimento, come con l’arma appoggiata su un cuscino: resta solo l’allineamento (e lo sgancio).',
       cmp_same: 'Ogni simulazione usa la stessa serie di colpi: cambia solo la regolazione.'
     },
     pt: {
@@ -249,7 +249,7 @@
       a_scene: 'Imagem de pontaria: entalhe, ponto de mira e alvo', a_target: 'Alvo de pistola 10 m com os impactos',
       done: 'Série terminada', s: 's', hint_fire: 'Toque em «Tiro» no momento certo.', hint_raise: 'Toque em «Levantar a arma» para começar.',
       empty: 'Os impactos aparecem aqui.',
-      s_bg: 'Movimento do braço', s_bga: 'Movimento do ponto de mira', n_noga: 'Ponto de mira imóvel no entalhe: o alinhamento fica perfeito, só resta a pega.', b0: 'nenhum', b1: 'fraco', b2: 'normal', b3: 'forte', n_nobg: 'Sem movimento, como com a arma apoiada numa almofada: só resta o alinhamento (e o disparo).',
+      s_pt: 'Impacto potencial', n_pt: 'O ponto vermelho mostra onde iria o tiro se disparasse agora.', s_bg: 'Movimento do braço', s_bga: 'Movimento do ponto de mira', n_noga: 'Ponto de mira imóvel no entalhe: o alinhamento fica perfeito, só resta a pega.', b0: 'nenhum', b1: 'fraco', b2: 'normal', b3: 'forte', n_nobg: 'Sem movimento, como com a arma apoiada numa almofada: só resta o alinhamento (e o disparo).',
       cmp_same: 'Cada simulação usa a mesma série de tiros: só muda a afinação.'
     }
   };
@@ -272,10 +272,10 @@
   /* ---------- état ---------- */
   function BGF() { return S.bg / 60; }
   function BGA() { return S.bga / 60; }  /* 0 % = arme posée, 60 % = bouger normal, 100 % = fort */
-  var S = { mode: 'fire', lv: 1, bg: 60, bga: 60, post: 1, notch: 1, marge: 2, focus: 'post' };
+  var S = { mode: 'fire', pt: 1, lv: 1, bg: 60, bga: 60, post: 1, notch: 1, marge: 2, focus: 'post' };
   try { var sv = JSON.parse(localStorage.getItem('mts-simu-visee') || 'null'); if (sv && sv.bg !== undefined && sv.bg <= 3) sv.bg = [0, 30, 60, 100][sv.bg];
-  if (sv) ['lv', 'bg', 'bga', 'post', 'notch', 'marge', 'focus'].forEach(function (k) { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
-  function save() { try { localStorage.setItem('mts-simu-visee', JSON.stringify({ lv: S.lv, bg: S.bg, bga: S.bga, post: S.post, notch: S.notch, marge: S.marge, focus: S.focus })); } catch (e) {} }
+  if (sv) ['pt', 'lv', 'bg', 'bga', 'post', 'notch', 'marge', 'focus'].forEach(function (k) { if (sv[k] !== undefined) S[k] = sv[k]; }); } catch (e) {}
+  function save() { try { localStorage.setItem('mts-simu-visee', JSON.stringify({ pt: S.pt, lv: S.lv, bg: S.bg, bga: S.bga, post: S.post, notch: S.notch, marge: S.marge, focus: S.focus })); } catch (e) {} }
   var P = { x: 0, y: 0 }, A = { x: 0, y: 0 }, DP = { x: 0, y: 0 };       /* tenue (mm en cible), guidon dans le cran (mm) */
   var AL = { run: false, t: 0, ok: 0, sum: 0, done: false };
   var TM = { up: false, t: 0 };
@@ -307,6 +307,7 @@
   box.innerHTML =
     '<div class="sv-tabs" role="tablist">' + MODES.map(function (m) { return '<button type="button" role="tab" data-m="' + m + '">' + T['m_' + m] + '</button>'; }).join('') + '</div>' +
     '<p class="sv-d" data-o="d"></p>' +
+    '<div class="sv-opt" data-k="pt"><span>' + T.s_pt + '</span><button type="button" data-v="1" aria-pressed="false">✓</button><button type="button" data-v="0" aria-pressed="false">✗</button><small style="flex:1 1 14rem;color:var(--mut,#5a6676)">' + T.n_pt + '</small></div>' +
     '<div class="sv-opt" data-k="lv"><span>' + T.level + '</span>' + [0, 1, 2].map(function (i) { return '<button type="button" data-v="' + i + '" aria-pressed="false">' + T['lv' + i] + '</button>'; }).join('') + '</div>' +
     '<div class="sv-opt sv-rg"><span>' + T.s_bg + '</span><input type="range" min="0" max="100" step="5" data-o="bgr" aria-label="' + esc(T.s_bg) + '"><b data-o="bgv"></b></div>' +
     '<div class="sv-opt sv-rg"><span>' + T.s_bga + '</span><input type="range" min="0" max="100" step="5" data-o="bgar" aria-label="' + esc(T.s_bga) + '"><b data-o="bgav"></b></div>' +
@@ -355,22 +356,35 @@
     softRect(tx - CARD, ty - CARD, CARD * 2, CARD * 2, tb, '#ffffff');
     softDisc(tx, ty, VR, tb, S.focus === 'post' ? '#4a4d52' : '#1d1f22');
     if (S.focus !== 'post') { cx2.strokeStyle = 'rgba(255,255,255,.55)'; cx2.lineWidth = 0.8; [21.75, 13.75].forEach(function (r) { cx2.beginPath(); cx2.arc(tx, ty, r * KP, 0, 7); cx2.stroke(); }); }
-    if (down) { cx2.fillStyle = '#5a6676'; cx2.font = '600 18px system-ui,sans-serif'; cx2.textAlign = 'center'; cx2.fillText(T.z_down, CX, 120); return; }
+    if (down) { ptSvg(null); cx2.fillStyle = '#5a6676'; cx2.font = '600 18px system-ui,sans-serif'; cx2.textAlign = 'center'; cx2.fillText(T.z_down, CX, 120); return; }
     /* guidon (derrière), puis les deux blocs du cran de mire */
     var px = CX + A.x * SX - pw / 2, py = TOPY - A.y * SX;
     softRect(px, py, pw, H - py + 10, sb, '#15181c');
     softRect(-10, TOPY, CX - nw / 2 + 10, H - TOPY + 10, sb, '#1f2328');
     softRect(CX + nw / 2, TOPY, W - CX - nw / 2 + 10, H - TOPY + 10, sb, '#1f2328');
+    if (S.pt) {
+      var ix = P.x + A.x * KA, iy = P.y + A.y * KA;
+      cx2.beginPath(); cx2.arc(tx + ix * KP, ty - iy * KP, 4.5, 0, 7); cx2.fillStyle = '#e8201a'; cx2.fill(); cx2.lineWidth = 1.5; cx2.strokeStyle = '#fff'; cx2.stroke();
+      ptSvg(ix, iy);
+    } else ptSvg(null);
   }
 
   /* ---------- cible et résultats ---------- */
+  var ptEl = null;
+  function ptSvg(x, y) {
+    if (!ptEl || !ptEl.isConnected) ptEl = box.querySelector('.sv-pt');
+    if (!ptEl) return;
+    if (x === null || Math.hypot(x, y) > 80) { ptEl.style.display = 'none'; return; }
+    ptEl.style.display = ''; ptEl.setAttribute('cx', x.toFixed(2)); ptEl.setAttribute('cy', (-y).toFixed(2));
+  }
   function targetSVG(shots, big) {
     var s = '<svg viewBox="-82 -82 164 164" role="img" aria-label="' + esc(T.a_target) + '"><rect x="-82" y="-82" width="164" height="164" rx="6" fill="#f6f1e4"/>';
     s += '<circle r="29.75" fill="#1b2430"/>';
     for (var z = 1; z <= 10; z++) { var r = R10 + (10 - z) * STEP; s += '<circle r="' + r + '" fill="none" stroke="' + (z >= 7 ? '#f6f1e4' : '#1b2430') + '" stroke-width=".35"/>'; }
     s += '<circle r="2.5" fill="none" stroke="#f6f1e4" stroke-width=".3"/>';
     for (z = 1; z <= 8; z++) { var rr = R10 + (10 - z) * STEP - 4; s += '<text x="0" y="' + (-rr + 1.4) + '" font-size="4" text-anchor="middle" fill="' + (z >= 7 ? '#f6f1e4' : '#1b2430') + '">' + z + '</text>'; }
-    shots.forEach(function (h, i) { var last = i === shots.length - 1; s += '<circle cx="' + h.x.toFixed(2) + '" cy="' + (-h.y).toFixed(2) + '" r="' + RP + '" fill="' + (last ? '#e0601f' : '#12938a') + '" stroke="#fff" stroke-width=".5"' + (last && !big ? '' : ' opacity=".9"') + '/>'; });
+    shots.forEach(function (h, i) { var last = i === shots.length - 1; s += '<circle cx="' + h.x.toFixed(2) + '" cy="' + (-h.y).toFixed(2) + '" r="' + RP + '" fill="' + (last ? '#f2b705' : '#12938a') + '" stroke="#fff" stroke-width=".5"' + (last && !big ? '' : ' opacity=".9"') + '/>'; });
+    s += '<circle class="sv-pt" r="' + RP + '" fill="#e8201a" stroke="#fff" stroke-width=".6" style="display:none"/>';
     return s + '</svg>';
   }
   function stats(shots) {
@@ -455,7 +469,7 @@
 
   /* ---------- aligner ---------- */
   function showAlign() {
-    $('tg').innerHTML = '';
+    $('tg').innerHTML = targetSVG([], false);
     var h = '';
     if (AL.done) {
       var p = AL.t ? 100 * AL.ok / AL.t : 0, mm = AL.t ? AL.sum / AL.t * KA : 0;
