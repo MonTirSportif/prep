@@ -173,6 +173,16 @@
     GRAB = null; DEMO = { i: 0, k: -1, t0: performance.now(), w: null }; dbtn.textContent = T.demostop; requestAnimationFrame(demoRun);
   });
   cv.addEventListener('pointerdown', function () { if (DEMO) demoStop(false); }, true);
+  /* lien « Simuler sa visée » (menu, sommaire) : centrer l'application à l'écran */
+  function centre(smooth) { box.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' }); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#simulateur-visee"]');
+    if (!a || (a.pathname && a.pathname !== location.pathname)) return;
+    e.preventDefault(); e.stopPropagation();
+    if (history.replaceState) history.replaceState(null, '', '#simulateur-visee');
+    centre(true);
+  }, true);
+  if (location.hash === '#simulateur-visee') setTimeout(function () { centre(false); }, 350);
   var dlg = box.querySelector('.sv-dlg');
   box.querySelector('[data-a=help]').addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
