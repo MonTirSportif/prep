@@ -29,6 +29,8 @@
     '.sv-live{margin:.7rem 0 .2rem;font-size:1rem;min-height:1.4em}.sv-live b{font-variant-numeric:tabular-nums}.sv-z{display:inline-block;min-width:2.2em;text-align:center;padding:.05rem .45rem;border-radius:8px;background:var(--acc,#e0601f);color:#fff;font-weight:700}' +
     '.sv-dlg{max-width:min(560px,92vw);border:none;border-radius:16px;padding:1.2rem 1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--txt,#1b2430)}.sv-dlg::backdrop{background:rgba(15,20,28,.55)}.sv-dlg h3{margin:0 0 .6rem}.sv-dlg ul{margin:0 0 1rem;padding-left:1.2rem}.sv-dlg li{margin:.45rem 0;line-height:1.45}.sv-dlg form{text-align:right}.sv-dlg form button{font:inherit;padding:.45rem 1.2rem;border-radius:999px;border:none;background:var(--acc,#e0601f);color:#fff;font-weight:700;cursor:pointer}' +
     '.sv-cap{order:0;min-height:2.9em;display:flex;align-items:center;justify-content:center;line-height:1.35;margin:0 auto;max-width:640px;text-align:center;font-size:.95rem;font-weight:400;color:' + SQG + '}' +
+    '@keyframes svhl{from{stroke-opacity:.25}to{stroke-opacity:1}}@keyframes svpt{from{stroke-width:.55}to{stroke-width:2.4}}' +
+    '.sv-hl>circle:first-child{stroke:#e0601f!important;stroke-width:1.4!important;animation:svhl .55s ease-in-out infinite alternate}.sv-r10.sv-hl{stroke:#e0601f!important;stroke-width:1.2!important;animation:svhl .55s ease-in-out infinite alternate}.sv-pt.sv-hl{stroke:#e0601f!important;animation:svpt .55s ease-in-out infinite alternate}' +
     '.sv-foot{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:center;font-size:.82rem;color:var(--mut,#5a6676)}.sv-foot button{font:inherit;font-size:.9rem;padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:#fff;color:var(--txt,#1b2430);cursor:pointer}' +
     '.sv-mode{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .7rem}.sv-mode button{font:inherit;font-size:.92rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line,#d3d9e1);background:#fff;color:var(--txt,#1b2430);cursor:pointer}.sv-mode button[aria-pressed=true]{background:var(--acc,#e0601f);border-color:var(--acc,#e0601f);color:#fff;font-weight:700}' +
     '.sv-ind{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0 0}.sv-ind>div{background:var(--bg,#f4f6f8);border:1px solid var(--line,#d3d9e1);border-radius:12px;padding:.55rem .75rem}.sv-it{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.9rem}.sv-it span{font-variant-numeric:tabular-nums}.sv-bar{position:relative;height:12px;border-radius:99px;background:#e3e7ec;margin-top:.4rem;overflow:hidden}.sv-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;transition:width .08s}' +
@@ -39,7 +41,7 @@
   /* cible : anneaux fixes + point vert */
   /* cible pistolet 10 m au style Sport Quantum (fond blanc, visuel noir, chiffres sur 4 axes) */
   var svg = '<svg viewBox="-82 -82 164 164" role="img" aria-label="' + T.target + '"><rect x="-82" y="-82" width="164" height="164" rx="6" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/>';
-  for (var z = 1; z <= 10; z++) { var rz = R10 + (10 - z) * STEP, bk = z >= 7; svg += '<circle r="' + rz + '" fill="' + (bk ? '#000' : '#fff') + '" stroke="' + (bk ? '#fff' : '#000') + '" stroke-width=".2"/>'; }
+  for (var z = 1; z <= 10; z++) { var rz = R10 + (10 - z) * STEP, bk = z >= 7; svg += '<circle' + (z === 10 ? ' class="sv-r10"' : '') + ' r="' + rz + '" fill="' + (bk ? '#000' : '#fff') + '" stroke="' + (bk ? '#fff' : '#000') + '" stroke-width=".2"/>'; }
   svg += '<circle r="2.5" fill="none" stroke="#fff" stroke-width=".2"/>';
   for (z = 1; z <= 8; z++) { var m = R10 + (9.5 - z) * STEP, cz = z >= 7 ? '#fff' : '#000'; [[m, 0], [-m, 0], [0, m], [0, -m]].forEach(function (q) { svg += '<text x="' + q[0] + '" y="' + q[1] + '" font-size="3.4" fill="' + cz + '" text-anchor="middle" dominant-baseline="central" font-family="Arial">' + z + '</text>'; }); }
   function arc(cx, cy, r, a0, a1) { return 'M' + (cx + r * Math.cos(a0)).toFixed(2) + ' ' + (cy + r * Math.sin(a0)).toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + r * Math.cos(a1)).toFixed(2) + ' ' + (cy + r * Math.sin(a1)).toFixed(2); }
@@ -47,8 +49,8 @@
     return '<g data-d="' + k + '"><circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="' + cx + '" y="' + (cy - 6.5) + '" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + lab + ' (mm)</text><text x="' + cx + '" y="' + (cy + 7) + '" font-weight="800" text-anchor="middle"><tspan class="v" font-size="11" fill="#2e9d5b">0</tspan><tspan class="w" font-size="4.6" fill="#5a6676" dx="1">/0</tspan></text></g>';
   }
   svg += dial('a', -64, -64, T.sang) + dial('p', 64, -64, T.spar);
-  svg += '<g><circle cx="64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.spts + '</text><text class="sv-sc" x="64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#e0601f">10,9</text></g>' +
-    '<g><circle cx="-64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="-64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.s10 + '</text><text class="sv-lost" x="-64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#2e9d5b">+0,9</text></g>';
+  svg += '<g data-d="s"><circle cx="64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.spts + '</text><text class="sv-sc" x="64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#e0601f">10,9</text></g>' +
+    '<g data-d="e"><circle cx="-64" cy="64" r="16" fill="#fff" stroke="#d3d9e1" stroke-width=".4"/><text x="-64" y="57.5" font-size="3.1" font-weight="700" text-anchor="middle" fill="#5a6676">' + T.s10 + '</text><text class="sv-lost" x="-64" y="71" font-size="11" font-weight="800" text-anchor="middle" fill="#2e9d5b">+0,9</text></g>';
   svg += '<circle class="sv-pt" r="' + RP + '" fill="' + SQG + '" stroke="#0D6B5A" stroke-width=".55"/></svg>';
 
   box.className = 'sv-app';
@@ -100,6 +102,15 @@
         c.fillStyle = '#fff'; c.fillText(tx, 20, 28);
       }
     }
+    var HL = DEMO && DEMO.hl ? DEMO.hl : [], pu = 0.5 + 0.5 * Math.sin(performance.now() / 1000 * Math.PI * 3);   /* mise en évidence pendant la démo */
+    function on(k) { return HL.indexOf(k) >= 0; }
+    c.save(); c.strokeStyle = 'rgba(224,96,31,' + (0.35 + 0.65 * pu) + ')'; c.lineWidth = 3;
+    if (on('tgt')) { c.strokeRect(CX - CARD - 4, VY - CARD - 4, CARD * 2 + 8, CARD * 2 + 8); }
+    if (on('dot')) { c.beginPath(); c.arc(CX + x * KP, VY - y * KP, 9 + 6 * pu, 0, 7); c.stroke(); }
+    if (on('light')) { c.fillStyle = 'rgba(255,214,0,' + (0.25 + 0.5 * pu) + ')'; var lx = CX + ox - NW / 2, px0 = CX + ox + A.x * SX - PW / 2; c.fillRect(lx, TOPY + oy, px0 - lx, H); c.fillRect(px0 + PW, TOPY + oy, lx + NW - px0 - PW, H); }
+    if (on('top')) { c.setLineDash([8, 6]); c.beginPath(); c.moveTo(CX + ox - NW / 2 - 60, TOPY + oy); c.lineTo(CX + ox + NW / 2 + 60, TOPY + oy); c.stroke(); c.setLineDash([]); }
+    c.restore();
+    [['ang', '[data-d=a]'], ['par', '[data-d=p]'], ['pts', '[data-d=s]'], ['ecart', '[data-d=e]'], ['r10', '.sv-r10'], ['dot', '.sv-pt']].forEach(function (q) { var el = box.querySelector(q[1]); if (el) el.classList.toggle('sv-hl', on(q[0])); });
     if (DEMO) {                                       /* bandeau « Démo » en diagonale dans le coin */
       c.save(); c.translate(0, 0); c.rotate(-Math.PI / 4);
       c.fillStyle = 'rgba(224,96,31,.95)'; c.fillRect(-90, 44, 180, 26);
@@ -164,17 +175,18 @@
   cv.addEventListener('pointerleave', function () { HOVER = null; });
   /* ---------- mode démo ---------- */
   var cap = box.querySelector('.sv-cap'), dbtn = box.querySelector('[data-a=demo]');
-  var STEPS = [ /* [légende, guidon x, guidon y, cran x, cran y, pièce qui bouge, pièce qui clignote pendant toute l'étape] */
-    [0, 0, 0, 0, 0, null], [1, 0, 0, 0, 0, null, 'p'], [2, 0, 0, 0, 0, null, 'a'], [3, 0, 0, 0, 0, null], [4, 0, 0, 0, 0, null], [5, 0, 0, 0, 0, null], [6, 0, 0, 0, 0, null],
-    [7, 0.3, 0, 0, 0, 'a'], [8, 0.6, 0, 0, 0, 'a'], [9, 0, 0.4, 0, 0, 'a'], [10, 0, -0.4, 0, 0, 'a'], [11, 0, 0, 0, 0, 'a'],
-    [12, 0, 0, 8, 0, 'p'], [13, 0, 0, 8, 0, null], [14, 0, 0, 17, 0, 'p'], [15, 0.6, 0, 0, 0, 'a'], [16, 0, 0, 0, 0, 'a'], [17, 0, 0, 0, 0, null]];
-  function demoStop(msg) { if (!DEMO) return; DEMO = null; dbtn.textContent = T.demo; cap.textContent = msg ? T.dcap[T.dcap.length - 1] : ''; FADE = performance.now(); requestAnimationFrame(blink); }
+  var STEPS = [ /* [légende, guidon x, guidon y, cran x, cran y, pièce qui bouge, éléments mis en évidence] */
+    [0, 0, 0, 0, 0, null], [1, 0, 0, 0, 0, null, ['p']], [2, 0, 0, 0, 0, null, ['a']], [3, 0, 0, 0, 0, null, ['tgt', 'dot']],
+    [4, 0, 0, 0, 0, null, ['light']], [5, 0, 0, 0, 0, null, ['top']], [6, 0, 0, 0, 0, null, ['pts', 'dot']],
+    [7, 0.3, 0, 0, 0, 'a', ['r10', 'pts']], [8, 0.6, 0, 0, 0, 'a', ['ang', 'light']], [9, 0, 0.4, 0, 0, 'a', ['top', 'dot']], [10, 0, -0.4, 0, 0, 'a', ['top', 'dot']], [11, 0, 0, 0, 0, 'a', ['pts']],
+    [12, 0, 0, 8, 0, 'p', ['par']], [13, 0, 0, 8, 0, null, ['dot', 'pts']], [14, 0, 0, 17, 0, 'p', ['par']], [15, 0.6, 0, 0, 0, 'a', ['ang']], [16, 0, 0, 0, 0, 'a', ['a', 'light']], [17, 0, 0, 0, 0, null]];
+  function demoStop(msg) { if (!DEMO) return; DEMO = null; box.querySelectorAll('.sv-hl').forEach(function (e) { e.classList.remove('sv-hl'); }); dbtn.textContent = T.demo; cap.textContent = msg ? T.dcap[T.dcap.length - 1] : ''; FADE = performance.now(); requestAnimationFrame(blink); }
   function demoRun(now) {
     if (!DEMO) return;
     var st = STEPS[DEMO.i], t = (now - DEMO.t0) / 1000, k = Math.min(1, t / 1.4), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
     if (DEMO.k !== DEMO.i) { DEMO.k = DEMO.i; DEMO.from = { ax: A.x, ay: A.y, px: P.x, py: P.y }; cap.textContent = T.dcap[st[0]]; }
     var f = DEMO.from; A.x = f.ax + (st[1] - f.ax) * e; A.y = f.ay + (st[2] - f.ay) * e; P.x = f.px + (st[3] - f.px) * e; P.y = f.py + (st[4] - f.py) * e;
-    DEMO.w = k < 1 && st[5] ? st[5] : st[6] || null; draw();
+    var hl = st[6] || []; DEMO.hl = hl; DEMO.w = k < 1 && st[5] ? st[5] : hl.indexOf('a') >= 0 ? 'a' : hl.indexOf('p') >= 0 ? 'p' : null; draw();
     if (t > 2.6 + T.dcap[st[0]].length / 22) {         /* temps de lecture selon la longueur du texte */
        DEMO.i++; DEMO.t0 = now; if (DEMO.i >= STEPS.length) { DEMO.i = STEPS.length - 1; demoStop(true); return; } }
     requestAnimationFrame(demoRun);
