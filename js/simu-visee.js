@@ -107,7 +107,13 @@
     c.save(); c.strokeStyle = 'rgba(224,96,31,' + (0.35 + 0.65 * pu) + ')'; c.lineWidth = 3;
     if (on('tgt')) { c.strokeRect(CX - CARD - 4, VY - CARD - 4, CARD * 2 + 8, CARD * 2 + 8); }
     if (on('dot')) { c.beginPath(); c.arc(CX + x * KP, VY - y * KP, 9 + 6 * pu, 0, 7); c.stroke(); }
-    if (on('light')) { c.fillStyle = 'rgba(255,214,0,' + (0.25 + 0.5 * pu) + ')'; var lx = CX + ox - NW / 2, px0 = CX + ox + A.x * SX - PW / 2; c.fillRect(lx, TOPY + oy, px0 - lx, H); c.fillRect(px0 + PW, TOPY + oy, lx + NW - px0 - PW, H); }
+    if (on('light')) { c.fillStyle = 'rgba(255,214,0,' + (0.25 + 0.5 * pu) + ')'; var lx = CX + ox - NW / 2, px0 = CX + ox + A.x * SX - PW / 2; c.fillRect(lx, TOPY + oy, px0 - lx, H); c.fillRect(px0 + PW, TOPY + oy, lx + NW - px0 - PW, H);
+      [(lx + px0) / 2, (px0 + PW + lx + NW) / 2].forEach(function (gx2, i) {   /* deux flèches vers les lumières */
+        var tx2 = gx2 + (i ? 40 : -40), ty2 = TOPY + oy - 58 - 4 * pu, hx = gx2, hy = TOPY + oy + 14;
+        c.strokeStyle = '#e0601f'; c.fillStyle = '#e0601f'; c.lineWidth = 3.5; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(tx2, ty2); c.lineTo(hx, hy - 10); c.stroke();
+        var an = Math.atan2(hy - ty2, hx - tx2); c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx - 13 * Math.cos(an - 0.45), hy - 13 * Math.sin(an - 0.45)); c.lineTo(hx - 13 * Math.cos(an + 0.45), hy - 13 * Math.sin(an + 0.45)); c.closePath(); c.fill();
+      }); }
     if (on('top')) { c.setLineDash([8, 6]); c.beginPath(); c.moveTo(CX + ox - NW / 2 - 60, TOPY + oy); c.lineTo(CX + ox + NW / 2 + 60, TOPY + oy); c.stroke(); c.setLineDash([]); }
     c.restore();
     [['ang', '[data-d=a]'], ['par', '[data-d=p]'], ['pts', '[data-d=s]'], ['ecart', '[data-d=e]'], ['r10', '.sv-r10'], ['dot', '.sv-pt']].forEach(function (q) { var el = box.querySelector(q[1]); if (el) el.classList.toggle('sv-hl', on(q[0])); });
