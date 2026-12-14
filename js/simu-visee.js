@@ -44,7 +44,7 @@
       a_scene: 'Image de visée : cran de mire, guidon et cible', a_target: 'Cible pistolet 10 m avec les impacts',
       done: 'Série terminée', s: 's', hint_fire: 'Touchez « Tir » au bon moment.', hint_raise: 'Touchez « Lever l’arme » pour commencer.',
       empty: 'Les impacts s’affichent ici.',
-      s_pt: 'Impact potentiel', n_pt: 'Le point rouge montre où partirait le coup si vous tiriez maintenant.', s_bg: 'Bouger du bras', s_bga: 'Bouger du guidon', n_noga: 'Guidon immobile dans le cran : l’alignement reste parfait, il ne reste que la tenue.', b0: 'aucun', b1: 'faible', b2: 'normal', b3: 'fort', n_nobg: 'Sans bouger, comme l’arme posée sur un coussin : il ne reste que l’alignement (et le lâcher).',
+      miss: 'hors cible', m_move: 'Déplacer le guidon', d_move: 'Faites glisser le guidon dans le cran (doigt, souris ou flèches du clavier) : le point rouge montre aussitôt l’impact en cible. Tirez pour garder la trace, recentrez pour recommencer. Le bras bouge selon le curseur « Bouger du bras » (0 % pour une arme immobile).', center: 'Recentrer', s_mv: 'Guidon', dr: 'à droite', dl: 'à gauche', du: 'en haut', dd: 'en bas', cen: 'centré', imp: 'Impact', from_c: 'du centre', zone: 'zone', s_pt: 'Impact potentiel', n_pt: 'Le point rouge montre où partirait le coup si vous tiriez maintenant.', s_bg: 'Bouger du bras', s_bga: 'Bouger du guidon', n_noga: 'Guidon immobile dans le cran : l’alignement reste parfait, il ne reste que la tenue.', b0: 'aucun', b1: 'faible', b2: 'normal', b3: 'fort', n_nobg: 'Sans bouger, comme l’arme posée sur un coussin : il ne reste que l’alignement (et le lâcher).',
       cmp_same: 'Chaque simulation reprend la même série de coups : seul le réglage change.'
     },
     en: {
@@ -85,7 +85,7 @@
       a_scene: 'Sight picture: rear notch, front sight and target', a_target: '10 m pistol target with the impacts',
       done: 'Series finished', s: 's', hint_fire: 'Tap “Fire” at the right moment.', hint_raise: 'Tap “Raise the gun” to start.',
       empty: 'The impacts are shown here.',
-      s_pt: 'Potential impact', n_pt: 'The red dot shows where the shot would go if you fired now.', s_bg: 'Arm wobble', s_bga: 'Front sight wobble', n_noga: 'Front sight still in the notch: alignment stays perfect, only the hold remains.', b0: 'none', b1: 'low', b2: 'normal', b3: 'strong', n_nobg: 'No wobble, like a gun resting on a cushion: only alignment (and the release) remain.',
+      miss: 'off the target', m_move: 'Move the front sight', d_move: 'Drag the front sight in the notch (finger, mouse or arrow keys): the red dot instantly shows the impact on the target. Fire to keep a record, re-centre to start again. The arm moves according to the “Arm wobble” slider (0 % for a still gun).', center: 'Re-centre', s_mv: 'Front sight', dr: 'right', dl: 'left', du: 'high', dd: 'low', cen: 'centred', imp: 'Impact', from_c: 'from the centre', zone: 'ring', s_pt: 'Potential impact', n_pt: 'The red dot shows where the shot would go if you fired now.', s_bg: 'Arm wobble', s_bga: 'Front sight wobble', n_noga: 'Front sight still in the notch: alignment stays perfect, only the hold remains.', b0: 'none', b1: 'low', b2: 'normal', b3: 'strong', n_nobg: 'No wobble, like a gun resting on a cushion: only alignment (and the release) remain.',
       cmp_same: 'Each simulation uses the same series of shots: only the setting changes.'
     },
     de: {
@@ -126,7 +126,7 @@
       a_scene: 'Visierbild: Kimme, Korn und Scheibe', a_target: 'Luftpistolenscheibe 10 m mit den Treffern',
       done: 'Serie beendet', s: 's', hint_fire: 'Tippen Sie im richtigen Moment auf „Schuss“.', hint_raise: 'Tippen Sie auf „Waffe heben“, um zu beginnen.',
       empty: 'Die Treffer erscheinen hier.',
-      s_pt: 'Möglicher Treffer', n_pt: 'Der rote Punkt zeigt, wo der Schuss sitzen würde, wenn Sie jetzt auslösen.', s_bg: 'Armbewegung', s_bga: 'Kornbewegung', n_noga: 'Korn ruhig in der Kimme: die Visierung bleibt perfekt, es bleibt nur das Halten.', b0: 'keine', b1: 'gering', b2: 'normal', b3: 'stark', n_nobg: 'Ohne Bewegung, wie mit aufgelegter Waffe auf einem Kissen: es bleiben nur die Visierung (und das Abziehen).',
+      miss: 'außerhalb der Scheibe', m_move: 'Korn verschieben', d_move: 'Schieben Sie das Korn in der Kimme (Finger, Maus oder Pfeiltasten): der rote Punkt zeigt sofort den Treffer auf der Scheibe. Schießen Sie, um ihn festzuhalten, zentrieren Sie, um neu zu beginnen. Der Arm bewegt sich nach dem Regler „Armbewegung“ (0 % für eine ruhige Waffe).', center: 'Zentrieren', s_mv: 'Korn', dr: 'rechts', dl: 'links', du: 'hoch', dd: 'tief', cen: 'mittig', imp: 'Treffer', from_c: 'von der Mitte', zone: 'Ring', s_pt: 'Möglicher Treffer', n_pt: 'Der rote Punkt zeigt, wo der Schuss sitzen würde, wenn Sie jetzt auslösen.', s_bg: 'Armbewegung', s_bga: 'Kornbewegung', n_noga: 'Korn ruhig in der Kimme: die Visierung bleibt perfekt, es bleibt nur das Halten.', b0: 'keine', b1: 'gering', b2: 'normal', b3: 'stark', n_nobg: 'Ohne Bewegung, wie mit aufgelegter Waffe auf einem Kissen: es bleiben nur die Visierung (und das Abziehen).',
       cmp_same: 'Jede Simulation verwendet dieselbe Schussserie: nur die Einstellung ändert sich.'
     },
     es: {
@@ -167,7 +167,7 @@
       a_scene: 'Imagen de puntería: muesca, punto de mira y blanco', a_target: 'Blanco de pistola 10 m con los impactos',
       done: 'Serie terminada', s: 's', hint_fire: 'Pulsa «Disparo» en el momento justo.', hint_raise: 'Pulsa «Levantar el arma» para empezar.',
       empty: 'Los impactos aparecen aquí.',
-      s_pt: 'Impacto potencial', n_pt: 'El punto rojo muestra dónde iría el disparo si disparases ahora.', s_bg: 'Movimiento del brazo', s_bga: 'Movimiento del punto de mira', n_noga: 'Punto de mira inmóvil en la muesca: la alineación es perfecta, solo queda la sujeción.', b0: 'ninguno', b1: 'débil', b2: 'normal', b3: 'fuerte', n_nobg: 'Sin movimiento, como con el arma apoyada en un cojín: solo queda la alineación (y el disparo).',
+      miss: 'fuera del blanco', m_move: 'Mover el punto de mira', d_move: 'Arrastra el punto de mira en la muesca (dedo, ratón o flechas del teclado): el punto rojo muestra al instante el impacto en el blanco. Dispara para guardarlo, recentra para empezar de nuevo. El brazo se mueve según el cursor «Movimiento del brazo» (0 % para un arma inmóvil).', center: 'Recentrar', s_mv: 'Punto de mira', dr: 'a la derecha', dl: 'a la izquierda', du: 'arriba', dd: 'abajo', cen: 'centrado', imp: 'Impacto', from_c: 'del centro', zone: 'zona', s_pt: 'Impacto potencial', n_pt: 'El punto rojo muestra dónde iría el disparo si disparases ahora.', s_bg: 'Movimiento del brazo', s_bga: 'Movimiento del punto de mira', n_noga: 'Punto de mira inmóvil en la muesca: la alineación es perfecta, solo queda la sujeción.', b0: 'ninguno', b1: 'débil', b2: 'normal', b3: 'fuerte', n_nobg: 'Sin movimiento, como con el arma apoyada en un cojín: solo queda la alineación (y el disparo).',
       cmp_same: 'Cada simulación usa la misma serie de disparos: solo cambia el ajuste.'
     },
     it: {
@@ -208,7 +208,7 @@
       a_scene: 'Immagine di mira: tacca, mirino e bersaglio', a_target: 'Bersaglio pistola 10 m con gli impatti',
       done: 'Serie terminata', s: 's', hint_fire: 'Tocca «Tiro» al momento giusto.', hint_raise: 'Tocca «Alza l’arma» per iniziare.',
       empty: 'Gli impatti compaiono qui.',
-      s_pt: 'Impatto potenziale', n_pt: 'Il punto rosso mostra dove andrebbe il colpo se sparassi adesso.', s_bg: 'Movimento del braccio', s_bga: 'Movimento del mirino', n_noga: 'Mirino immobile nella tacca: l’allineamento resta perfetto, resta solo la tenuta.', b0: 'nessuno', b1: 'debole', b2: 'normale', b3: 'forte', n_nobg: 'Senza movimento, come con l’arma appoggiata su un cuscino: resta solo l’allineamento (e lo sgancio).',
+      miss: 'fuori bersaglio', m_move: 'Spostare il mirino', d_move: 'Trascina il mirino nella tacca (dito, mouse o frecce della tastiera): il punto rosso mostra subito l’impatto sul bersaglio. Spara per conservarne traccia, ricentra per ricominciare. Il braccio si muove secondo il cursore «Movimento del braccio» (0 % per un’arma immobile).', center: 'Ricentra', s_mv: 'Mirino', dr: 'a destra', dl: 'a sinistra', du: 'in alto', dd: 'in basso', cen: 'centrato', imp: 'Impatto', from_c: 'dal centro', zone: 'zona', s_pt: 'Impatto potenziale', n_pt: 'Il punto rosso mostra dove andrebbe il colpo se sparassi adesso.', s_bg: 'Movimento del braccio', s_bga: 'Movimento del mirino', n_noga: 'Mirino immobile nella tacca: l’allineamento resta perfetto, resta solo la tenuta.', b0: 'nessuno', b1: 'debole', b2: 'normale', b3: 'forte', n_nobg: 'Senza movimento, come con l’arma appoggiata su un cuscino: resta solo l’allineamento (e lo sgancio).',
       cmp_same: 'Ogni simulazione usa la stessa serie di colpi: cambia solo la regolazione.'
     },
     pt: {
@@ -249,7 +249,7 @@
       a_scene: 'Imagem de pontaria: entalhe, ponto de mira e alvo', a_target: 'Alvo de pistola 10 m com os impactos',
       done: 'Série terminada', s: 's', hint_fire: 'Toque em «Tiro» no momento certo.', hint_raise: 'Toque em «Levantar a arma» para começar.',
       empty: 'Os impactos aparecem aqui.',
-      s_pt: 'Impacto potencial', n_pt: 'O ponto vermelho mostra onde iria o tiro se disparasse agora.', s_bg: 'Movimento do braço', s_bga: 'Movimento do ponto de mira', n_noga: 'Ponto de mira imóvel no entalhe: o alinhamento fica perfeito, só resta a pega.', b0: 'nenhum', b1: 'fraco', b2: 'normal', b3: 'forte', n_nobg: 'Sem movimento, como com a arma apoiada numa almofada: só resta o alinhamento (e o disparo).',
+      miss: 'fora do alvo', m_move: 'Mover o ponto de mira', d_move: 'Arraste o ponto de mira no entalhe (dedo, rato ou setas do teclado): o ponto vermelho mostra logo o impacto no alvo. Dispare para guardar o registo, recentre para recomeçar. O braço mexe-se segundo o cursor «Movimento do braço» (0 % para uma arma imóvel).', center: 'Recentrar', s_mv: 'Ponto de mira', dr: 'à direita', dl: 'à esquerda', du: 'em cima', dd: 'em baixo', cen: 'centrado', imp: 'Impacto', from_c: 'do centro', zone: 'zona', s_pt: 'Impacto potencial', n_pt: 'O ponto vermelho mostra onde iria o tiro se disparasse agora.', s_bg: 'Movimento do braço', s_bga: 'Movimento do ponto de mira', n_noga: 'Ponto de mira imóvel no entalhe: o alinhamento fica perfeito, só resta a pega.', b0: 'nenhum', b1: 'fraco', b2: 'normal', b3: 'forte', n_nobg: 'Sem movimento, como com a arma apoiada numa almofada: só resta o alinhamento (e o disparo).',
       cmp_same: 'Cada simulação usa a mesma série de tiros: só muda a afinação.'
     }
   };
@@ -279,7 +279,7 @@
   var P = { x: 0, y: 0 }, A = { x: 0, y: 0 }, DP = { x: 0, y: 0 };       /* tenue (mm en cible), guidon dans le cran (mm) */
   var AL = { run: false, t: 0, ok: 0, sum: 0, done: false };
   var TM = { up: false, t: 0 };
-  var SH = { fire: [], time: [] }, CMP = { cur: null, prev: null, shots: [] };
+  var SH = { move: [], fire: [], time: [] }, CMP = { cur: null, prev: null, shots: [] };
   var pause = 0, lastT = 0, visible = true;
 
   /* ---------- styles ---------- */
@@ -301,7 +301,7 @@
   if (!document.getElementById('sv-css')) { var st = document.createElement('style'); st.id = 'sv-css'; st.textContent = css; document.head.appendChild(st); }
 
   /* ---------- interface ---------- */
-  var MODES = ['align', 'fire', 'time', 'cmp'];
+  var MODES = ['move', 'align', 'fire', 'time', 'cmp'];
   function opt(k, vals) { return '<div class="sv-opt" data-k="' + k + '"><span>' + T['s_' + k] + '</span>' + vals.map(function (v) { return '<button type="button" data-v="' + v[0] + '" aria-pressed="false">' + esc(v[1]) + '</button>'; }).join('') + '</div>'; }
   box.className = 'sv-app';
   box.innerHTML =
@@ -482,7 +482,8 @@
   /* ---------- boutons selon le mode ---------- */
   function buttons() {
     var b = $('bt'), m = S.mode, h = '';
-    if (m === 'align') h = '<button type="button" class="sv-main" data-a="start">' + (AL.run ? T.again : AL.done ? T.again : T.start) + '</button>';
+    if (m === 'move') h = '<button type="button" class="sv-main" data-a="fire"' + (SH.move.length >= 10 ? ' disabled' : '') + '>' + T.fire + '</button><button type="button" data-a="center">' + T.center + '</button><button type="button" data-a="new">' + T.newser + '</button>';
+    else if (m === 'align') h = '<button type="button" class="sv-main" data-a="start">' + (AL.run ? T.again : AL.done ? T.again : T.start) + '</button>';
     else if (m === 'fire') h = '<button type="button" class="sv-main" data-a="fire"' + (SH.fire.length >= 10 ? ' disabled' : '') + '>' + T.fire + '</button><button type="button" data-a="new">' + T.newser + '</button>';
     else if (m === 'time') h = (TM.up ? '<button type="button" class="sv-main" data-a="fire">' + T.fire + '</button><button type="button" data-a="rest">' + T.rest + '</button>' : '<button type="button" class="sv-main" data-a="raise"' + (SH.time.length >= 10 ? ' disabled' : '') + '>' + T.raise + '</button>') + '<button type="button" data-a="new">' + T.newser + '</button>';
     else h = '<button type="button" class="sv-main" data-a="sim">' + T.sim20 + '</button>';
@@ -492,6 +493,7 @@
     var a = e.target.closest('button'); if (!a) return; a = a.dataset.a;
     if (a === 'start') { AL = { run: true, t: 0, ok: 0, sum: 0, done: false }; A.x = (Math.random() - .5) * .1; A.y = (Math.random() - .5) * .06; showAlign(); buttons(); cv.focus({ preventScroll: true }); }
     else if (a === 'fire') shoot(S.mode);
+    else if (a === 'center') { A.x = 0; A.y = 0; }
     else if (a === 'new') { SH[S.mode] = []; TM.up = false; showShots(S.mode); buttons(); }
     else if (a === 'raise') { TM.up = true; TM.t = 0; buttons(); }
     else if (a === 'rest') { TM.up = false; buttons(); }
@@ -503,7 +505,7 @@
     $('d').textContent = T['d_' + m];
     $('cmpopt').classList.toggle('sv-hide', m !== 'cmp');
     $('gauge').classList.toggle('sv-hide', m !== 'time');
-    cv.classList.toggle('drag', m === 'align');
+    cv.classList.toggle('drag', m === 'align' || m === 'move'); if (m === 'move') { A.x = 0; A.y = 0; }
     $('live').textContent = '';
     if (m === 'align') showAlign(); else if (m === 'cmp') showCmp(); else showShots(m);
     buttons();
@@ -525,7 +527,7 @@
 
   /* ---------- glisser le guidon (mode Aligner) ---------- */
   var drag = null;
-  cv.addEventListener('pointerdown', function (e) { if (S.mode !== 'align') return; drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cv.addEventListener('pointerdown', function (e) { if (S.mode !== 'align' && S.mode !== 'move') return; drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); e.preventDefault(); });
   cv.addEventListener('pointermove', function (e) {
     if (!drag) return; var r = cv.getBoundingClientRect(), k = W / r.width;
     A.x += (e.clientX - drag.x) * k / SX; A.y -= (e.clientY - drag.y) * k / SX; drag = { x: e.clientX, y: e.clientY };
@@ -533,13 +535,20 @@
   ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { drag = null; }); });
   cv.addEventListener('keydown', function (e) {
     var st = 0.01, k = e.key;
-    if (S.mode === 'align') {
+    if (S.mode === 'align' || S.mode === 'move') {
+      if ((k === ' ' || k === 'Enter') && S.mode === 'move') { e.preventDefault(); shoot('move'); return; }
       if (k === 'ArrowLeft') A.x -= st; else if (k === 'ArrowRight') A.x += st; else if (k === 'ArrowUp') A.y += st; else if (k === 'ArrowDown') A.y -= st; else return;
       e.preventDefault();
     } else if ((k === ' ' || k === 'Enter') && (S.mode === 'fire' || S.mode === 'time')) { e.preventDefault(); if (S.mode === 'time' && !TM.up && pause <= 0) { TM.up = true; TM.t = 0; buttons(); } else shoot(S.mode); }
   });
 
   /* ---------- boucle d'animation ---------- */
+  function dir(v, pos, neg) { return Math.abs(v) < 0.005 ? '' : nf(Math.abs(v), 2) + ' mm ' + (v > 0 ? pos : neg); }
+  function mvLive() {
+    var h = [dir(A.x, T.dr, T.dl), dir(A.y, T.du, T.dd)].filter(Boolean).join(', ') || T.cen;
+    var ax = A.x * KA, ay = A.y * KA, x = P.x + ax, y = P.y + ay, z = ring(Math.hypot(x, y));
+    return '<span>' + T.s_mv + CL + '<b>' + h + '</b></span><span>→ ' + T.imp + CL + '<b>' + nf(Math.hypot(x, y), 0) + ' mm</b> ' + T.from_c + ' (' + (z ? T.zone + ' <b>' + z + '</b>' : T.miss) + ')</span>';
+  }
   function liveLights() {
     var pw = POSTW[S.post], nw = NOTCHW[S.notch], l = (nw - pw) / 2 + A.x * SX, r = (nw - pw) / 2 - A.x * SX;
     var hy = A.y > 0.02 ? T.hi : A.y < -0.02 ? T.lo : T.ok;
@@ -552,6 +561,13 @@
     var dt = Math.min(0.05, (now - (lastT || now)) / 1000); lastT = now;
     var lv = LV[S.lv], fb = 0, down = false;
     if (pause > 0) pause -= dt;
+    if (S.mode === 'move') {
+      P.x = ou(P.x, 1.1, lv.sp * BGF(), dt); P.y = ou(P.y, 1.1, lv.sp * BGF(), dt);
+      A.x = Math.max(-0.45, Math.min(0.45, A.x)); A.y = Math.max(-0.35, Math.min(0.35, A.y));
+      DP.x = P.x; DP.y = P.y;
+      $('live').innerHTML = mvLive();
+      draw(0, false); return;
+    }
     if (S.mode === 'align') {
       P.x = ou(P.x, 1.5, 1.2 * BGF(), dt); P.y = ou(P.y, 1.5, 1.2 * BGF(), dt);
       if (AL.run) {
@@ -584,5 +600,5 @@
     draw(0, false);
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(box);
-  syncOpts(); setMode('fire'); requestAnimationFrame(tick);
+  syncOpts(); setMode('move'); requestAnimationFrame(tick);
 })();
