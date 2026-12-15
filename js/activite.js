@@ -112,8 +112,10 @@
     if (!lignes.length) return '';
     var max = Math.max.apply(null, lignes.map(function (s) { return val(s, per).vues; }));
     var aLangues = lignes.some(function (s) { return val(s, per).langues; });
-    var ncol = 3 + (aLangues ? LANGS.length : 0) + (complet ? 2 : 0);
-    var somme = function () { var x = { vues: 0, prec: 0, tousPrec: true }; LANGS.forEach(function (l) { x[l] = 0; }); return x; };
+    var poids = {}; LANGS.forEach(function (l) { poids[l] = 0; lignes.forEach(function (s) { var v = val(s, per); if (v.langues && v.langues[l]) poids[l] += v.langues[l]; }); });
+    var LS = LANGS.slice().sort(function (a, b) { return poids[b] - poids[a]; });   /* colonnes des langues par ordre d'importance */
+    var ncol = 3 + (aLangues ? LS.length : 0) + (complet ? 2 : 0);
+    var somme = function () { var x = { vues: 0, prec: 0, tousPrec: true }; LS.forEach(function (l) { x[l] = 0; }); return x; };
     var tot = somme();
     var h = '<h3>' + t[0] + '</h3><p class="act-sub">' + t[1].replace('{j}', j) + '</p>';
     if (complet) {
@@ -122,26 +124,26 @@
       }).join('') + '</div>';
     }
     h += '<div class="act-wrap"><table><thead><tr><th>' + t[2] + '</th>' + (complet ? '<th>' + c.m12 + '</th>' : '') + '<th>' + t[3] + '</th>';
-    if (aLangues) LANGS.forEach(function (l) { h += '<th>' + l.toUpperCase() + '</th>'; });
+    if (aLangues) LS.forEach(function (l) { h += '<th>' + l.toUpperCase() + '</th>'; });
     h += '<th class="tot">' + t[4] + '</th>' + (complet ? '<th title="' + esc(c.evolT.replace('{j}', j)) + '">' + c.evol + '</th>' : '') + '</tr></thead><tbody>';
     var ligne = function (s, acc) {
       var v = val(s, per);
       h += '<tr><td><a href="' + esc(s.adresse) + '" target="_blank" rel="noopener">' + esc(nomDe(s)) + '</a><i style="width:' + Math.max(4, Math.round(100 * Math.sqrt(v.vues / max))) + '%"></i></td>' +
         (complet ? courbe(s.mois, d.mois) : '') + '<td class="vis">' + fmt(v.visiteurs) + '</td>';
       if (aLangues) {
-        if (complet && s.groupe === 'historique' && francaisSeul(v)) h += '<td class="fro" colspan="' + LANGS.length + '">' + esc(c.fro) + '</td>';
-        else LANGS.forEach(function (l) { h += '<td>' + fmt(v.langues ? v.langues[l] : null) + '</td>'; });
+        if (complet && s.groupe === 'historique' && francaisSeul(v)) h += '<td class="fro" colspan="' + LS.length + '">' + esc(c.fro) + '</td>';
+        else LS.forEach(function (l) { h += '<td>' + fmt(v.langues ? v.langues[l] : null) + '</td>'; });
       }
       h += '<td class="tot">' + fmt(v.vues) + '</td>' + (complet ? evolution(v.vues, v.vues_prec, j) : '') + '</tr>';
       [acc, tot].forEach(function (x) {
         if (!x) return;
         x.vues += v.vues; x.prec += v.vues_prec || 0; if (!v.vues_prec) x.tousPrec = false;
-        LANGS.forEach(function (l) { if (v.langues && v.langues[l]) x[l] += v.langues[l]; });
+        LS.forEach(function (l) { if (v.langues && v.langues[l]) x[l] += v.langues[l]; });
       });
     };
     var cellules = function (x) {
       var r = (complet ? '<td></td>' : '') + '<td class="vis"></td>';
-      if (aLangues) LANGS.forEach(function (l) { r += '<td>' + fmt(x[l]) + '</td>'; });
+      if (aLangues) LS.forEach(function (l) { r += '<td>' + fmt(x[l]) + '</td>'; });
       return r + '<td class="tot">' + fmt(x.vues) + '</td>' + (complet ? evolution(x.vues, x.tousPrec ? x.prec : 0, j) : '');
     };
     var grp = function (txt) { h += '<tr class="act-grp"><th colspan="' + ncol + '">' + txt + '</th></tr>'; };
