@@ -75,8 +75,7 @@ if(!(ht>0)||!(dc>0)){o.textContent='';return}
 if(dc>dd){o.innerHTML='La distancia de entrenamiento es mayor que la de la prueba ('+dd+' m).';return}
 var hc=((hd-ht)*dc/dd)+ht;o.innerHTML='Coloca el centro del blanco <b>'+Math.round(hc)+' cm</b> del suelo.'}
 ['hc-ht','hc-disc','hc-dc'].forEach(function(i){var e=document.getElementById(i);e.addEventListener('input',c);e.addEventListener('change',c)});c()})();</script>
-<section id="autres-cibles"><div class="kicker">Imprimir tus blancos de entrenamiento</div><h2>Las otras páginas sobre los blancos</h2><div class="links"><a href="cibles-10m.html"><b>Blancos de 10 m: precisión y velocidad</b><small>El blanco 17 × 17 cm y los 5 blancos de velocidad, de 10 a 3 m</small></a><a href="cibles-vitesse-olympique.html"><b>Blanco de pistola tiro rápido (RFP)</b><small>Los 5 blancos a 4, 3, 2 m y 30 cm</small></a><a href="cibles-rink-scatt.html"><b>Blancos Rink y SCATT</b><small>Rink para el tiro en seco, cartones SCATT 10 m y C50</small></a></div></section>
-<p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Volver arriba</a></p>
+<section id="autres-cibles"><div class="kicker">Imprimir tus blancos de entrenamiento</div><h2>Las otras páginas sobre los blancos</h2><div class="links"><a href="cibles-10m.html"><b>Blancos de 10 m: precisión y velocidad</b><small>El blanco 17 × 17 cm y los 5 blancos de velocidad, de 10 a 3 m</small></a><a href="cibles-vitesse-olympique.html"><b>Blanco de pistola tiro rápido (RFP)</b><small>Los 5 blancos a 4, 3, 2 m y 30 cm</small></a><a href="cibles-rink-scatt.html"><b>Blancos Rink y SCATT</b><small>Rink para el tiro en seco, cartones SCATT 10 m y C50</small></a></div><p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Volver arriba</a></p></section>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://prep.montirsportif.com/es/cibles-hauteur.html</p></main>
 <footer>
 <img alt="MonTirSportif" class="footlogo" src="../img/logo-es.webp" width="939" height="449"/>
@@ -186,7 +185,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../js/share.js?v=20261213stabq14"></script>
-<script src="../js/nav.js?v=20261215entp"></script>
+<script src="../js/nav.js?v=20261215hp"></script>
 <script data-base="../" data-index="js/search-index-es.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
 </body>

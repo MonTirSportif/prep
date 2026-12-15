@@ -74,8 +74,7 @@ if(!(ht>0)||!(dc>0)){o.textContent='';return}
 if(dc>dd){o.innerHTML='La distanza di allenamento è maggiore della distanza della specialità ('+dd+' m).';return}
 var hc=((hd-ht)*dc/dd)+ht;o.innerHTML='Posiziona il centro del bersaglio <b>'+Math.round(hc)+' cm</b> from the floor.'}
 ['hc-ht','hc-disc','hc-dc'].forEach(function(i){var e=document.getElementById(i);e.addEventListener('input',c);e.addEventListener('change',c)});c()})();</script>
-<section id="autres-cibles"><div class="kicker">Stampare i propri bersagli di allenamento</div><h2>Le altre pagine sui bersagli</h2><div class="links"><a href="cibles-10m.html"><b>Bersagli 10 m: precisione e velocità</b><small>Il bersaglio 17 × 17 cm e i 5 bersagli di velocità, da 10 a 3 m</small></a><a href="cibles-vitesse-olympique.html"><b>Bersaglio pistola velocità (VO)</b><small>I 5 bersagli a 4, 3, 2 m e 30 cm</small></a><a href="cibles-rink-scatt.html"><b>Bersagli Rink e SCATT</b><small>Rink per il tiro a secco, cartoncini SCATT 10 m e C50</small></a></div></section>
-<p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Torna su</a></p>
+<section id="autres-cibles"><div class="kicker">Stampare i propri bersagli di allenamento</div><h2>Le altre pagine sui bersagli</h2><div class="links"><a href="cibles-10m.html"><b>Bersagli 10 m: precisione e velocità</b><small>Il bersaglio 17 × 17 cm e i 5 bersagli di velocità, da 10 a 3 m</small></a><a href="cibles-vitesse-olympique.html"><b>Bersaglio pistola velocità (VO)</b><small>I 5 bersagli a 4, 3, 2 m e 30 cm</small></a><a href="cibles-rink-scatt.html"><b>Bersagli Rink e SCATT</b><small>Rink per il tiro a secco, cartoncini SCATT 10 m e C50</small></a></div><p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Torna su</a></p></section>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://prep.montirsportif.com/it/cibles-hauteur.html</p></main>
 <footer>
 <img alt="MonTirSportif" class="footlogo" src="../img/logo-it.webp" width="737" height="449"/>
@@ -185,7 +184,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../js/share.js?v=20261213stabq14"></script>
-<script src="../js/nav.js?v=20261215entp"></script>
+<script src="../js/nav.js?v=20261215hp"></script>
 <script data-base="../" data-index="js/search-index-it.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
 </body>
