@@ -153,7 +153,6 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'preparation-tactique.html': ['Tactical preparation', 'index.html'],
     'planification-saison.html': ['Planning your season', 'tactique-competitions.html'],
     'tactique-competitions.html': ["Competitions and the rules", 'preparation-tactique.html'],
-    'ras-le-cut.html': ["Ras le Cut and statistics", 'preparation-tactique.html'],
     'tactique-avant-match.html': ["Before the match", 'preparation-tactique.html'],
     'tactique-pendant-match.html': ["During the match", 'preparation-tactique.html'],
     'tactique-apres-match.html': ["After the match", 'preparation-tactique.html'],
