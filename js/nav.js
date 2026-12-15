@@ -22,7 +22,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
   var here = location.href.split('#')[0].split('?')[0];
   var key = base && here.indexOf(base) === 0 ? here.slice(base.length) : '';
   if (key === '' || /\/$/.test(key)) key += 'index.html';
-  var LOCAL = ["a-propos.html", "technique-fondamentaux.html", "technique-visee.html", "technique-respiration.html", "technique-lacher.html", "technique-tenue-annonce.html", "technique-exercices.html", "lacher-detente.html", "lacher-formes.html", "lacher-phases.html", "lacher-exercices.html", "perf-preparateur.html", "perf-motivation-stress.html", "perf-diagnostic.html", "perf-entourage.html", "scatt-systeme.html", "scatt-traces.html", "scatt-diagnostic.html", "scatt-suivi.html", "404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "cibles-hauteur.html", "cibles-10m.html", "cibles-vitesse-olympique.html", "cibles-rink-scatt.html", "index.html", "journal-main-gauche.html", "technique-fondamentaux.html#position-loupe", "technique-visee.html#visee-erreurs", "technique-lacher.html#doigt-detente", "technique-tenue-annonce.html#tenue-annonce", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "position-du-doigt.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html"];
+  var LOCAL = ["a-propos.html", "technique-fondamentaux.html", "technique-visee.html", "technique-respiration.html", "technique-lacher.html", "technique-tenue-annonce.html", "technique-exercices.html", "lacher-detente.html", "lacher-formes.html", "lacher-phases.html", "lacher-exercices.html", "perf-preparateur.html", "perf-motivation-stress.html", "perf-diagnostic.html", "perf-entourage.html", "scatt-systeme.html", "scatt-traces.html", "scatt-diagnostic.html", "scatt-suivi.html", "404.html", "materiel-arme.html", "materiel-crosse.html", "materiel-equipement.html", "materiel-cibles.html", "materiel-entretien.html", "c-est-nouveau.html", "dopage.html", "fiche-evaluation.html", "fiche-observation.html", "imprimer-ses-cibles.html", "cibles-hauteur.html", "cibles-10m.html", "cibles-vitesse-olympique.html", "cibles-rink-scatt.html", "index.html", "journal-main-gauche.html", "technique-fondamentaux.html#position-loupe", "technique-visee.html#visee-erreurs", "technique-lacher.html#doigt-detente", "technique-tenue-annonce.html#tenue-annonce", "liens-utiles.html", "la-stabilite.html", "le-lacher.html", "position-du-doigt.html", "observation-du-tireur.html", "offline.html", "plan-du-site.html", "planification-saison.html", "preparation-materielle.html", "preparation-mentale-performance.html", "preparation-mentale.html", "preparation-physique.html", "physique-principes.html", "physique-exercices.html", "physique-stabilite.html", "physique-echauffement.html", "physique-sante.html", "preparation-tactique.html", "tactique-competitions.html", "tactique-avant-match.html", "tactique-pendant-match.html", "tactique-apres-match.html", "tactique-lexique.html", "preparation-technique.html", "preparation-technique.html", "progression-pedagogique.html", "s-entrainer.html", "scatt-presentation.html", "scatt.html", "tir-et-sante.html", "mental-comprendre.html", "mental-outils.html", "mental-pensees.html", "mental-motivation.html", "mental-regards.html", "entraineurs.html", "entraineurs-pourquoi.html", "entraineurs-diplomes.html", "entraineurs-diplomes-fftir.html"];
   function rel(p) { var pg = p.split('#')[0]; return /^(img|js|css|fonts|docs)\//.test(pg) ? root + p : (pg === '' || LOCAL.indexOf(pg) >= 0) ? base + p : 'https://pistol.montirsportif.com/' + (EN ? MTS_XD('pistol') : '') + p; }
 
   var P = {
@@ -107,6 +107,10 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'cibles-rink-scatt.html': ['Rink et SCATT', 'imprimer-ses-cibles.html'],
     'dopage.html': ['Le dopage', 'physique-sante.html'],
     'tir-et-sante.html': ['Tir et santé', 'physique-sante.html'],
+    'entraineurs.html': ['Les entraîneurs que nous connaissons', 'index.html'],
+    'entraineurs-pourquoi.html': ['Pourquoi un entraîneur ?', 'entraineurs.html'],
+    'entraineurs-diplomes.html': ['Les diplômes d’encadrement', 'entraineurs.html'],
+    'entraineurs-diplomes-fftir.html': ['Tous les diplômés de la FFTir', 'entraineurs.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
     'liens-utiles.html': ['Liens utiles', 'index.html'],
     'a-propos.html': ['À propos', 'index.html'],
@@ -181,6 +185,10 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'cibles-rink-scatt.html': ['Rink and SCATT targets', 'imprimer-ses-cibles.html'],
     'dopage.html': ['Doping', 'physique-sante.html'],
     'tir-et-sante.html': ['Shooting and health', 'physique-sante.html'],
+    'entraineurs.html': ['The coaches we know', 'index.html'],
+    'entraineurs-pourquoi.html': ['Why a coach?', 'entraineurs.html'],
+    'entraineurs-diplomes.html': ['Coaching qualifications', 'entraineurs.html'],
+    'entraineurs-diplomes-fftir.html': ['All FFTir-qualified coaches', 'entraineurs.html'],
     'plan-du-site.html': ['Site map', 'index.html'],
     'liens-utiles.html': ['Useful links', 'index.html'],
     'a-propos.html': ['About', 'index.html'],
