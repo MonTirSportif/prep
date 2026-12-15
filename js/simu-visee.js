@@ -81,7 +81,7 @@
   cv.width = W * DPR; cv.height = H * DPR; c.scale(DPR, DPR);
   sch.width = W * DPR; sch.height = H2 * DPR; c2.scale(DPR, DPR);
 
-  var CX = W / 2, TOPY = 232, PW = 85, NW = 112, KP, VR, CARD, VY, SX;
+  var CX = W / 2, TOPY = 232, PW = 85, NW = 129, KP, VR, CARD, VY, SX;
   function setGeom() {
     KA = 10000 / SR; KP = D.KP; SX = D.SX; VR = (D.R10 + (10 - D.blk) * D.STEP) * KP; CARD = D.card * KP;
     VY = DK === 'c' ? 168 : TOPY - 42 - VR;           /* carabine : visuel au centre du dioptre */
