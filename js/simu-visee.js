@@ -162,7 +162,7 @@
     c.save(); c.strokeStyle = 'rgba(224,96,31,' + (0.35 + 0.65 * pu) + ')'; c.lineWidth = 3;
     if (on('tgt')) { c.strokeRect(CX - CARD - 4, VY - CARD - 4, CARD * 2 + 8, CARD * 2 + 8); }
     if (on('dot')) { c.beginPath(); c.arc(CX + x * KP, VY - y * KP, 9 + 6 * pu, 0, 7); c.stroke(); }
-    if (on('light')) { c.fillStyle = 'rgba(255,214,0,' + (0.25 + 0.5 * pu) + ')'; var lx = CX + ox - NW / 2, px0 = CX + ox + A.x * SX - PW / 2; c.fillRect(lx, TOPY + oy, px0 - lx, H); c.fillRect(px0 + PW, TOPY + oy, lx + NW - px0 - PW, H);
+    if (on('light')) { var lx = CX + ox - NW / 2, px0 = CX + ox + A.x * SX - PW / 2;   /* lumières : blanc vif qui pulse + contour orange */ c.fillStyle = 'rgba(255,255,255,' + (0.55 + 0.45 * pu) + ')'; c.fillRect(lx, TOPY + oy, px0 - lx, H); c.fillRect(px0 + PW, TOPY + oy, lx + NW - px0 - PW, H); c.save(); c.lineWidth = 3; c.strokeStyle = '#e0601f'; c.strokeRect(lx + 1.5, TOPY + oy + 1.5, px0 - lx - 3, H); c.strokeRect(px0 + PW + 1.5, TOPY + oy + 1.5, lx + NW - px0 - PW - 3, H); c.restore();
       [(lx + px0) / 2, (px0 + PW + lx + NW) / 2].forEach(function (gx2, i) {   /* deux flèches vers les lumières */
         var tx2 = gx2 + (i ? 40 : -40), ty2 = TOPY + oy - 58 - 4 * pu, hx = gx2, hy = TOPY + oy + 14;
         c.strokeStyle = '#e0601f'; c.fillStyle = '#e0601f'; c.lineWidth = 3.5; c.lineCap = 'round';
@@ -244,6 +244,16 @@
   /* ---------- mode démo ---------- */
   var cap = box.querySelector('.sv-cap'), dbtn = box.querySelector('[data-a=demo]');
   var USER = false, LOOPT = 0;
+  function capFit() {                                 /* hauteur fixe = la plus longue légende : l'image en dessous ne bouge plus */
+    var w = cap.clientWidth; if (!w) return;
+    var m = cap.cloneNode(false); m.removeAttribute('aria-live'); m.setAttribute('aria-hidden', 'true');
+    m.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;min-height:0;width:' + w + 'px';
+    box.appendChild(m); var h = 0;
+    T.dcap.forEach(function (t) { m.textContent = t; h = Math.max(h, m.offsetHeight); });
+    box.removeChild(m); cap.style.minHeight = h + 'px';
+  }
+  var capT = 0; window.addEventListener('resize', function () { clearTimeout(capT); capT = setTimeout(capFit, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(capFit);
   var STEPS = [ /* [légende, guidon x, guidon y, cran x, cran y, pièce qui bouge, éléments mis en évidence] */
     [0, 0, 0, 0, 0, null], [1, 0, 0, 0, 0, null, ['p']], [2, 0, 0, 0, 0, null, ['a']], [3, 0, 0, 0, 0, null, ['dot']],
     [4, 0, 0, 0, 0, null, ['light']], [5, 0, 0, 0, 0, null, ['top']], [18, 0, 0, 0, 0, null, ['zone']], [6, 0, 0, 0, 0, null, ['pts', 'dot']],
@@ -328,5 +338,5 @@
     });
     ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, function () { fsb.querySelector('span').textContent = fsEl() === box ? T.fsx : T.fs; }); });
   }
-  draw();
+  capFit(); draw();
 })();
