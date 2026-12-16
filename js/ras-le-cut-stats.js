@@ -12,11 +12,12 @@
     var q = norm(fQ.value.trim());
     if (!launched || (!fY.value && !fD.value && !fT.value && !q)) {
       out.textContent = launched ? 'Choisissez au moins un critère, puis lancez la recherche.' : 'Choisissez vos critères, puis cliquez sur Rechercher.';
-      list.innerHTML = ''; return;
+      list.innerHTML = ''; if (!launched) { var q0 = new URLSearchParams(location.search); ['sy', 'sd', 'st', 'sq'].forEach(function (k) { q0.delete(k); }); history.replaceState(null, '', (q0.toString() ? '?' + q0 : location.pathname) + location.hash); } return;
     }
     var rs = S.filter(function (r) {
       return (!fY.value || r[0] === +fY.value) && (!fD.value || r[1] === fD.value) && (!fT.value || r[2] === fT.value) && (!q || norm(r[3] + ' ' + r[1] + ' ' + r[2]).indexOf(q) >= 0);
     }).sort(function (a, b) { return b[0] - a[0] || a[1].localeCompare(b[1], 'fr') || a[2].localeCompare(b[2], 'fr') || a[3].localeCompare(b[3], 'fr'); });
+    var qq = new URLSearchParams(location.search); [['sy', fY], ['sd', fD], ['st', fT], ['sq', fQ]].forEach(function (p) { if (p[1].value) qq.set(p[0], p[1].value); else qq.delete(p[0]); }); history.replaceState(null, '', '?' + qq + '#rlc-stats-recherche');
     out.textContent = rs.length ? rs.length + ' fichier' + (rs.length > 1 ? 's' : '') : 'Aucun fichier ne répond à ces critères.';
     var h = '', g = '';
     rs.forEach(function (r) {
@@ -30,5 +31,7 @@
   go.onclick = function () { launched = true; run(); };
   fQ.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); go.onclick(); } };
   reset.onclick = function () { fY.value = fD.value = fT.value = ''; fQ.value = ''; launched = false; run(); };
+  var QP = new URLSearchParams(location.search);
+  [['sy', fY], ['sd', fD], ['st', fT], ['sq', fQ]].forEach(function (p) { if (QP.get(p[0])) { p[1].value = QP.get(p[0]); launched = true; } });
   run();
 })();

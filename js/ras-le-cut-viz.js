@@ -10,6 +10,16 @@
     var cs = getComputedStyle(main), d = dark();
     return { acc: (cs.getPropertyValue('--acc') || '#8a5f00').trim(), txt: cs.color, grid: d ? '#303030' : '#e7e7e7', gray: d ? '#5e5e5e' : '#c2c2c2', surf: d ? '#191919' : '#ffffff' };
   };
+  var CATL = window.RLC_CATL || {}, QP = new URLSearchParams(location.search);
+  function setQ(o, h) { var q = new URLSearchParams(location.search); Object.keys(o).forEach(function (k) { if (o[k] == null || o[k] === '') q.delete(k); else q.set(k, o[k]); }); history.replaceState(null, '', '?' + q + (h ? '#' + h : location.hash)); }
+  function copyLink(btn) { btn.onclick = function () { var u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { btn.textContent = 'Lien copié ✓'; setTimeout(function () { btn.textContent = 'Copier le lien de cette vue'; }, 2000); }, function () { prompt('Lien de cette vue :', u); }); }; }
+  function trend(vals) {
+    var v = vals.slice(-5); if (v.length < 3) return null;
+    var n = v.length, mx = (n - 1) / 2, my = v.reduce(function (a, b) { return a + b; }, 0) / n, num = 0, den = 0;
+    v.forEach(function (y, i) { num += (i - mx) * (y - my); den += (i - mx) * (i - mx); });
+    var sl = num / den, c = my + sl * (n - mx), res = Math.sqrt(v.reduce(function (a, y, i) { var e = y - (my + sl * (i - mx)); return a + e * e; }, 0) / n);
+    var w = Math.max(res, Math.abs(sl), 1); return [c - w, c + w];
+  }
   var MET = { 3: 'Ras le Cut', 1: 'Nombre de tireurs aux régionaux', 4: '% de qualifiés' };
   var fmt = function (v, m) { if (v == null) return '–'; if (m === 4) return v.toFixed(1).replace('.', ',') + ' %'; return String(Math.round(v * 10) / 10).replace('.', ','); };
   var opt = function (sel, list, val) { sel.innerHTML = ''; list.forEach(function (x) { var o = new Option(x, x); if (x === val) o.selected = true; sel.add(o); }); };
@@ -21,9 +31,10 @@
   var LIEUX = window.RLC_LIEUX || {};
   var dA = document.getElementById('rlcA-d'), eA = document.getElementById('rlcA-e'), mA = document.getElementById('rlcA-m'),
     p0 = document.getElementById('rlcA-p0'), p1 = document.getElementById('rlcA-p1'), sA = document.getElementById('rlcA-s'),
-    cats = document.getElementById('rlcA-c'), lg1 = document.getElementById('rlcA-lg'), hm = document.getElementById('rlcA-t'), sc = document.getElementById('rlcA-sc'), c1, hi = null;
-  opt(dA, Object.keys(R), '10 m / 18 m');
-  opt(p0, YRS.map(String), String(YRS[0])); opt(p1, YRS.map(String), String(YRS[YRS.length - 1]));
+    kA = document.getElementById('rlcA-k'), cats = document.getElementById('rlcA-c'), lg1 = document.getElementById('rlcA-lg'), hm = document.getElementById('rlcA-t'), sc = document.getElementById('rlcA-sc'), c1, hi = null;
+  opt(dA, Object.keys(R), R[QP.get('d')] ? QP.get('d') : '10 m / 18 m');
+  opt(p0, YRS.map(String), QP.get('p0') || String(YRS[0])); opt(p1, YRS.map(String), QP.get('p1') || String(YRS[YRS.length - 1]));
+  if (QP.get('m')) mA.value = QP.get('m'); if (QP.get('s')) { sA.add(new Option(QP.get('s'), QP.get('s'))); sA.value = QP.get('s'); }
   var PREF = ['Pistolet 10M', 'Pistolet 25M', 'Pistolet 50M', 'Pistolet 10M Ecoles de Tir'];
   function fillE() { var L = eps(dA.value), p = PREF.filter(function (x) { return L.indexOf(x) >= 0; })[0]; opt(eA, L, p || L[0]); hi = null; }
   function per() { var a = +p0.value, b = +p1.value; if (a > b) { var t = a; a = b; b = t; } return YRS.filter(function (y) { return y >= a && y <= b; }); }
@@ -40,8 +51,10 @@
     var C = col(), E = R[dA.value][eA.value], mv = mA.value, m = mv === 'd' ? 'd' : +mv, K = Object.keys(E), Y = per(), AY = years(E);
     var cur = +sA.value; opt(sA, AY.slice().reverse().map(String), String(AY.indexOf(cur) >= 0 ? cur : AY[AY.length - 1])); var S = +sA.value;
     if (K.indexOf(hi) < 0) hi = K.indexOf('S1') >= 0 ? 'S1' : K[0];
+    var kv = kA.value; kA.innerHTML = '<option value="">Aucune</option>' + K.filter(function (c) { return c !== hi; }).map(function (c) { return '<option value="' + c + '">' + c + (CATL[c] ? ' · ' + CATL[c] : '') + '</option>'; }).join(''); kA.value = K.indexOf(kv) >= 0 && kv !== hi ? kv : ''; var ko = kA.value;
+    setQ({ d: dA.value, e: eA.value, c: hi, k: ko, m: mv, s: S, p0: p0.value, p1: p1.value });
     cats.innerHTML = '';
-    K.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'rlc-chip'; b.textContent = c; b.setAttribute('aria-pressed', c === hi); b.onclick = function () { hi = c; drawA(); }; cats.appendChild(b); });
+    K.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'rlc-chip'; b.textContent = c; if (CATL[c]) b.title = CATL[c]; b.setAttribute('aria-pressed', c === hi); b.onclick = function () { hi = c; drawA(); }; cats.appendChild(b); });
     var val = function (x) { return x && !x.f ? x.v : null; }, ds = [], si = Y.indexOf(S);
     var mark = { id: 'mk', afterDatasetsDraw: function (ch) { if (si < 0) return; var x = ch.scales.x.getPixelForValue(si), a = ch.chartArea, g = ch.ctx; g.save(); g.strokeStyle = C.acc; g.setLineDash([6, 4]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, a.top); g.lineTo(x, a.bottom); g.stroke(); g.restore(); } };
     if (m === 'd') {
@@ -54,9 +67,10 @@
         ds.push({ label: 'CDF maxi', data: ext(5), borderColor: 'transparent', pointRadius: 0, fill: '+1', backgroundColor: hexA(C.acc, .14), spanGaps: true, order: 5 });
         ds.push({ label: 'CDF mini', data: ext(6), borderColor: 'transparent', pointRadius: 0, fill: false, spanGaps: true, order: 5 });
       }
-      K.filter(function (c) { return c !== hi; }).forEach(function (c) { ds.push({ label: c, data: series(E[c], m, Y).map(val), borderColor: C.gray, borderWidth: 1.5, pointRadius: 0, spanGaps: true, order: 3 }); });
+      K.filter(function (c) { return c !== hi && c !== ko; }).forEach(function (c) { ds.push({ label: c, data: series(E[c], m, Y).map(val), borderColor: C.gray, borderWidth: 1.5, pointRadius: 0, spanGaps: true, order: 3 }); });
+      if (ko) ds.push({ label: ko, data: series(E[ko], m, Y).map(val), borderColor: '#257de0', borderWidth: 2.5, borderDash: [10, 4], pointRadius: 4, pointStyle: 'rect', pointBackgroundColor: '#257de0', pointBorderColor: C.surf, pointBorderWidth: 2, spanGaps: true, order: 2 });
       ds.push({ label: hi, data: series(E[hi], m, Y).map(val), borderColor: C.acc, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: C.acc, pointBorderColor: C.surf, pointBorderWidth: 2, spanGaps: true, order: 1 });
-      lg1.innerHTML = '<span><i style="background:' + C.acc + '"></i>' + hi + '</span><span><i style="background:' + C.gray + ';height:3px"></i>autres catégories</span>' +
+      lg1.innerHTML = '<span><i style="background:' + C.acc + '"></i>' + hi + '</span>' + (ko ? '<span><i style="background:#257de0"></i>' + ko + ' (pointillés)</span>' : '') + '<span><i style="background:' + C.gray + ';height:3px"></i>autres catégories</span>' +
         (m === 3 ? '<span><i style="background:' + hexA(C.acc, .3) + '"></i>score mini – maxi aux championnats de France (' + hi + ')</span>' : '');
     }
     if (c1) c1.destroy();
@@ -82,7 +96,8 @@
     document.getElementById('rlcA-n').hidden = !note;
     /* fiche de la saison */
     var lieu = (LIEUX[dA.value] || {})[S], prevY = AY[AY.indexOf(S) - 1];
-    var t = '<h3>Saison ' + S + (lieu ? ' · ' + lieu : '') + ' · ' + eA.value + '</h3><div class="rlc-tw" style="margin:0"><table class="rlc-t"><thead><tr><th scope="col">Cat.</th><th scope="col">Quota CDF</th><th scope="col">Tireurs</th><th scope="col">% qualifiés</th><th scope="col">Ras le Cut</th><th scope="col">Écart ' + (prevY || 'saison préc.') + '</th><th scope="col">Écart moyenne ' + Y[0] + '–' + Y[Y.length - 1] + '</th></tr></thead><tbody>';
+    var t = '<h3>Saison ' + S + (lieu ? ' · ' + lieu : '') + ' · ' + eA.value + '</h3><div class="rlc-tw" style="margin:0"><table class="rlc-t"><thead><tr><th scope="col">Cat.</th><th scope="col">Quota CDF</th><th scope="col">Tireurs</th><th scope="col">% qualifiés</th><th scope="col">Ras le Cut</th><th scope="col">Écart ' + (prevY || 'saison préc.') + '</th><th scope="col">Écart moyenne ' + Y[0] + '–' + Y[Y.length - 1] + '</th>' + (ko ? '<th scope="col">Écart avec ' + ko + '</th>' : '') + (S === AY[AY.length - 1] ? '<th scope="col">Tendance ' + (S + 1) + '</th>' : '') + '</tr></thead><tbody>';
+    var rk = ko ? row(E[ko], S) : null, last = S === AY[AY.length - 1];
     K.forEach(function (c) {
       var r = row(E[c], S); if (!r) return; var pr = prevY ? row(E[c], prevY) : null;
       var ok = Y.map(function (y) { return row(E[c], y); }).filter(function (x) { return x && !x[7] && x[3] != null; }).map(function (x) { return x[3]; });
@@ -90,25 +105,30 @@
       var d1 = r[7] || !pr || pr[7] || pr[3] == null || r[3] == null ? null : r[3] - pr[3], d2 = r[7] || avg == null || r[3] == null ? null : r[3] - avg;
       var cl = function (d) { return d == null ? '' : d > 0 ? ' class="up"' : d < 0 ? ' class="dn"' : ''; };
       var dq = pr && pr[2] !== r[2] ? ' <small>(' + (pr[2] < r[2] ? '+' : '−') + Math.abs(r[2] - pr[2]) + ')</small>' : '';
-      t += '<tr' + (c === hi ? ' class="on"' : '') + '><th scope="row">' + c + '</th><td>' + r[2] + dq + '</td><td>' + r[1] + '</td><td>' + fmt(r[4], 4) + '</td><td><b>' + fmt(r[3]) + (r[7] ? '*' : '') + '</b></td><td' + cl(d1) + '>' + sgn(d1 == null ? null : Math.round(d1 * 10) / 10) + '</td><td' + cl(d2) + '>' + sgn(d2 == null ? null : Math.round(d2 * 10) / 10) + '</td></tr>';
+      t += '<tr' + (c === hi ? ' class="on"' : '') + '><th scope="row" title="' + (CATL[c] || c) + '">' + c + '</th><td>' + r[2] + dq + '</td><td>' + r[1] + '</td><td>' + fmt(r[4], 4) + '</td><td><b>' + fmt(r[3]) + (r[7] ? '*' : '') + '</b></td><td' + cl(d1) + '>' + sgn(d1 == null ? null : Math.round(d1 * 10) / 10) + '</td><td' + cl(d2) + '>' + sgn(d2 == null ? null : Math.round(d2 * 10) / 10) + '</td>' + (ko ? '<td>' + (rk && !rk[7] && !r[7] && rk[3] != null && r[3] != null ? sgn(Math.round((r[3] - rk[3]) * 10) / 10) : '–') + '</td>' : '') + (last ? '<td>' + (function () { var tv = trend(E[c].filter(function (x) { return !x[7] && x[3] != null; }).map(function (x) { return x[3]; })); return tv ? fmt(Math.round(tv[0])) + ' – ' + fmt(Math.round(tv[1])) : '–'; })() + '</td>' : '') + '</tr>';
     });
-    sc.innerHTML = t + '</tbody></table></div><p class="rlc-note">Écart en points de Ras le Cut ; en rouge le score à atteindre a monté, en bleu il a baissé. Entre parenthèses, la variation du quota.</p>';
+    sc.innerHTML = t + '</tbody></table></div><p class="rlc-note">Écart en points de Ras le Cut ; en rouge le score à atteindre a monté, en bleu il a baissé. Entre parenthèses, la variation du quota.' + (ko ? ' « Écart avec ' + ko + ' » : points de Ras le Cut en plus (ou en moins) par rapport à ' + ko + ', utile pour préparer un changement de catégorie.' : '') + (last ? ' La tendance donne une fourchette tirée des 5 dernières saisons : tendance, pas une prévision.' : '') + '</p>';
   }
   dA.onchange = function () { fillE(); drawA(); }; eA.onchange = function () { hi = null; drawA(); };
-  mA.onchange = drawA; p0.onchange = drawA; p1.onchange = drawA; sA.onchange = drawA;
-  fillE(); drawA();
+  mA.onchange = drawA; p0.onchange = drawA; p1.onchange = drawA; sA.onchange = drawA; kA.onchange = drawA;
+  fillE(); if (QP.get('e') && eps(dA.value).indexOf(QP.get('e')) >= 0) eA.value = QP.get('e'); if (QP.get('c')) hi = QP.get('c');
+  if (QP.get('k')) { kA.innerHTML = '<option value="' + QP.get('k') + '"></option>'; kA.value = QP.get('k'); }
+  drawA(); var lk = document.getElementById('rlcA-link'); if (lk) copyLink(lk);
 
   })();
   if (document.getElementById('rlcB-d')) (function () {
   /* ---------- B : carte multicritère ---------- */
   var dB = document.getElementById('rlcB-d'), yB = document.getElementById('rlcB-y'), box = document.getElementById('rlcB-e'),
     lg2 = document.getElementById('rlcB-lg'), c2, on = null;
-  opt(dB, Object.keys(R), '10 m / 18 m');
-  opt(yB, YRS.slice().reverse().map(String), '2026');
+  opt(dB, Object.keys(R), R[QP.get('bd')] ? QP.get('bd') : '10 m / 18 m');
+  opt(yB, YRS.slice().reverse().map(String), QP.get('by') || '2026');
+  if (QP.get('be')) on = QP.get('be').split('|');
   function epsB() { return eps(dB.value).slice(0, 8); }
   function drawB() {
     var C = col(), d = dB.value, y = +yB.value, L = epsB();
     if (!on) on = L.slice(0, 3);
+    on = on.filter(function (x) { return L.indexOf(x) >= 0; });
+    setQ({ bd: dB.value, by: yB.value, be: on.join('|') });
     box.innerHTML = '';
     L.forEach(function (e) { var b = document.createElement('button'); b.type = 'button'; b.className = 'rlc-chip'; b.textContent = e; b.setAttribute('aria-pressed', on.indexOf(e) >= 0);
       b.onclick = function () { var i = on.indexOf(e); if (i >= 0) on.splice(i, 1); else on.push(e); drawB(); }; box.appendChild(b); });
@@ -134,6 +154,6 @@
           y: { title: { display: true, text: 'Ras le Cut / meilleur score aux CDF', color: C.txt }, grid: { color: C.grid }, ticks: { color: C.txt, callback: function (v) { return v + ' %'; } } } } } });
   }
   dB.onchange = function () { on = null; drawB(); }; yB.onchange = drawB;
-  drawB();
+  drawB(); var lkb = document.getElementById('rlcB-link'); if (lkb) copyLink(lkb);
   })();
 })();
