@@ -16,47 +16,85 @@
   var hexA = function (h, a) { var n = parseInt(h.replace('#', ''), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
 
   /* ---------- A : historique ---------- */
+  var LIEUX = window.RLC_LIEUX || {};
   var dA = document.getElementById('rlcA-d'), eA = document.getElementById('rlcA-e'), mA = document.getElementById('rlcA-m'),
-    cats = document.getElementById('rlcA-c'), lg1 = document.getElementById('rlcA-lg'), hm = document.getElementById('rlcA-t'), c1, hi = null;
+    p0 = document.getElementById('rlcA-p0'), p1 = document.getElementById('rlcA-p1'), sA = document.getElementById('rlcA-s'),
+    cats = document.getElementById('rlcA-c'), lg1 = document.getElementById('rlcA-lg'), hm = document.getElementById('rlcA-t'), sc = document.getElementById('rlcA-sc'), c1, hi = null;
   opt(dA, Object.keys(R), '10 m / 18 m');
+  opt(p0, YRS.map(String), String(YRS[0])); opt(p1, YRS.map(String), String(YRS[YRS.length - 1]));
   function eps(d) { return Object.keys(R[d]).sort(function (a, b) { return Object.keys(R[d][b]).length - Object.keys(R[d][a]).length || a.localeCompare(b); }); }
-  function fillE() { var L = eps(dA.value); opt(eA, L, L.indexOf('Pistolet 10M') >= 0 ? 'Pistolet 10M' : L[0]); hi = null; }
-  function cells(rows, m) { return YRS.map(function (y) { var r = rows.filter(function (r) { return r[0] === y; })[0]; return r ? { v: r[m], f: r[7] } : null; }); }
+  var PREF = ['Pistolet 10M', 'Pistolet 25M', 'Pistolet 50M', 'Pistolet 10M Ecoles de Tir'];
+  function fillE() { var L = eps(dA.value), p = PREF.filter(function (x) { return L.indexOf(x) >= 0; })[0]; opt(eA, L, p || L[0]); hi = null; }
+  function per() { var a = +p0.value, b = +p1.value; if (a > b) { var t = a; a = b; b = t; } return YRS.filter(function (y) { return y >= a && y <= b; }); }
+  function row(rows, y) { return rows.filter(function (r) { return r[0] === y; })[0]; }
+  function series(rows, m, Y) {
+    var prev = null;
+    return Y.map(function (y) { var r = row(rows, y); if (!r) return null;
+      if (m === 'd') { if (r[7] || r[3] == null) return { v: null, f: r[7] }; var d = prev == null ? null : Math.round((r[3] - prev) * 10) / 10; prev = r[3]; return { v: d, f: 0, first: d == null }; }
+      return { v: r[m], f: r[7] }; });
+  }
+  function years(E) { var s = {}; Object.keys(E).forEach(function (c) { E[c].forEach(function (r) { s[r[0]] = 1; }); }); return YRS.filter(function (y) { return s[y]; }); }
+  var sgn = function (v) { return v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)); };
   function drawA() {
-    var C = col(), E = R[dA.value][eA.value], m = +mA.value, K = Object.keys(E);
+    var C = col(), E = R[dA.value][eA.value], mv = mA.value, m = mv === 'd' ? 'd' : +mv, K = Object.keys(E), Y = per(), AY = years(E);
+    var cur = +sA.value; opt(sA, AY.slice().reverse().map(String), String(AY.indexOf(cur) >= 0 ? cur : AY[AY.length - 1])); var S = +sA.value;
     if (K.indexOf(hi) < 0) hi = K.indexOf('S1') >= 0 ? 'S1' : K[0];
     cats.innerHTML = '';
     K.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'rlc-chip'; b.textContent = c; b.setAttribute('aria-pressed', c === hi); b.onclick = function () { hi = c; drawA(); }; cats.appendChild(b); });
-    var val = function (x) { return x && !x.f ? x.v : null; }, ds = [];
-    if (m === 3) {
-      var rows = E[hi];
-      ds.push({ label: 'CDF maxi', data: cells(rows, 5).map(val), borderColor: 'transparent', pointRadius: 0, fill: '+1', backgroundColor: hexA(C.acc, .14), spanGaps: true, order: 5 });
-      ds.push({ label: 'CDF mini', data: cells(rows, 6).map(val), borderColor: 'transparent', pointRadius: 0, fill: false, spanGaps: true, order: 5 });
+    var val = function (x) { return x && !x.f ? x.v : null; }, ds = [], si = Y.indexOf(S);
+    var mark = { id: 'mk', afterDatasetsDraw: function (ch) { if (si < 0) return; var x = ch.scales.x.getPixelForValue(si), a = ch.chartArea, g = ch.ctx; g.save(); g.strokeStyle = C.acc; g.setLineDash([6, 4]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, a.top); g.lineTo(x, a.bottom); g.stroke(); g.restore(); } };
+    if (m === 'd') {
+      var dv = series(E[hi], 'd', Y).map(val);
+      ds.push({ type: 'bar', label: hi, data: dv, backgroundColor: dv.map(function (v) { return v == null ? 'transparent' : v >= 0 ? '#b3261e' : '#1a6fb3'; }), borderRadius: 4, maxBarThickness: 28 });
+      lg1.innerHTML = '<span><i style="background:#b3261e"></i>Ras le Cut en hausse (' + hi + ')</span><span><i style="background:#1a6fb3"></i>en baisse</span>';
+    } else {
+      if (m === 3) {
+        var rows = E[hi], ext = function (k) { return Y.map(function (y) { var r = row(rows, y); return r && !r[7] && r[k] ? r[k] : null; }); };
+        ds.push({ label: 'CDF maxi', data: ext(5), borderColor: 'transparent', pointRadius: 0, fill: '+1', backgroundColor: hexA(C.acc, .14), spanGaps: true, order: 5 });
+        ds.push({ label: 'CDF mini', data: ext(6), borderColor: 'transparent', pointRadius: 0, fill: false, spanGaps: true, order: 5 });
+      }
+      K.filter(function (c) { return c !== hi; }).forEach(function (c) { ds.push({ label: c, data: series(E[c], m, Y).map(val), borderColor: C.gray, borderWidth: 1.5, pointRadius: 0, spanGaps: true, order: 3 }); });
+      ds.push({ label: hi, data: series(E[hi], m, Y).map(val), borderColor: C.acc, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: C.acc, pointBorderColor: C.surf, pointBorderWidth: 2, spanGaps: true, order: 1 });
+      lg1.innerHTML = '<span><i style="background:' + C.acc + '"></i>' + hi + '</span><span><i style="background:' + C.gray + ';height:3px"></i>autres catégories</span>' +
+        (m === 3 ? '<span><i style="background:' + hexA(C.acc, .3) + '"></i>score mini – maxi aux championnats de France (' + hi + ')</span>' : '');
     }
-    K.filter(function (c) { return c !== hi; }).forEach(function (c) { ds.push({ label: c, data: cells(E[c], m).map(val), borderColor: C.gray, borderWidth: 1.5, pointRadius: 0, spanGaps: true, order: 3 }); });
-    ds.push({ label: hi, data: cells(E[hi], m).map(val), borderColor: C.acc, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: C.acc, pointBorderColor: C.surf, pointBorderWidth: 2, spanGaps: true, order: 1 });
-    lg1.innerHTML = '<span><i style="background:' + C.acc + '"></i>' + hi + '</span><span><i style="background:' + C.gray + ';height:3px"></i>autres catégories</span>' +
-      (m === 3 ? '<span><i style="background:' + hexA(C.acc, .3) + '"></i>score mini – maxi aux championnats de France (' + hi + ')</span>' : '');
     if (c1) c1.destroy();
-    c1 = new Chart(document.getElementById('rlcA-g'), { type: 'line', data: { labels: YRS.map(String), datasets: ds },
+    c1 = new Chart(document.getElementById('rlcA-g'), { type: m === 'd' ? 'bar' : 'line', data: { labels: Y.map(String), datasets: ds }, plugins: [mark],
       options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { display: false }, tooltip: { itemSort: function (a, b) { return (b.raw || 0) - (a.raw || 0); }, callbacks: { label: function (i) { return i.dataset.label + ' : ' + fmt(i.raw, m); } } } },
-        scales: { x: { grid: { display: false }, ticks: { color: C.txt } }, y: { grid: { color: C.grid }, ticks: { color: C.txt, callback: function (v) { return m === 4 ? v + ' %' : v; } } } } } });
-    var h = '<thead><tr><th scope="col">Cat.</th>' + YRS.map(function (y) { return '<th scope="col">' + y + '</th>'; }).join('') + '</tr></thead><tbody>', note = false;
+        plugins: { legend: { display: false }, tooltip: { itemSort: function (a, b) { return (b.raw || 0) - (a.raw || 0); }, callbacks: { label: function (i) { return i.dataset.label + ' : ' + (m === 'd' ? sgn(i.raw) + ' pt' : fmt(i.raw, m)); } } } },
+        scales: { x: { grid: { display: false }, ticks: { color: C.txt } }, y: { grid: { color: C.grid }, ticks: { color: C.txt, callback: function (v) { return m === 4 ? v + ' %' : m === 'd' ? (v > 0 ? '+' : '') + v : v; } } } } } });
+    /* tableau */
+    var h = '<thead><tr><th scope="col">Cat.</th>' + Y.map(function (y) { return '<th scope="col"' + (y === S ? ' class="sel"' : '') + '>' + y + '</th>'; }).join('') + '</tr></thead><tbody>', note = false;
     K.forEach(function (c) {
-      var v = cells(E[c], m), ok = v.filter(function (x) { return x && x.v != null && !x.f; }).map(function (x) { return x.v; }),
-        lo = Math.min.apply(null, ok), up = Math.max.apply(null, ok);
-      h += '<tr' + (c === hi ? ' class="on"' : '') + '><th scope="row">' + c + '</th>' + v.map(function (x) {
-        if (!x || x.v == null) return '<td class="nd">–</td>';
-        if (x.f) { note = true; return '<td class="fm" title="Format de match différent cette année-là">' + fmt(x.v, m).replace(' %', '') + '*</td>'; }
+      var v = series(E[c], m, Y), ok = v.filter(function (x) { return x && x.v != null && !x.f; }).map(function (x) { return x.v; }),
+        lo = Math.min.apply(null, ok), up = Math.max.apply(null, ok), am = Math.max.apply(null, ok.map(Math.abs).concat([1]));
+      h += '<tr' + (c === hi ? ' class="on"' : '') + '><th scope="row">' + c + '</th>' + v.map(function (x, i) {
+        var sel = Y[i] === S ? ' sel' : '';
+        if (!x || x.v == null) { if (x && x.f) note = true; return '<td class="nd' + sel + '">' + (x && x.f ? '*' : '–') + '</td>'; }
+        if (x.f) { note = true; return '<td class="fm' + sel + '" title="Format de match différent cette année-là">' + fmt(x.v, m).replace(' %', '') + '*</td>'; }
+        if (m === 'd') { var a = (.08 + Math.abs(x.v) / am * .5).toFixed(2); return '<td class="' + sel + '" style="background:' + (x.v >= 0 ? 'rgba(179,38,30,' : 'rgba(26,111,179,') + a + ')">' + sgn(x.v) + '</td>'; }
         var t = up > lo ? (x.v - lo) / (up - lo) : .5;
-        return '<td style="background:' + hexA(C.acc, (.06 + t * .42).toFixed(2)) + '">' + fmt(x.v, m).replace(' %', '') + '</td>';
+        return '<td class="' + sel + '" style="background:' + hexA(C.acc, (.06 + t * .42).toFixed(2)) + '">' + fmt(x.v, m).replace(' %', '') + '</td>';
       }).join('') + '</tr>';
     });
     hm.innerHTML = h + '</tbody>';
     document.getElementById('rlcA-n').hidden = !note;
+    /* fiche de la saison */
+    var lieu = (LIEUX[dA.value] || {})[S], prevY = AY[AY.indexOf(S) - 1];
+    var t = '<h3>Saison ' + S + (lieu ? ' · ' + lieu : '') + ' · ' + eA.value + '</h3><div class="rlc-tw" style="margin:0"><table class="rlc-t"><thead><tr><th scope="col">Cat.</th><th scope="col">Quota CDF</th><th scope="col">Tireurs</th><th scope="col">% qualifiés</th><th scope="col">Ras le Cut</th><th scope="col">Écart ' + (prevY || 'saison préc.') + '</th><th scope="col">Écart moyenne ' + Y[0] + '–' + Y[Y.length - 1] + '</th></tr></thead><tbody>';
+    K.forEach(function (c) {
+      var r = row(E[c], S); if (!r) return; var pr = prevY ? row(E[c], prevY) : null;
+      var ok = Y.map(function (y) { return row(E[c], y); }).filter(function (x) { return x && !x[7] && x[3] != null; }).map(function (x) { return x[3]; });
+      var avg = ok.length ? ok.reduce(function (a, b) { return a + b; }, 0) / ok.length : null;
+      var d1 = r[7] || !pr || pr[7] || pr[3] == null || r[3] == null ? null : r[3] - pr[3], d2 = r[7] || avg == null || r[3] == null ? null : r[3] - avg;
+      var cl = function (d) { return d == null ? '' : d > 0 ? ' class="up"' : d < 0 ? ' class="dn"' : ''; };
+      var dq = pr && pr[2] !== r[2] ? ' <small>(' + (pr[2] < r[2] ? '+' : '−') + Math.abs(r[2] - pr[2]) + ')</small>' : '';
+      t += '<tr' + (c === hi ? ' class="on"' : '') + '><th scope="row">' + c + '</th><td>' + r[2] + dq + '</td><td>' + r[1] + '</td><td>' + fmt(r[4], 4) + '</td><td><b>' + fmt(r[3]) + (r[7] ? '*' : '') + '</b></td><td' + cl(d1) + '>' + sgn(d1 == null ? null : Math.round(d1 * 10) / 10) + '</td><td' + cl(d2) + '>' + sgn(d2 == null ? null : Math.round(d2 * 10) / 10) + '</td></tr>';
+    });
+    sc.innerHTML = t + '</tbody></table></div><p class="rlc-note">Écart en points de Ras le Cut ; en rouge le score à atteindre a monté, en bleu il a baissé. Entre parenthèses, la variation du quota.</p>';
   }
-  dA.onchange = function () { fillE(); drawA(); }; eA.onchange = function () { hi = null; drawA(); }; mA.onchange = drawA;
+  dA.onchange = function () { fillE(); drawA(); }; eA.onchange = function () { hi = null; drawA(); };
+  mA.onchange = drawA; p0.onchange = drawA; p1.onchange = drawA; sA.onchange = drawA;
   fillE(); drawA();
 
   /* ---------- B : carte multicritère ---------- */
