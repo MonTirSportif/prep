@@ -28,6 +28,10 @@
   var COLS = [['y', 'Saison'], ['l', 'Lieu'], ['e', 'Épreuve'], ['c', 'Cat.'], ['q', 'Quota'], ['t', 'Tireurs'], ['pM', 'Pts maxi'], ['pm', 'Pts mini'], ['rlc', 'Ras le Cut'], ['pq', '% qualif.'], ['rep', 'Repêchés'], ['n', 'Tireurs CDF'], ['mx', 'Maxi CDF'], ['mn', 'Mini CDF']];
   function run() {
     var q = norm(fQ.value.trim()), a = parseFloat(String(fMin.value).replace(',', '.')), b = parseFloat(String(fMax.value).replace(',', '.')), sel = fF.value;
+    if (!fD.value && !fY.value && !fE.value && !fC.value && !q && isNaN(a) && isNaN(b) && !sel) {
+      out.textContent = 'Choisissez au moins un critère pour afficher les fichiers et les lignes des tableaux.';
+      files.innerHTML = ''; tab.innerHTML = ''; more.hidden = true; return;
+    }
     var rs = ROWS.filter(function (r) {
       if (fD.value && r.d !== fD.value) return false; if (fY.value && r.y !== +fY.value) return false;
       if (fE.value && r.e !== fE.value) return false; if (fC.value && r.c !== fC.value) return false;
