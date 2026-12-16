@@ -4,7 +4,7 @@
   var box = document.getElementById('rlcX'); if (!R || !box) return;
   var $ = function (id) { return document.getElementById(id); };
   var fD = $('rlcX-d'), fY = $('rlcX-y'), fE = $('rlcX-e'), fC = $('rlcX-c'), fQ = $('rlcX-q'), fMin = $('rlcX-min'), fMax = $('rlcX-max'), fF = $('rlcX-f'),
-    out = $('rlcX-n'), files = $('rlcX-files'), tab = $('rlcX-t'), more = $('rlcX-more'), reset = $('rlcX-r');
+    out = $('rlcX-n'), files = $('rlcX-files'), tab = $('rlcX-t'), more = $('rlcX-more'), reset = $('rlcX-r'), go = $('rlcX-go'), launched = false;
   var CATL = { CG: 'Cadets garçons', CF: 'Cadettes', JG: 'Juniors garçons', JF: 'Juniors filles', S1: 'Seniors 1', D1: 'Dames 1', S2: 'Seniors 2', D2: 'Dames 2', S3: 'Seniors 3', D3: 'Dames 3',
     VA: 'Vétérans', VAS: 'VA seniors', VAD: 'VA dames', MG: 'Minimes garçons', MF: 'Minimes filles', BG: 'Benjamins garçons', BF: 'Benjamines', PG: 'Poussins garçons', PF: 'Poussines' };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -28,8 +28,8 @@
   var COLS = [['y', 'Saison'], ['l', 'Lieu'], ['e', 'Épreuve'], ['c', 'Cat.'], ['q', 'Quota'], ['t', 'Tireurs'], ['pM', 'Pts maxi'], ['pm', 'Pts mini'], ['rlc', 'Ras le Cut'], ['pq', '% qualif.'], ['rep', 'Repêchés'], ['n', 'Tireurs CDF'], ['mx', 'Maxi CDF'], ['mn', 'Mini CDF']];
   function run() {
     var q = norm(fQ.value.trim()), a = parseFloat(String(fMin.value).replace(',', '.')), b = parseFloat(String(fMax.value).replace(',', '.')), sel = fF.value;
-    if (!fD.value && !fY.value && !fE.value && !fC.value && !q && isNaN(a) && isNaN(b) && !sel) {
-      out.textContent = 'Choisissez au moins un critère pour afficher les fichiers et les lignes des tableaux.';
+    if (!launched || (!fD.value && !fY.value && !fE.value && !fC.value && !q && isNaN(a) && isNaN(b) && !sel)) {
+      out.textContent = launched ? 'Choisissez au moins un critère, puis lancez la recherche.' : 'Choisissez vos critères, puis cliquez sur Rechercher.';
       files.innerHTML = ''; tab.innerHTML = ''; more.hidden = true; return;
     }
     var rs = ROWS.filter(function (r) {
@@ -57,10 +57,9 @@
   }
   tab.addEventListener('click', function (ev) { var b = ev.target.closest('button[data-k]'); if (!b) return; var k = b.getAttribute('data-k'); if (sortK === k) sortD = -sortD; else { sortK = k; sortD = (k === 'l' || k === 'e' || k === 'c') ? 1 : -1; } run(); });
   more.onclick = function () { lim += 200; run(); };
-  [fD, fY].forEach(function (s) { s.onchange = function () { lim = 60; dep(); run(); }; });
-  fE.onchange = function () { lim = 60; dep(); run(); };
-  [fC, fF].forEach(function (s) { s.onchange = function () { lim = 60; run(); }; });
-  [fQ, fMin, fMax].forEach(function (s) { s.oninput = function () { lim = 60; run(); }; });
-  reset.onclick = function () { [fD, fY, fE, fC, fF].forEach(function (s) { s.value = ''; }); fQ.value = fMin.value = fMax.value = ''; lim = 60; sortK = 'y'; sortD = -1; dep(); run(); };
+  [fD, fY, fE].forEach(function (s) { s.onchange = function () { dep(); }; });
+  go.onclick = function () { launched = true; lim = 60; run(); };
+  [fQ, fMin, fMax].forEach(function (s) { s.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); go.onclick(); } }; });
+  reset.onclick = function () { [fD, fY, fE, fC, fF].forEach(function (s) { s.value = ''; }); fQ.value = fMin.value = fMax.value = ''; lim = 60; sortK = 'y'; sortD = -1; launched = false; dep(); run(); };
   dep(); run();
 })();
