@@ -1,6 +1,6 @@
 /* MonTirSportif – site Préparation du tireur : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-prep-2026-12-16-ras-le-cut-v9';
+var VERSION = 'mts-prep-2026-12-17-platine-detente';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -48,6 +48,7 @@ var PRECACHE = [
   "js/fiche-observation.js?v=20261125r",
   "js/footer-commun.js",
   "js/listen.js",
+  "js/platine-detente.js?v=20261217a",
   "js/nav.js",
   "js/nav.js?v=20261215secul",
   "js/routes.js",
