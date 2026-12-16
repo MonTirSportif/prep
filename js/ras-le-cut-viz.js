@@ -15,6 +15,8 @@
   var opt = function (sel, list, val) { sel.innerHTML = ''; list.forEach(function (x) { var o = new Option(x, x); if (x === val) o.selected = true; sel.add(o); }); };
   var hexA = function (h, a) { var n = parseInt(h.replace('#', ''), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
 
+  function eps(d) { return Object.keys(R[d]).sort(function (a, b) { return Object.keys(R[d][b]).length - Object.keys(R[d][a]).length || a.localeCompare(b); }); }
+  if (document.getElementById('rlcA-d')) (function () {
   /* ---------- A : historique ---------- */
   var LIEUX = window.RLC_LIEUX || {};
   var dA = document.getElementById('rlcA-d'), eA = document.getElementById('rlcA-e'), mA = document.getElementById('rlcA-m'),
@@ -22,7 +24,6 @@
     cats = document.getElementById('rlcA-c'), lg1 = document.getElementById('rlcA-lg'), hm = document.getElementById('rlcA-t'), sc = document.getElementById('rlcA-sc'), c1, hi = null;
   opt(dA, Object.keys(R), '10 m / 18 m');
   opt(p0, YRS.map(String), String(YRS[0])); opt(p1, YRS.map(String), String(YRS[YRS.length - 1]));
-  function eps(d) { return Object.keys(R[d]).sort(function (a, b) { return Object.keys(R[d][b]).length - Object.keys(R[d][a]).length || a.localeCompare(b); }); }
   var PREF = ['Pistolet 10M', 'Pistolet 25M', 'Pistolet 50M', 'Pistolet 10M Ecoles de Tir'];
   function fillE() { var L = eps(dA.value), p = PREF.filter(function (x) { return L.indexOf(x) >= 0; })[0]; opt(eA, L, p || L[0]); hi = null; }
   function per() { var a = +p0.value, b = +p1.value; if (a > b) { var t = a; a = b; b = t; } return YRS.filter(function (y) { return y >= a && y <= b; }); }
@@ -97,6 +98,8 @@
   mA.onchange = drawA; p0.onchange = drawA; p1.onchange = drawA; sA.onchange = drawA;
   fillE(); drawA();
 
+  })();
+  if (document.getElementById('rlcB-d')) (function () {
   /* ---------- B : carte multicritère ---------- */
   var dB = document.getElementById('rlcB-d'), yB = document.getElementById('rlcB-y'), box = document.getElementById('rlcB-e'),
     lg2 = document.getElementById('rlcB-lg'), c2, on = null;
@@ -132,4 +135,5 @@
   }
   dB.onchange = function () { on = null; drawB(); }; yB.onchange = drawB;
   drawB();
+  })();
 })();
