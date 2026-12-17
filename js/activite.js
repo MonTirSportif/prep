@@ -45,6 +45,7 @@
     qcm: ['QCM', 'MCQ', 'Quiz', 'Test', 'Quiz', 'Quiz'],
     secu: ['Sécurité', 'Safety', 'Sicherheit', 'Seguridad', 'Sicurezza', 'Segurança'],
     iau: ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta'],
+    mlaic: ['Armes anciennes', 'Muzzle-loading', 'Vorderlader', 'Avancarga', 'Avancarica', 'Antecarga'],
     prov: ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'],
     guide: ['Guide', 'Guide', 'Wegweiser', 'Guía', 'Guida', 'Guia']
   };
