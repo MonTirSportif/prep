@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-20",
+ "maj": "2026-12-21",
  "jours": 120,
  "periodes": [
   30,
@@ -24,58 +24,58 @@
   {
    "site": "pistol",
    "adresse": "https://pistol.montirsportif.com/",
-   "visiteurs": 419,
-   "vues": 2549,
+   "visiteurs": 434,
+   "vues": 2588,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 2434,
-    "en": 45,
-    "de": 15,
+    "fr": 2458,
+    "en": 47,
+    "de": 16,
     "es": 16,
-    "it": 20,
+    "it": 32,
     "pt": 19
    },
    "periodes": {
     "30": {
-     "visiteurs": 419,
-     "vues": 2549,
-     "visiteurs_prec": 0,
-     "vues_prec": 0,
+     "visiteurs": 431,
+     "vues": 2569,
+     "visiteurs_prec": 5,
+     "vues_prec": 19,
      "langues": {
-      "fr": 2434,
-      "en": 45,
-      "de": 15,
+      "fr": 2439,
+      "en": 47,
+      "de": 16,
       "es": 16,
-      "it": 20,
+      "it": 32,
       "pt": 19
      }
     },
     "120": {
-     "visiteurs": 419,
-     "vues": 2549,
+     "visiteurs": 434,
+     "vues": 2588,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 2434,
-      "en": 45,
-      "de": 15,
+      "fr": 2458,
+      "en": 47,
+      "de": 16,
       "es": 16,
-      "it": 20,
+      "it": 32,
       "pt": 19
      }
     },
     "365": {
-     "visiteurs": 419,
-     "vues": 2549,
+     "visiteurs": 434,
+     "vues": 2588,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 2434,
-      "en": 45,
-      "de": 15,
+      "fr": 2458,
+      "en": 47,
+      "de": 16,
       "es": 16,
-      "it": 20,
+      "it": 32,
       "pt": 19
      }
     }
@@ -98,58 +98,58 @@
   {
    "site": "prep",
    "adresse": "https://prep.montirsportif.com/",
-   "visiteurs": 202,
-   "vues": 961,
+   "visiteurs": 210,
+   "vues": 985,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 914,
-    "en": 21,
-    "de": 5,
-    "es": 15,
-    "it": 2,
+    "fr": 927,
+    "en": 23,
+    "de": 6,
+    "es": 22,
+    "it": 3,
     "pt": 4
    },
    "periodes": {
     "30": {
-     "visiteurs": 202,
-     "vues": 961,
+     "visiteurs": 210,
+     "vues": 985,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 914,
-      "en": 21,
-      "de": 5,
-      "es": 15,
-      "it": 2,
+      "fr": 927,
+      "en": 23,
+      "de": 6,
+      "es": 22,
+      "it": 3,
       "pt": 4
      }
     },
     "120": {
-     "visiteurs": 202,
-     "vues": 961,
+     "visiteurs": 210,
+     "vues": 985,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 914,
-      "en": 21,
-      "de": 5,
-      "es": 15,
-      "it": 2,
+      "fr": 927,
+      "en": 23,
+      "de": 6,
+      "es": 22,
+      "it": 3,
       "pt": 4
      }
     },
     "365": {
-     "visiteurs": 202,
-     "vues": 961,
+     "visiteurs": 210,
+     "vues": 985,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 914,
-      "en": 21,
-      "de": 5,
-      "es": 15,
-      "it": 2,
+      "fr": 927,
+      "en": 23,
+      "de": 6,
+      "es": 22,
+      "it": 3,
       "pt": 4
      }
     }
@@ -172,57 +172,57 @@
   {
    "site": "sq",
    "adresse": "https://sq.montirsportif.com/",
-   "visiteurs": 76,
-   "vues": 885,
+   "visiteurs": 82,
+   "vues": 894,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 864,
+    "fr": 871,
     "en": 10,
-    "de": 3,
-    "es": 5,
+    "de": 4,
+    "es": 6,
     "it": 1,
     "pt": 2
    },
    "periodes": {
     "30": {
-     "visiteurs": 76,
-     "vues": 885,
+     "visiteurs": 82,
+     "vues": 894,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 864,
+      "fr": 871,
       "en": 10,
-      "de": 3,
-      "es": 5,
+      "de": 4,
+      "es": 6,
       "it": 1,
       "pt": 2
      }
     },
     "120": {
-     "visiteurs": 76,
-     "vues": 885,
+     "visiteurs": 82,
+     "vues": 894,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 864,
+      "fr": 871,
       "en": 10,
-      "de": 3,
-      "es": 5,
+      "de": 4,
+      "es": 6,
       "it": 1,
       "pt": 2
      }
     },
     "365": {
-     "visiteurs": 76,
-     "vues": 885,
+     "visiteurs": 82,
+     "vues": 894,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 864,
+      "fr": 871,
       "en": 10,
-      "de": 3,
-      "es": 5,
+      "de": 4,
+      "es": 6,
       "it": 1,
       "pt": 2
      }
@@ -246,57 +246,57 @@
   {
    "site": "rifle",
    "adresse": "https://rifle.montirsportif.com/",
-   "visiteurs": 109,
-   "vues": 305,
+   "visiteurs": 114,
+   "vues": 319,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 266,
+    "fr": 279,
     "en": 15,
     "de": 4,
-    "es": 8,
+    "es": 9,
     "it": 7,
     "pt": 5
    },
    "periodes": {
     "30": {
-     "visiteurs": 109,
-     "vues": 305,
+     "visiteurs": 114,
+     "vues": 319,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 266,
+      "fr": 279,
       "en": 15,
       "de": 4,
-      "es": 8,
+      "es": 9,
       "it": 7,
       "pt": 5
      }
     },
     "120": {
-     "visiteurs": 109,
-     "vues": 305,
+     "visiteurs": 114,
+     "vues": 319,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 266,
+      "fr": 279,
       "en": 15,
       "de": 4,
-      "es": 8,
+      "es": 9,
       "it": 7,
       "pt": 5
      }
     },
     "365": {
-     "visiteurs": 109,
-     "vues": 305,
+     "visiteurs": 114,
+     "vues": 319,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 266,
+      "fr": 279,
       "en": 15,
       "de": 4,
-      "es": 8,
+      "es": 9,
       "it": 7,
       "pt": 5
      }
@@ -320,12 +320,12 @@
   {
    "site": "edt",
    "adresse": "https://edt.montirsportif.com/",
-   "visiteurs": 54,
-   "vues": 190,
+   "visiteurs": 58,
+   "vues": 203,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 190,
+    "fr": 203,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -334,12 +334,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 54,
-     "vues": 190,
+     "visiteurs": 58,
+     "vues": 203,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 190,
+      "fr": 203,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -348,12 +348,12 @@
      }
     },
     "120": {
-     "visiteurs": 54,
-     "vues": 190,
+     "visiteurs": 58,
+     "vues": 203,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 190,
+      "fr": 203,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -362,12 +362,12 @@
      }
     },
     "365": {
-     "visiteurs": 54,
-     "vues": 190,
+     "visiteurs": 58,
+     "vues": 203,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 190,
+      "fr": 203,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -394,12 +394,12 @@
   {
    "site": "tar",
    "adresse": "https://tar.montirsportif.com/",
-   "visiteurs": 97,
-   "vues": 257,
+   "visiteurs": 100,
+   "vues": 260,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 257,
+    "fr": 260,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -408,12 +408,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 97,
-     "vues": 257,
+     "visiteurs": 100,
+     "vues": 260,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 257,
+      "fr": 260,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -422,12 +422,12 @@
      }
     },
     "120": {
-     "visiteurs": 97,
-     "vues": 257,
+     "visiteurs": 100,
+     "vues": 260,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 257,
+      "fr": 260,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -436,12 +436,12 @@
      }
     },
     "365": {
-     "visiteurs": 97,
-     "vues": 257,
+     "visiteurs": 100,
+     "vues": 260,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 257,
+      "fr": 260,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -468,12 +468,12 @@
   {
    "site": "actu",
    "adresse": "https://actu.montirsportif.com/",
-   "visiteurs": 753,
-   "vues": 1834,
+   "visiteurs": 776,
+   "vues": 1902,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 1834,
+    "fr": 1902,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -482,12 +482,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 753,
-     "vues": 1834,
+     "visiteurs": 776,
+     "vues": 1902,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 1834,
+      "fr": 1902,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -496,12 +496,12 @@
      }
     },
     "120": {
-     "visiteurs": 753,
-     "vues": 1834,
+     "visiteurs": 776,
+     "vues": 1902,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 1834,
+      "fr": 1902,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -510,12 +510,12 @@
      }
     },
     "365": {
-     "visiteurs": 753,
-     "vues": 1834,
+     "visiteurs": 776,
+     "vues": 1902,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 1834,
+      "fr": 1902,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -542,12 +542,12 @@
   {
    "site": "thot",
    "adresse": "https://thot.montirsportif.com/",
-   "visiteurs": 72,
-   "vues": 148,
+   "visiteurs": 76,
+   "vues": 152,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 148,
+    "fr": 152,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -556,12 +556,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 72,
-     "vues": 148,
+     "visiteurs": 76,
+     "vues": 152,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 148,
+      "fr": 152,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -570,12 +570,12 @@
      }
     },
     "120": {
-     "visiteurs": 72,
-     "vues": 148,
+     "visiteurs": 76,
+     "vues": 152,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 148,
+      "fr": 152,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -584,12 +584,12 @@
      }
     },
     "365": {
-     "visiteurs": 72,
-     "vues": 148,
+     "visiteurs": 76,
+     "vues": 152,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 148,
+      "fr": 152,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -616,12 +616,12 @@
   {
    "site": "club",
    "adresse": "https://club.montirsportif.com/",
-   "visiteurs": 68,
-   "vues": 102,
+   "visiteurs": 71,
+   "vues": 105,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 102,
+    "fr": 105,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -630,12 +630,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 68,
-     "vues": 102,
+     "visiteurs": 71,
+     "vues": 105,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 102,
+      "fr": 105,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -644,12 +644,12 @@
      }
     },
     "120": {
-     "visiteurs": 68,
-     "vues": 102,
+     "visiteurs": 71,
+     "vues": 105,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 102,
+      "fr": 105,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -658,12 +658,12 @@
      }
     },
     "365": {
-     "visiteurs": 68,
-     "vues": 102,
+     "visiteurs": 71,
+     "vues": 105,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 102,
+      "fr": 105,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -690,12 +690,12 @@
   {
    "site": "handi",
    "adresse": "https://handi.montirsportif.com/",
-   "visiteurs": 62,
-   "vues": 131,
+   "visiteurs": 66,
+   "vues": 135,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 131,
+    "fr": 135,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -704,12 +704,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 62,
-     "vues": 131,
+     "visiteurs": 66,
+     "vues": 135,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 131,
+      "fr": 135,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -718,12 +718,12 @@
      }
     },
     "120": {
-     "visiteurs": 62,
-     "vues": 131,
+     "visiteurs": 66,
+     "vues": 135,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 131,
+      "fr": 135,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -732,12 +732,12 @@
      }
     },
     "365": {
-     "visiteurs": 62,
-     "vues": 131,
+     "visiteurs": 66,
+     "vues": 135,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 131,
+      "fr": 135,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -764,12 +764,12 @@
   {
    "site": "juge",
    "adresse": "https://juge.montirsportif.com/",
-   "visiteurs": 46,
-   "vues": 52,
+   "visiteurs": 49,
+   "vues": 55,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 52,
+    "fr": 55,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -778,12 +778,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 46,
-     "vues": 52,
+     "visiteurs": 49,
+     "vues": 55,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 52,
+      "fr": 55,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -792,12 +792,12 @@
      }
     },
     "120": {
-     "visiteurs": 46,
-     "vues": 52,
+     "visiteurs": 49,
+     "vues": 55,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 52,
+      "fr": 55,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -806,12 +806,12 @@
      }
     },
     "365": {
-     "visiteurs": 46,
-     "vues": 52,
+     "visiteurs": 49,
+     "vues": 55,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 52,
+      "fr": 55,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -838,12 +838,12 @@
   {
    "site": "qcm",
    "adresse": "https://qcm.montirsportif.com/",
-   "visiteurs": 40,
-   "vues": 67,
+   "visiteurs": 44,
+   "vues": 72,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 67,
+    "fr": 72,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -852,12 +852,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 40,
-     "vues": 67,
+     "visiteurs": 44,
+     "vues": 72,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 67,
+      "fr": 72,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -866,12 +866,12 @@
      }
     },
     "120": {
-     "visiteurs": 40,
-     "vues": 67,
+     "visiteurs": 44,
+     "vues": 72,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 67,
+      "fr": 72,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -880,12 +880,12 @@
      }
     },
     "365": {
-     "visiteurs": 40,
-     "vues": 67,
+     "visiteurs": 44,
+     "vues": 72,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 67,
+      "fr": 72,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -912,12 +912,12 @@
   {
    "site": "secu",
    "adresse": "https://secu.montirsportif.com/",
-   "visiteurs": 28,
-   "vues": 41,
+   "visiteurs": 31,
+   "vues": 44,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 41,
+    "fr": 44,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -926,12 +926,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 28,
-     "vues": 41,
+     "visiteurs": 31,
+     "vues": 44,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 41,
+      "fr": 44,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -940,12 +940,12 @@
      }
     },
     "120": {
-     "visiteurs": 28,
-     "vues": 41,
+     "visiteurs": 31,
+     "vues": 44,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 41,
+      "fr": 44,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -954,12 +954,12 @@
      }
     },
     "365": {
-     "visiteurs": 28,
-     "vues": 41,
+     "visiteurs": 31,
+     "vues": 44,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 41,
+      "fr": 44,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -986,12 +986,12 @@
   {
    "site": "iau",
    "adresse": "https://iau.montirsportif.com/",
-   "visiteurs": 82,
-   "vues": 165,
+   "visiteurs": 87,
+   "vues": 170,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 162,
+    "fr": 167,
     "en": 0,
     "de": 3,
     "es": 0,
@@ -1000,12 +1000,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 82,
-     "vues": 165,
+     "visiteurs": 87,
+     "vues": 170,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 162,
+      "fr": 167,
       "en": 0,
       "de": 3,
       "es": 0,
@@ -1014,12 +1014,12 @@
      }
     },
     "120": {
-     "visiteurs": 82,
-     "vues": 165,
+     "visiteurs": 87,
+     "vues": 170,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 162,
+      "fr": 167,
       "en": 0,
       "de": 3,
       "es": 0,
@@ -1028,12 +1028,12 @@
      }
     },
     "365": {
-     "visiteurs": 82,
-     "vues": 165,
+     "visiteurs": 87,
+     "vues": 170,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 162,
+      "fr": 167,
       "en": 0,
       "de": 3,
       "es": 0,
@@ -1060,12 +1060,12 @@
   {
    "site": "mlaic",
    "adresse": "https://mlaic.montirsportif.com/",
-   "visiteurs": 27,
-   "vues": 28,
+   "visiteurs": 32,
+   "vues": 34,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 28,
+    "fr": 34,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -1074,12 +1074,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 27,
-     "vues": 28,
+     "visiteurs": 32,
+     "vues": 34,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 28,
+      "fr": 34,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1088,12 +1088,12 @@
      }
     },
     "120": {
-     "visiteurs": 27,
-     "vues": 28,
+     "visiteurs": 32,
+     "vues": 34,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 28,
+      "fr": 34,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1102,12 +1102,12 @@
      }
     },
     "365": {
-     "visiteurs": 27,
-     "vues": 28,
+     "visiteurs": 32,
+     "vues": 34,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 28,
+      "fr": 34,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1134,12 +1134,12 @@
   {
    "site": "prov",
    "adresse": "https://prov.montirsportif.com/",
-   "visiteurs": 48,
-   "vues": 67,
+   "visiteurs": 51,
+   "vues": 147,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 67,
+    "fr": 147,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -1148,12 +1148,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 48,
-     "vues": 67,
+     "visiteurs": 51,
+     "vues": 147,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 67,
+      "fr": 147,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1162,12 +1162,12 @@
      }
     },
     "120": {
-     "visiteurs": 48,
-     "vues": 67,
+     "visiteurs": 51,
+     "vues": 147,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 67,
+      "fr": 147,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1176,12 +1176,12 @@
      }
     },
     "365": {
-     "visiteurs": 48,
-     "vues": 67,
+     "visiteurs": 51,
+     "vues": 147,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 67,
+      "fr": 147,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1208,59 +1208,59 @@
   {
    "site": "guide",
    "adresse": "https://guide.montirsportif.com/",
-   "visiteurs": 133,
-   "vues": 434,
+   "visiteurs": 142,
+   "vues": 450,
    "visiteurs_prec": 0,
    "vues_prec": 0,
    "langues": {
-    "fr": 401,
+    "fr": 415,
     "en": 5,
     "de": 4,
-    "es": 12,
+    "es": 13,
     "it": 10,
-    "pt": 2
+    "pt": 3
    },
    "periodes": {
     "30": {
-     "visiteurs": 133,
-     "vues": 434,
+     "visiteurs": 142,
+     "vues": 450,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 401,
+      "fr": 415,
       "en": 5,
       "de": 4,
-      "es": 12,
+      "es": 13,
       "it": 10,
-      "pt": 2
+      "pt": 3
      }
     },
     "120": {
-     "visiteurs": 133,
-     "vues": 434,
+     "visiteurs": 142,
+     "vues": 450,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 401,
+      "fr": 415,
       "en": 5,
       "de": 4,
-      "es": 12,
+      "es": 13,
       "it": 10,
-      "pt": 2
+      "pt": 3
      }
     },
     "365": {
-     "visiteurs": 133,
-     "vues": 434,
+     "visiteurs": 142,
+     "vues": 450,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 401,
+      "fr": 415,
       "en": 5,
       "de": 4,
-      "es": 12,
+      "es": 13,
       "it": 10,
-      "pt": 2
+      "pt": 3
      }
     }
    },
@@ -1283,12 +1283,12 @@
    "site": "mtsfr",
    "adresse": "https://www.montirsportif.fr/",
    "groupe": "historique",
-   "visiteurs": 10975,
-   "vues": 27934,
-   "visiteurs_prec": 10334,
-   "vues_prec": 23273,
+   "visiteurs": 10962,
+   "vues": 27872,
+   "visiteurs_prec": 10244,
+   "vues_prec": 23183,
    "langues": {
-    "fr": 27934,
+    "fr": 27872,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -1297,12 +1297,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 2955,
-     "vues": 6479,
-     "visiteurs_prec": 2313,
-     "vues_prec": 6217,
+     "visiteurs": 2822,
+     "vues": 6244,
+     "visiteurs_prec": 2431,
+     "vues_prec": 6391,
      "langues": {
-      "fr": 6479,
+      "fr": 6244,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1311,12 +1311,12 @@
      }
     },
     "120": {
-     "visiteurs": 10975,
-     "vues": 27934,
-     "visiteurs_prec": 10334,
-     "vues_prec": 23273,
+     "visiteurs": 10962,
+     "vues": 27872,
+     "visiteurs_prec": 10244,
+     "vues_prec": 23183,
      "langues": {
-      "fr": 27934,
+      "fr": 27872,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1325,12 +1325,12 @@
      }
     },
     "365": {
-     "visiteurs": 34270,
-     "vues": 92184,
-     "visiteurs_prec": 37256,
-     "vues_prec": 124835,
+     "visiteurs": 34257,
+     "vues": 92065,
+     "visiteurs_prec": 37265,
+     "vues_prec": 124846,
      "langues": {
-      "fr": 92184,
+      "fr": 92065,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1358,12 +1358,12 @@
    "site": "mtscom",
    "adresse": "https://www.montirsportif.com/",
    "groupe": "historique",
-   "visiteurs": 4441,
-   "vues": 12281,
-   "visiteurs_prec": 3850,
-   "vues_prec": 9482,
+   "visiteurs": 4437,
+   "vues": 12292,
+   "visiteurs_prec": 3878,
+   "vues_prec": 9536,
    "langues": {
-    "fr": 12281,
+    "fr": 12292,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -1372,12 +1372,12 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 1145,
-     "vues": 2997,
-     "visiteurs_prec": 1243,
-     "vues_prec": 3441,
+     "visiteurs": 1117,
+     "vues": 2920,
+     "visiteurs_prec": 1264,
+     "vues_prec": 3495,
      "langues": {
-      "fr": 2997,
+      "fr": 2920,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1386,12 +1386,12 @@
      }
     },
     "120": {
-     "visiteurs": 4441,
-     "vues": 12281,
-     "visiteurs_prec": 3850,
-     "vues_prec": 9482,
+     "visiteurs": 4437,
+     "vues": 12292,
+     "visiteurs_prec": 3878,
+     "vues_prec": 9536,
      "langues": {
-      "fr": 12281,
+      "fr": 12292,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1400,12 +1400,12 @@
      }
     },
     "365": {
-     "visiteurs": 8257,
-     "vues": 21763,
+     "visiteurs": 8285,
+     "vues": 21828,
      "visiteurs_prec": 0,
      "vues_prec": 0,
      "langues": {
-      "fr": 21763,
+      "fr": 21828,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1433,12 +1433,12 @@
    "site": "mtsentr",
    "adresse": "https://entrainement.montirsportif.fr/",
    "groupe": "historique",
-   "visiteurs": 728,
-   "vues": 2425,
-   "visiteurs_prec": 463,
-   "vues_prec": 2168,
+   "visiteurs": 727,
+   "vues": 2406,
+   "visiteurs_prec": 465,
+   "vues_prec": 2186,
    "langues": {
-    "fr": 2425,
+    "fr": 2406,
     "en": 0,
     "de": 0,
     "es": 0,
@@ -1447,10 +1447,10 @@
    },
    "periodes": {
     "30": {
-     "visiteurs": 270,
+     "visiteurs": 269,
      "vues": 628,
-     "visiteurs_prec": 139,
-     "vues_prec": 604,
+     "visiteurs_prec": 141,
+     "vues_prec": 587,
      "langues": {
       "fr": 628,
       "en": 0,
@@ -1461,12 +1461,12 @@
      }
     },
     "120": {
-     "visiteurs": 728,
-     "vues": 2425,
-     "visiteurs_prec": 463,
-     "vues_prec": 2168,
+     "visiteurs": 727,
+     "vues": 2406,
+     "visiteurs_prec": 465,
+     "vues_prec": 2186,
      "langues": {
-      "fr": 2425,
+      "fr": 2406,
       "en": 0,
       "de": 0,
       "es": 0,
@@ -1476,11 +1476,11 @@
     },
     "365": {
      "visiteurs": 2339,
-     "vues": 9383,
-     "visiteurs_prec": 924,
-     "vues_prec": 5665,
+     "vues": 9365,
+     "visiteurs_prec": 930,
+     "vues_prec": 5691,
      "langues": {
-      "fr": 9383,
+      "fr": 9365,
       "en": 0,
       "de": 0,
       "es": 0,
