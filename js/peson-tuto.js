@@ -62,8 +62,7 @@
     },
     function (u) { /* préparer */
       if (u < 1) return peson(X, S - 98, '500') + table(14, 326) + '<path d="M34 215v15M306 215v15" stroke="' + C + '" stroke-width="6"/>' + op((u - .35) * 4, '<rect x="196" y="190" width="98" height="20" rx="8" fill="' + V + '" fill-opacity=".35" stroke="' + C + '" stroke-width="2"/><ellipse cx="' + (245 + 26 * Math.cos(u * 14) * (1 - doux(u * 1.3))) + '" cy="200" rx="10" ry="6" fill="#fff" stroke="' + C + '"/>') + ok(245, 150, (u - .75) * 5);
-      if (u < 2) return vis(100, 100, -90 * doux((u - 1) * 1.7 - .2), -1, 'Trigger stop', '¼ de tour') + ok(224, 100, (u - 1.7) * 5);
-      var a = doux((u - 2) * 2); return '<g transform="translate(0 6)">' + pistolet(0) + '<path d="M58 104H112V97H58Z" fill="' + A + '" stroke="' + C + '" stroke-width="2" transform="rotate(' + (-52 * Math.sin(a * Math.PI)) + ' 58 104)"/></g>' + op((u - 2.4) * 4, T(196, 160, 'armé, sans plomb', MID + GR)) + ok(196, 192, (u - 2.6) * 5);
+      var a = doux((u - 1) * 2); return '<g transform="translate(0 6)">' + pistolet(0) + '<path d="M58 104H112V97H58Z" fill="' + A + '" stroke="' + C + '" stroke-width="2" transform="rotate(' + (-52 * Math.sin(a * Math.PI)) + ' 58 104)"/></g>' + op((u - 1.4) * 4, T(196, 160, 'armé, sans plomb', MID + GR)) + ok(196, 192, (u - 1.6) * 5);
     },
     function (u) { /* soulever */
       if (u < 1) return pesee(.3 * doux(u * 1.7 - .2)) + '<circle cx="258" cy="96" r="62" fill="none" stroke="' + C + '" stroke-width="2"/><path d="M' + (X + 14) + ' 112L198 104" stroke="' + C + '" stroke-dasharray="4 4"/><path d="M214 74q38 -12 76 0" fill="none" stroke="' + R + '" stroke-width="13" stroke-linecap="round"/>' + op((u - .35) * 4, fl(252, 24, 60, V)) + T(258, 106, 'au milieu', MID + GR) + T(258, 126, 'de la détente', MID);
@@ -93,7 +92,7 @@
     function (u) { /* valider */
       if (u < 1) { var i = Math.min(2, Math.floor(u * 3)), k = u * 3 - i; return pesee(lim(k * 1.5)) + [0, 1, 2].map(function (j) { return ok(202 + j * 44, 104, j < i ? 1 : j === i ? (k - .7) * 6 : 0) + '<circle cx="' + (202 + j * 44) + '" cy="104" r="16" fill="none" stroke="' + C + '" stroke-width="2"/>'; }).join('') + T(246, 150, '3 sur 3', MID + GR + G22); }
       if (u < 2) return pesee(1) + op((u - 1.1) * 4, '<rect x="186" y="60" width="128" height="34" rx="17" fill="none" stroke="' + C + '" stroke-width="2"/>' + T(250, 82, 'tir à sec', MID) + '<path d="M196 90L304 64" stroke="' + R + '" stroke-width="4"/>') + op((u - 1.5) * 4, '<rect x="186" y="112" width="128" height="34" rx="17" fill="' + V + '"/>' + T(250, 134, 'charge d’air', MID + GR + 'style="fill:#fff"')) + ok(250, 176, (u - 1.75) * 5);
-      if (u < 3) return vis(90, 92, 90 * doux((u - 2) * 1.8 - .2), 1, 'Trigger stop') + carnet(216, 50, (u - 2.35) * 7);
+      if (u < 3) return pesee(lim((u - 2) * 1.8)) + carnet(216, 50, (u - 2.35) * 7);
       return pesee(lim((u - 3) * 1.5), { n: 0 }) + T(246, 78, 'Après le match', MID + GR) + op((u - 3.35) * 4, T(246, 104, 'même contrôle', MID)) + ok(246, 142, (u - 3.65) * 5);
     }
   ];
@@ -104,12 +103,12 @@
     scenes: [
       ['Sécurité d’abord', ['Déchargez l’arme et vérifiez que la chambre est vide, canon vers les cibles.', 'Pour la pesée, le canon passe à la verticale, vers le haut. Personne ne se penche au-dessus.', 'Aucune munition sur la table. Revérifiez l’arme à chaque reprise.']],
       ['Le peson', ['Le peson de contrôle est un simple poids, suspendu à une lame. Il n’a ni ressort, ni rouleau.', 'Il pèse le minimum du règlement : 500 grammes à 10 mètres, 1000 grammes à 25 mètres.', 'Des disques de 10 grammes permettent de trouver le poids exact de votre détente.', 'Un peson électronique donne une bonne indication. Mais au contrôle, c’est le poids mort qui décide.']],
-      ['Préparez la pesée', ['Posez le peson debout, sur une table stable et bien horizontale.', 'Desserrez un peu le trigger stop, pour ne pas fausser la mesure.', 'Armez le pistolet, sans plomb ni cartouche. Si l’arme a un mode tir à sec, utilisez-le pour les réglages.']],
+      ['Préparez la pesée', ['Posez le peson debout, sur une table stable et bien horizontale.', 'Armez le pistolet, sans plomb ni cartouche. Si l’arme a un mode tir à sec, utilisez-le pour les réglages.']],
       ['Soulevez le peson', ['Canon à la verticale, accrochez la lame au milieu de la queue de détente, là où se pose l’index.', 'Montez lentement, tout droit, jusqu’à ce que le peson soit nettement décollé de la table.', 'La tige ne doit toucher ni la poignée, ni le pontet.', 'Pas de secousse : elle ferait partir le coup, même avec une détente bien réglée.']],
       ['Lisez le résultat', ['Le peson est en l’air et le coup n’est pas parti : le poids de départ atteint le minimum.', 'Le coup part avant que le peson décolle : la détente est trop légère.', 'Au contrôle, vous avez trois essais au plus. Ensuite, il faut régler l’arme avant de la représenter.']],
       ['Trouvez le poids exact', ['Posez un disque de 10 grammes sur le peson, puis réarmez.', 'Soulevez à nouveau. Avec 510 grammes, la détente tient.', 'Encore un disque. Avec 520 grammes, le coup part.', 'Votre poids de départ est donc entre 510 et 520 grammes.']],
       ['Réglez par petites touches', ['Deux ressorts font le poids : celui de la pré-course et celui du point dur. Une seule vis à la fois, un quart de tour au plus.', 'Trop léger ? Durcissez le ressort, et le poids monte. Le sens de la vis est dans la notice de votre arme.', 'Les deux poids s’ajoutent. Par exemple, 260 grammes de pré-course et 260 grammes de point dur donnent 520 grammes.', 'Après chaque touche, réarmez et pesez.', 'Gardez une petite marge : visez environ 520 grammes à 10 mètres, et 1060 grammes à 25 mètres.']],
-      ['Validez, puis notez', ['Faites trois pesées de suite avec le peson de contrôle. Il doit monter à chaque fois.', 'Au contrôle, un pistolet à air se pèse avec sa charge d’air, et non en mode tir à sec. Refaites donc un essai ainsi, sans plomb.', 'Réglez le trigger stop, pesez une dernière fois, et notez tout dans votre carnet.', 'Le minimum doit tenir pendant tout le match : un contrôle peut avoir lieu après le dernier coup, et un échec disqualifie.']]
+      ['Validez, puis notez', ['Faites trois pesées de suite avec le peson de contrôle. Il doit monter à chaque fois.', 'Au contrôle, un pistolet à air se pèse avec sa charge d’air, et non en mode tir à sec. Refaites donc un essai ainsi, sans plomb.', 'Pesez une dernière fois, et notez tout dans votre carnet.', 'Le minimum doit tenir pendant tout le match : un contrôle peut avoir lieu après le dernier coup, et un échec disqualifie.']]
     ]
   };
   window.MTS_TUTO(box, tuto); box.tuto = tuto;

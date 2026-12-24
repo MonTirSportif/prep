@@ -1,6 +1,6 @@
 /* MonTirSportif – site Préparation du tireur : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-prep-2026-12-24-mlaic6-pardini-regler-regl2-arme5-peson';
+var VERSION = 'mts-prep-2026-12-24-mlaic6-pardini-regler-regl2-arme5-peson2';
 var PRECACHE = [
   "./",
   "img/icones.svg",
