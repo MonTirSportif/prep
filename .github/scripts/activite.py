@@ -15,8 +15,10 @@ PERIODES = [30, 120, 365]  # périodes proposées (en jours)
 DEFAUT = 120               # période des champs « à plat »
 # Villes de centres de données : visites surtout faites par des robots, écartées du compte.
 VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses Lake", "Weihai", "Lanzhou"]
+# Pays écartés aussi (décision du 24 décembre 2026) : visites presque toutes faites par des robots.
+PAYS_ROBOTS = ["CN", "SG"]
 # Sites affichés, dans l'ordre ; d'autres adresses peuvent être rattachées à un site.
-SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi", "juge", "qcm", "secu", "iau", "mlaic", "prov", "guide"]
+SITES = ["pistol", "prep", "sq", "rifle", "edt", "tar", "actu", "thot", "club", "handi", "juge", "qcm", "secu", "iau", "mlaic", "prov", "tsa", "guide"]
 ALIAS = {"handy": "handi"}
 # Sites historiques (montirsportif.fr, montirsportif.com, entrainement.montirsportif.fr), mesurés dans
 # leurs propres propriétés Google Analytics. La propriété est retrouvée d'elle-même à partir de
@@ -51,7 +53,9 @@ if manque:
 cred = Credentials.from_authorized_user_info(info, scopes=["https://www.googleapis.com/auth/analytics.readonly"])
 s = AuthorizedSession(cred)
 
-FILTRE = {"notExpression": {"filter": {"fieldName": "city", "inListFilter": {"values": VILLES_ROBOTS}}}}
+FILTRE = {"notExpression": {"orGroup": {"expressions": [
+    {"filter": {"fieldName": "city", "inListFilter": {"values": VILLES_ROBOTS}}},
+    {"filter": {"fieldName": "countryId", "inListFilter": {"values": PAYS_ROBOTS}}}]}}}
 aujourdhui = datetime.date.today()
 # 12 derniers mois complets : du 1er du mois il y a 12 mois à la fin du mois dernier.
 fin_mois = aujourdhui.replace(day=1) - datetime.timedelta(days=1)

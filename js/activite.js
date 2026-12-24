@@ -47,6 +47,7 @@
     iau: ['Arbalète', 'Crossbow', 'Armbrust', 'Ballesta', 'Balestra', 'Besta'],
     mlaic: ['Armes anciennes', 'Muzzle-loading', 'Vorderlader', 'Avancarga', 'Avancarica', 'Antecarga'],
     prov: ['Prov', 'Prov', 'Prov', 'Prov', 'Prov', 'Prov'],
+    tsa: ['Club TSA', 'Club TSA', 'Club TSA', 'Club TSA', 'Club TSA', 'Club TSA'],
     guide: ['Guide', 'Guide', 'Wegweiser', 'Guía', 'Guida', 'Guia']
   };
   var NOMS_FIXES = { mtsfr: 'MonTirSportif.fr', mtscom: 'MonTirSportif.com', mtsentr: 'Entrainement.MonTirSportif.fr' };
