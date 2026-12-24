@@ -366,8 +366,15 @@ def detail():
         return [{"s": k[0], "u": f"https://{k[0]}.montirsportif.com/{k[1]}", "t": noms_fr[k], "visiteurs": x[0], "vues": x[1]}
                 for k, x in sorted(d.items(), key=lambda kv: (-kv[1][0], -kv[1][1])) if x[0] >= MINI][:n]
 
+    def titre_ancien(chemin, t):
+        """Titre d'une page historique sans le nom du site ; à défaut, le dernier mot de l'adresse."""
+        t = re.sub(r"^mon ?tir ?sportif\s*[-–|:]\s*|\s+[-–|]\s+mon ?tir ?sportif.*$", "", t.strip(), flags=re.I).strip()
+        if not t or re.fullmatch(r"mon ?tir ?sportif.*", t, re.I):
+            t = chemin.strip("/").split("/")[-1].replace("cest-", "c’est-").replace("daffichage", "d’affichage").replace("-", " ")
+        return (t[:1].upper() + t[1:])[:120]
+
     adresses = {h["site"]: h["adresse"].rstrip("/") for h in HISTORIQUES}
-    res = {"maj": aujourdhui.isoformat(), "mini": MINI, "fuseaux": sorted(fuseaux), "mois_en_cours": encours, "debuts": debuts, "periodes": {}}
+    res = {"maj": aujourdhui.isoformat(), "mini": MINI, "fuseaux": sorted(fuseaux), "mois_en_cours": encours, "debuts": debuts, "nb_pages": len(noms_fr), "periodes": {}}
     for q, x in per.items():
         gros = {c: n for c, n in x["pays"].items() if n >= MINI and re.fullmatch("[A-Z]{2}", c)}
         tete = sorted(gros.items(), key=lambda kv: -kv[1])[:8]
@@ -379,8 +386,7 @@ def detail():
             "heures": x["heures"],
             "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}),
             "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}),
-            "anciennes": [{"s": k[0], "u": adresses[k[0]] + k[1], "t": re.split(r"\s+[-–|•]\s+(?=[^-–|•]*tir ?sportif)", v[2], flags=re.I)[0].strip()[:120],
-                           "visiteurs": v[0], "vues": v[1]}
+            "anciennes": [{"s": k[0], "u": adresses[k[0]] + k[1], "t": titre_ancien(k[1], v[2]), "visiteurs": v[0], "vues": v[1]}
                           for k, v in sorted(anciennes[q].items(), key=lambda kv: -kv[1][0]) if v[0] >= MINI][:10],
         }
     hausse = [(k, n, quinz["p"].get(k, 0)) for k, n in quinz["c"].items()
