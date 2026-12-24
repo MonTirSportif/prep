@@ -243,7 +243,15 @@
   cv.addEventListener('pointerleave', function () { HOVER = null; });
   /* ---------- mode démo ---------- */
   var cap = box.querySelector('.sv-cap'), dbtn = box.querySelector('[data-a=demo]');
-  var USER = false, LOOPT = 0;
+  /* ---------- barre de progression des animations (charte ergonomique du guide) : n étapes ; renvoie regler(étape, avancement de 0 à 1) ---------- */
+  function barre(el, n, nom, dire) {
+    if (!document.getElementById('mts-pg-css')) { var st = document.createElement('style'); st.id = 'mts-pg-css'; st.textContent = '.mts-pg{position:relative;box-sizing:border-box;width:100%;height:12px;border:1px solid #7b8794;border-radius:99px;overflow:hidden;background:rgba(123,135,148,.18)}.mts-pg i{display:block;height:100%;width:0;background:var(--acc,#12938a)}.mts-pg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 1px),#7b8794 0) 0 0/calc(100%/var(--n)) 100%}@media print{.mts-pg{display:none}}'; document.head.appendChild(st); }
+    el.classList.add('mts-pg'); el.setAttribute('role', 'progressbar'); el.setAttribute('aria-label', nom); el.setAttribute('aria-valuemin', 0); el.innerHTML = '<i></i>'; var vu = -1;
+    function regler(k, f) { el.firstChild.style.width = (100 * Math.min(1, (k + f) / n)).toFixed(2) + '%'; if (k !== vu) { vu = k; el.setAttribute('aria-valuenow', k + 1); el.setAttribute('aria-valuetext', dire(k + 1, n)); } }
+    regler.etapes = function (m) { n = m; vu = -1; el.style.setProperty('--n', n); el.setAttribute('aria-valuemax', n); }; regler.etapes(n); return regler;
+  }
+  var gel = document.createElement('div'); gel.className = 'sv-pg'; gel.style.cssText = 'order:0;max-width:640px;margin:0 auto;visibility:hidden'; cap.insertAdjacentElement('afterend', gel);
+  var USER = false, LOOPT = 0, G = null;
   function capFit() {                                 /* hauteur fixe = la plus longue légende : l'image en dessous ne bouge plus */
     var w = cap.clientWidth; if (!w) return;
     var m = cap.cloneNode(false); m.removeAttribute('aria-live'); m.setAttribute('aria-hidden', 'true');
@@ -279,13 +287,14 @@
     try { localStorage.setItem('mts-simu-voix', VOICE ? '1' : '0'); } catch (e) {}
     if (!VOICE) { if (SS) SS.cancel(); if (DEMO) DEMO.talk = false; } else if (DEMO) say(cap.textContent);
   });
-  function demoStop(msg) { if (SS) SS.cancel(); if (!DEMO) return; DEMO = null; box.querySelectorAll('.sv-hl').forEach(function (e) { e.classList.remove('sv-hl'); }); dbtn.textContent = T.demo; cap.textContent = msg ? T.dcap[STEPS[STEPS.length - 1][0]] : ''; FADE = performance.now(); requestAnimationFrame(blink); }
+  function demoStop(msg) { if (SS) SS.cancel(); if (!DEMO) return; DEMO = null; if (msg) G(STEPS.length - 1, 1); else gel.style.visibility = 'hidden'; box.querySelectorAll('.sv-hl').forEach(function (e) { e.classList.remove('sv-hl'); }); dbtn.textContent = T.demo; cap.textContent = msg ? T.dcap[STEPS[STEPS.length - 1][0]] : ''; FADE = performance.now(); requestAnimationFrame(blink); }
   function demoRun(now) {
     if (!DEMO) return;
     var st = STEPS[DEMO.i], t = (now - DEMO.t0) / 1000, k = Math.min(1, t / 1.4), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
     if (DEMO.k !== DEMO.i) { DEMO.k = DEMO.i; DEMO.from = { ax: A.x, ay: A.y, px: P.x, py: P.y }; cap.textContent = T.dcap[st[0]]; DEMO.ts = now; say(T.dcap[st[0]]); }
     var f = DEMO.from; A.x = f.ax + (st[1] - f.ax) * e; A.y = f.ay + (st[2] - f.ay) * e; P.x = f.px + (st[3] - f.px) * e; P.y = f.py + (st[4] - f.py) * e;
     var hl = st[6] || []; DEMO.hl = hl; DEMO.w = k < 1 && st[5] ? st[5] : hl.indexOf('a') >= 0 ? 'a' : hl.indexOf('p') >= 0 ? 'p' : null; draw();
+    G(DEMO.i, Math.min(1, t / (2.6 + T.dcap[st[0]].length / (VOICE ? 14 : 22))));
     if (t > 2.6 + T.dcap[st[0]].length / 22 && (!DEMO.talk || now - DEMO.ts > 25000)) {   /* on attend aussi la fin de la voix */         /* temps de lecture selon la longueur du texte */
        DEMO.i++; DEMO.t0 = now; if (DEMO.i >= STEPS.length) { DEMO.i = STEPS.length - 1; demoStop(true); clearTimeout(LOOPT); LOOPT = setTimeout(function () { if (!USER && !DEMO && !GRAB) demoStart(); }, 5000); return; }   /* en boucle tant que l'usager n'intervient pas */ }
     requestAnimationFrame(demoRun);
@@ -295,7 +304,7 @@
     USER = false; demoStart();
   });
   cv.addEventListener('pointerdown', function () { USER = true; clearTimeout(LOOPT); if (DEMO) demoStop(false); }, true);
-  function demoStart() { if (DEMO) return; setDisc('p'); if (SR !== D.sr) setSR(D.sr); GRAB = null; DEMO = { i: 0, k: -1, t0: performance.now(), w: null }; dbtn.textContent = T.demostop; requestAnimationFrame(demoRun); }
+  function demoStart() { if (DEMO) return; G = G || barre(gel, STEPS.length, T.demo, function (k, n) { return k + ' / ' + n; }); gel.style.visibility = 'visible'; setDisc('p'); if (SR !== D.sr) setSR(D.sr); GRAB = null; DEMO = { i: 0, k: -1, t0: performance.now(), w: null }; dbtn.textContent = T.demostop; requestAnimationFrame(demoRun); }
   var DEMO_AUTO = false;                              /* démo lancée d'office quand l'application apparaît à l'écran */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !DEMO_AUTO) { DEMO_AUTO = true; io.disconnect(); demoStart(); } }, { threshold: 0.35 });
