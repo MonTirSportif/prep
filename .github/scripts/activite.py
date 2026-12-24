@@ -190,6 +190,7 @@ def proprietes_par_mesure():
             return trouve
 
 
+PROPS_HIST = []  # propriétés historiques lues avec succès : (site, propriété, noms d'hôte)
 mesures = None
 for h in HISTORIQUES:
     prop = os.environ.get(h["env"], "").strip()
@@ -214,6 +215,7 @@ for h in HISTORIQUES:
     try:
         sites.append(finir(h["site"], h["adresse"], releve(prop, site_de).get(h["site"]), "historique"))
         print(f"{h['adresse']} : propriété {prop}.")
+        PROPS_HIST.append((h["site"], prop, noms))
     except Exception as e:
         print(f"{h['adresse']} : lecture de la propriété {prop} impossible ({e}).")
 
@@ -260,3 +262,139 @@ try:
     print("QCM :", {j: sum(v["reussi"] + v["echec"] for v in p.values()) for j, p in qcm["periodes"].items()}, "essais.")
 except Exception as e:  # noqa: BLE001
     print("QCM : statistiques non lues (" + type(e).__name__ + ")")
+
+
+# ---------- Détail pour la page guide.montirsportif.com/activite.html : data/activite-detail.json ----------
+# Pages et outils les plus lus, provenance, pays, appareils, jours et heures, mois en cours, début de mesure.
+# Chiffres regroupés seulement : une page, un pays n'apparaissent qu'à partir de MINI visiteurs.
+# Une erreur ici n'empêche jamais l'écriture de data/activite.json (déjà faite plus haut).
+MINI = 5
+URL_PAGES = "https://guide.montirsportif.com/data/pages-fr.json"
+RE_OUTIL = re.compile(r"/(timer|minuterie|chrono|carnet|feuille-de-ma|test-reactivite|simulateur-|reglage-clics|sequence|lecteur-scatt"
+                      r"|analyser-seance|mon-plan-de-saison|plan-de-saison|ma-progression|annonce\.html|gripdoctor|ras-le-cut|mes-scores"
+                      r"|reglages\.html|controle-avant-match|commandements|qcm-fftir\.html|quiz-|platine-detente|fiche-)")
+
+
+def detail():
+    import requests
+    from collections import defaultdict
+    noms_fr = {}
+    for p in requests.get(URL_PAGES, timeout=60).json()["pages"]:
+        m = re.match(r"https://([a-z]+)\.montirsportif\.com/([^?#]*)$", p["u"])
+        if m:
+            noms_fr[(m.group(1), m.group(2) or "index.html")] = p["t"]
+    hotes = [f"{k}.montirsportif.com" for k in SITES] + [f"{k}.montirsportif.com" for k in ALIAS]
+    props = [("actuels", None, PROPRIETE, hotes)] + [("historiques", k, prop, list(noms)) for k, prop, noms in PROPS_HIST]
+
+    def lire(prop, hs, plages, dims, mesures_, limite=100000):
+        """Lignes [valeurs des dimensions…, nom de la plage, nombres…]."""
+        r = s.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", timeout=180, json={
+            "dateRanges": plages, "dimensions": [{"name": d} for d in dims], "metrics": [{"name": m} for m in mesures_],
+            "dimensionFilter": {"andGroup": {"expressions": [FILTRE, {"filter": {"fieldName": "hostName", "inListFilter": {"values": hs}}}]}},
+            "limit": limite})
+        r.raise_for_status()
+        j = r.json()
+        fuseaux.add(j.get("metadata", {}).get("timeZone", "?"))
+        for x in j.get("rows", []):
+            v = [d["value"] for d in x.get("dimensionValues", [])]
+            if len(plages) == 1:
+                v.append(plages[0]["name"])
+            yield v, [int(float(m["value"])) for m in x["metricValues"]]
+
+    fuseaux = set()
+    P3 = [plage(str(p), f"{p}daysAgo", "yesterday") for p in PERIODES]
+    per = {str(p): {"visiteurs": {}, "sources": defaultdict(int), "pays": defaultdict(int), "appareils": defaultdict(int),
+                    "heures": [[0] * 24 for _ in range(7)]} for p in PERIODES}
+    encours = {"mois": aujourdhui.strftime("%Y-%m"), "jusquau": (aujourdhui - datetime.timedelta(days=1)).isoformat(),
+               "actuels": 0, "historiques": 0}
+    pages = {str(p): defaultdict(lambda: [0, 0]) for p in PERIODES}      # (site, chemin français) -> [visiteurs, vues]
+    anciennes = {str(p): defaultdict(lambda: [0, 0, "", 0]) for p in PERIODES}
+    quinz = {"c": defaultdict(int), "p": defaultdict(int)}
+    debuts = {}
+
+    def page_fr(hote, chemin):
+        k = hote.split(".")[0]
+        k = ALIAS.get(k, k)
+        c = re.sub(r"^(en|de|es|it|pt)/", "", chemin.lstrip("/"))
+        c = c + "index.html" if c == "" or c.endswith("/") else c
+        return (k, c) if (k, c) in noms_fr else None
+
+    for groupe, site, prop, hs in props:
+        for (q,), (u,) in lire(prop, hs, P3, [], ["activeUsers"]):
+            per[q]["visiteurs"][site or "actuels"] = u
+        for (c, q), (n,) in lire(prop, hs, P3, ["sessionDefaultChannelGroup"], ["sessions"]):
+            per[q]["sources"][c] += n
+        for (c, q), (n,) in lire(prop, hs, P3, ["countryId"], ["activeUsers"]):
+            per[q]["pays"][c] += n
+        for (c, q), (n,) in lire(prop, hs, P3, ["deviceCategory"], ["activeUsers"]):
+            per[q]["appareils"][c] += n
+        for (j, h, q), (n,) in lire(prop, hs, P3, ["dayOfWeek", "hour"], ["sessions"]):
+            if j.isdigit() and h.isdigit() and int(h) < 24:
+                per[q]["heures"][(int(j) + 6) % 7][int(h)] += n   # lundi = 0
+        if aujourdhui.day > 1:
+            for _, (n,) in lire(prop, hs, [plage("m", aujourdhui.replace(day=1).isoformat(), "yesterday")], [], ["screenPageViews"]):
+                encours[groupe] += n
+        if groupe == "actuels":
+            for (h, c, q), (u, v) in lire(prop, hs, P3, ["hostName", "pagePath"], ["activeUsers", "screenPageViews"], 250000):
+                k = page_fr(h, c)
+                if k:
+                    pages[q][k][0] += u
+                    pages[q][k][1] += v
+            for (h, c, q), (u,) in lire(prop, hs, [plage("c", "14daysAgo", "yesterday"), plage("p", "28daysAgo", "15daysAgo")],
+                                        ["hostName", "pagePath"], ["activeUsers"], 250000):
+                k = page_fr(h, c)
+                if k:
+                    quinz[q][k] += u
+            for (h, j, q), (v,) in lire(prop, hs, [plage("d", "365daysAgo", "yesterday")], ["hostName", "date"], ["screenPageViews"]):
+                k = ALIAS.get(h.split(".")[0], h.split(".")[0])
+                j = f"{j[:4]}-{j[4:6]}-{j[6:]}"
+                if v and (k not in debuts or j < debuts[k]):
+                    debuts[k] = j
+        else:
+            for (c, t, q), (u, v) in lire(prop, hs, P3, ["pagePath", "pageTitle"], ["activeUsers", "screenPageViews"], 250000):
+                if c in ("", "/") or not re.fullmatch(r"/[\w\-/.%]*", c) or re.search(r"wp-|/feed|/page/|/category/|/tag/", c):
+                    continue
+                if not t or t == "(not set)" or re.search(r"404|non trouv|introuvable|not found", t, re.I):
+                    continue
+                x = anciennes[q][(site, c)]
+                x[0] += u
+                x[1] += v
+                if v > x[3]:
+                    x[2], x[3] = t, v
+
+    def liste(d, n=10):
+        return [{"s": k[0], "u": f"https://{k[0]}.montirsportif.com/{k[1]}", "t": noms_fr[k], "visiteurs": x[0], "vues": x[1]}
+                for k, x in sorted(d.items(), key=lambda kv: (-kv[1][0], -kv[1][1])) if x[0] >= MINI][:n]
+
+    adresses = {h["site"]: h["adresse"].rstrip("/") for h in HISTORIQUES}
+    res = {"maj": aujourdhui.isoformat(), "mini": MINI, "fuseaux": sorted(fuseaux), "mois_en_cours": encours, "debuts": debuts, "periodes": {}}
+    for q, x in per.items():
+        gros = {c: n for c, n in x["pays"].items() if n >= MINI and re.fullmatch("[A-Z]{2}", c)}
+        tete = sorted(gros.items(), key=lambda kv: -kv[1])[:8]
+        res["periodes"][q] = {
+            "visiteurs": x["visiteurs"],
+            "sources": dict(sorted(x["sources"].items(), key=lambda kv: -kv[1])),
+            "pays": [[c, n] for c, n in tete], "pays_autres": sum(x["pays"].values()) - sum(n for _, n in tete),
+            "appareils": dict(sorted(x["appareils"].items(), key=lambda kv: -kv[1])),
+            "heures": x["heures"],
+            "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}),
+            "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}),
+            "anciennes": [{"s": k[0], "u": adresses[k[0]] + k[1], "t": re.split(r"\s+[-–|•]\s+(?=[^-–|•]*tir ?sportif)", v[2], flags=re.I)[0].strip()[:120],
+                           "visiteurs": v[0], "vues": v[1]}
+                          for k, v in sorted(anciennes[q].items(), key=lambda kv: -kv[1][0]) if v[0] >= MINI][:10],
+        }
+    hausse = [(k, n, quinz["p"].get(k, 0)) for k, n in quinz["c"].items()
+              if k[1] != "index.html" and quinz["p"].get(k, 0) >= MINI and n > quinz["p"][k]]
+    hausse.sort(key=lambda x: -(x[1] - x[2]))
+    res["hausse"] = [{"s": k[0], "u": f"https://{k[0]}.montirsportif.com/{k[1]}", "t": noms_fr[k], "visiteurs": n, "avant": a}
+                     for k, n, a in hausse[:5]]
+    with open("data/activite-detail.json", "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"Détail : {len(res['periodes']['120']['pages'])} pages, {len(res['periodes']['120']['outils'])} outils, "
+          f"{len(res['hausse'])} pages en hausse, fuseaux {res['fuseaux']}.")
+
+
+try:
+    detail()
+except Exception as e:  # noqa: BLE001
+    print(f"::warning::Détail de l'activité non mis à jour ({type(e).__name__} : {str(e)[:200]})")
