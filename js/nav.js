@@ -57,7 +57,7 @@ function MTS_L(fr, en) { return window.MTS_IT ? (window.MTS_ITD ? window.MTS_ITD
     'preparation-mentale-performance.html': ['Préparation mentale et performance', 'preparation-mentale.html'],
     'perf-preparateur.html': ["Le préparateur mental et ses publics", 'preparation-mentale-performance.html'],
     'perf-motivation-stress.html': ["Motivation, stress et confiance", 'preparation-mentale-performance.html'],
-    'perf-diagnostic.html': ["Diagnostic, carnet de tir et anticipation", 'preparation-mentale-performance.html'],
+    'perf-diagnostic.html': ["Diagnostic, carnet d’entraînement et anticipation", 'preparation-mentale-performance.html'],
     'perf-entourage.html': ["Entourage, jeunes et témoignages", 'preparation-mentale-performance.html'],
     'preparation-materielle.html': ['Préparation matérielle', 'index.html'],
     'materiel-arme.html': ["L'arme et ses réglages", 'preparation-materielle.html'],
