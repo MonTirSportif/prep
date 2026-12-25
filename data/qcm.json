@@ -1,220 +1,220 @@
 {
- "maj": "2026-12-24",
+ "maj": "2026-12-25",
  "periodes": {
   "30": {
    "fftir": {
     "questions": {
      "3": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "7": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "8": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "10": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "16": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
+     "5": {
+      "juste": 18,
+      "faux": 2,
+      "vide": 0
+     },
      "11": {
-      "juste": 5,
-      "faux": 1,
-      "vide": 0
-     },
-     "14": {
-      "juste": 1,
-      "faux": 5,
-      "vide": 0
-     },
-     "17": {
-      "juste": 5,
-      "faux": 1,
+      "juste": 18,
+      "faux": 2,
       "vide": 0
      },
      "19": {
-      "juste": 5,
-      "faux": 1,
-      "vide": 0
-     },
-     "4": {
-      "juste": 2,
-      "faux": 4,
-      "vide": 0
-     },
-     "5": {
-      "juste": 4,
+      "juste": 18,
       "faux": 2,
       "vide": 0
      },
      "9": {
-      "juste": 4,
-      "faux": 2,
+      "juste": 17,
+      "faux": 3,
       "vide": 0
      },
-     "12": {
-      "juste": 4,
-      "faux": 1,
-      "vide": 1
-     },
-     "15": {
-      "juste": 2,
+     "17": {
+      "juste": 16,
       "faux": 4,
       "vide": 0
      },
-     "20": {
-      "juste": 4,
-      "faux": 2,
-      "vide": 0
-     },
-     "1": {
-      "juste": 3,
-      "faux": 3,
-      "vide": 0
-     },
      "2": {
-      "juste": 3,
-      "faux": 3,
+      "juste": 15,
+      "faux": 5,
       "vide": 0
      },
-     "6": {
-      "juste": 3,
-      "faux": 3,
+     "14": {
+      "juste": 5,
+      "faux": 15,
       "vide": 0
      },
-     "13": {
-      "juste": 3,
-      "faux": 3,
+     "15": {
+      "juste": 5,
+      "faux": 15,
       "vide": 0
      },
      "18": {
-      "juste": 3,
-      "faux": 3,
+      "juste": 13,
+      "faux": 7,
       "vide": 0
+     },
+     "1": {
+      "juste": 12,
+      "faux": 8,
+      "vide": 0
+     },
+     "4": {
+      "juste": 12,
+      "faux": 8,
+      "vide": 0
+     },
+     "6": {
+      "juste": 12,
+      "faux": 8,
+      "vide": 0
+     },
+     "13": {
+      "juste": 11,
+      "faux": 9,
+      "vide": 0
+     },
+     "20": {
+      "juste": 11,
+      "faux": 9,
+      "vide": 0
+     },
+     "12": {
+      "juste": 10,
+      "faux": 9,
+      "vide": 1
      }
     },
-    "reussi": 0,
-    "echec": 3
+    "reussi": 2,
+    "echec": 6
    }
   },
   "365": {
    "fftir": {
     "questions": {
      "3": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "7": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "8": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "10": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
      "16": {
-      "juste": 6,
+      "juste": 20,
       "faux": 0,
       "vide": 0
      },
+     "5": {
+      "juste": 18,
+      "faux": 2,
+      "vide": 0
+     },
      "11": {
-      "juste": 5,
-      "faux": 1,
-      "vide": 0
-     },
-     "14": {
-      "juste": 1,
-      "faux": 5,
-      "vide": 0
-     },
-     "17": {
-      "juste": 5,
-      "faux": 1,
+      "juste": 18,
+      "faux": 2,
       "vide": 0
      },
      "19": {
-      "juste": 5,
-      "faux": 1,
-      "vide": 0
-     },
-     "4": {
-      "juste": 2,
-      "faux": 4,
-      "vide": 0
-     },
-     "5": {
-      "juste": 4,
+      "juste": 18,
       "faux": 2,
       "vide": 0
      },
      "9": {
-      "juste": 4,
-      "faux": 2,
+      "juste": 17,
+      "faux": 3,
       "vide": 0
      },
-     "12": {
-      "juste": 4,
-      "faux": 1,
-      "vide": 1
-     },
-     "15": {
-      "juste": 2,
+     "17": {
+      "juste": 16,
       "faux": 4,
       "vide": 0
      },
-     "20": {
-      "juste": 4,
-      "faux": 2,
-      "vide": 0
-     },
-     "1": {
-      "juste": 3,
-      "faux": 3,
-      "vide": 0
-     },
      "2": {
-      "juste": 3,
-      "faux": 3,
+      "juste": 15,
+      "faux": 5,
       "vide": 0
      },
-     "6": {
-      "juste": 3,
-      "faux": 3,
+     "14": {
+      "juste": 5,
+      "faux": 15,
       "vide": 0
      },
-     "13": {
-      "juste": 3,
-      "faux": 3,
+     "15": {
+      "juste": 5,
+      "faux": 15,
       "vide": 0
      },
      "18": {
-      "juste": 3,
-      "faux": 3,
+      "juste": 13,
+      "faux": 7,
       "vide": 0
+     },
+     "1": {
+      "juste": 12,
+      "faux": 8,
+      "vide": 0
+     },
+     "4": {
+      "juste": 12,
+      "faux": 8,
+      "vide": 0
+     },
+     "6": {
+      "juste": 12,
+      "faux": 8,
+      "vide": 0
+     },
+     "13": {
+      "juste": 11,
+      "faux": 9,
+      "vide": 0
+     },
+     "20": {
+      "juste": 11,
+      "faux": 9,
+      "vide": 0
+     },
+     "12": {
+      "juste": 10,
+      "faux": 9,
+      "vide": 1
      }
     },
-    "reussi": 0,
-    "echec": 3
+    "reussi": 2,
+    "echec": 6
    }
   }
  }
