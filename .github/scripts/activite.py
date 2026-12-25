@@ -372,10 +372,16 @@ def detail():
 
     def titre_ancien(chemin, t):
         """Titre d'une page historique sans le nom du site ; à défaut, le dernier mot de l'adresse."""
-        t = re.sub(r"^mon ?tir ?sportif\s*[-–|:]\s*|\s+[-–|]\s+mon ?tir ?sportif.*$", "", t.strip(), flags=re.I).strip()
-        if not t or re.fullmatch(r"mon ?tir ?sportif.*", t, re.I):
+        t = re.sub(r"^(?:mon ?tir ?sportif|mts entra[iî]nement)\s*[-–|:]\s*|\s+[-–|]\s+mon ?tir ?sportif.*$", "", t.strip(), flags=re.I).strip()
+        if not t or re.fullmatch(r"mon ?tir ?sportif.*|mts entra[iî]nement", t, re.I):
             t = chemin.strip("/").split("/")[-1].replace("cest-", "c’est-").replace("daffichage", "d’affichage").replace("-", " ")
         return (t[:1].upper() + t[1:])[:120]
+
+    def liste_ancienne(d, n=10, site=None):
+        """Pages historiques les plus lues : tous les sites réunis, ou un seul (sans sa page /accueil)."""
+        return [{"s": k[0], "u": adresses[k[0]] + k[1], "t": titre_ancien(k[1], v[2]), "visiteurs": v[0], "vues": v[1]}
+                for k, v in sorted(d.items(), key=lambda kv: (-kv[1][0], -kv[1][1]))
+                if v[0] >= MINI and (site is None or (k[0] == site and k[1].strip("/") != "accueil"))][:n]
 
     adresses = {h["site"]: h["adresse"].rstrip("/") for h in HISTORIQUES}
     res = {"maj": aujourdhui.isoformat(), "mini": MINI, "fuseaux": sorted(fuseaux), "mois_en_cours": encours, "debuts": debuts, "nb_pages": len(noms_fr), "periodes": {}}
@@ -390,8 +396,8 @@ def detail():
             "heures": x["heures"],
             "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}),
             "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}),
-            "anciennes": [{"s": k[0], "u": adresses[k[0]] + k[1], "t": titre_ancien(k[1], v[2]), "visiteurs": v[0], "vues": v[1]}
-                          for k, v in sorted(anciennes[q].items(), key=lambda kv: -kv[1][0]) if v[0] >= MINI][:10],
+            "anciennes": liste_ancienne(anciennes[q]),
+            "entrainement": liste_ancienne(anciennes[q], 20, "mtsentr"),   # ce site seul : aide à choisir les pages à migrer
         }
     hausse = [(k, n, quinz["p"].get(k, 0)) for k, n in quinz["c"].items()
               if k[1] != "index.html" and quinz["p"].get(k, 0) >= MINI and n > quinz["p"][k]]
