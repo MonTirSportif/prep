@@ -397,6 +397,8 @@ def detail():
             "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}),
             "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}),
             "anciennes": liste_ancienne(anciennes[q]),
+            # Tableau « Les 30 pages les plus lues des anciens sites » : les trois sites réunis, sans les pages /accueil.
+            "historiques": liste_ancienne({k: v for k, v in anciennes[q].items() if k[1].strip("/") != "accueil"}, 30),
             "entrainement": liste_ancienne(anciennes[q], 20, "mtsentr"),   # ce site seul : aide à choisir les pages à migrer
         }
     hausse = [(k, n, quinz["p"].get(k, 0)) for k, n in quinz["c"].items()
