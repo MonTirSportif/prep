@@ -23,10 +23,10 @@
   /* le pistolet de côté, canon vers la droite ; d : enfoncement de la queue de détente (0 repos, 1 point dur, 2 coup parti) */
   function pistolet(d) {
     return '<path d="M40 104H226V116H112L104 124H86L74 176H42L52 124L40 116Z" fill="' + A + '" fill-opacity=".25" stroke="' + C + '" stroke-width="2.5"/><path d="M92 124q2 24 24 22q10 -4 8 -22" fill="none" stroke="' + C + '" stroke-width="2.5"/>' +
-      '<path d="M108 122q5 9 0 18" fill="none" stroke="' + R + '" stroke-width="5" stroke-linecap="round" transform="rotate(' + 11 * d + ' 108 122)"/><path d="M214 104V92H222V104ZM42 104V90H52V104Z" fill="' + C + '"/>';
+      '<path d="M109 122q-9 9 1 18" fill="none" stroke="' + R + '" stroke-width="5" stroke-linecap="round" transform="rotate(' + 11 * d + ' 108 122)"/><path d="M214 104V92H222V104ZM42 104V90H52V104Z" fill="' + C + '"/>';
   }
   /* le même, canon à la verticale : la queue de détente est au point x, y */
-  function debout(x, y, d) { return '<g transform="translate(' + x + ' ' + y + ') rotate(-90) scale(.72) translate(-110 -131)">' + pistolet(d || 0) + '</g>'; }
+  function debout(x, y, d) { return '<g transform="translate(' + x + ' ' + y + ') rotate(-90) scale(.72) translate(-106 -131)">' + pistolet(d || 0) + '</g>'; }
   /* le peson : lame accrochée en x, y ; g : masse gravée ; n : disques ajoutés ; ec : écart des disques avant la pose */
   function peson(x, y, g, n, ec) {
     var b = y + 98, s = '<path d="M' + x + ' ' + y + 'V' + (b - 30) + '" stroke="' + C + '" stroke-width="3"/><path d="M' + (x - 9) + ' ' + (y - 1) + 'h18" stroke="' + C + '" stroke-width="5" stroke-linecap="round"/>', i;
@@ -65,7 +65,7 @@
       var a = doux((u - 1) * 2); return '<g transform="translate(0 6)">' + pistolet(0) + '<path d="M58 104H112V97H58Z" fill="' + A + '" stroke="' + C + '" stroke-width="2" transform="rotate(' + (-52 * Math.sin(a * Math.PI)) + ' 58 104)"/></g>' + op((u - 1.4) * 4, T(196, 160, 'armé, sans plomb', MID + GR)) + ok(196, 192, (u - 1.6) * 5);
     },
     function (u) { /* soulever */
-      if (u < 1) return pesee(.3 * doux(u * 1.7 - .2)) + '<circle cx="258" cy="96" r="62" fill="none" stroke="' + C + '" stroke-width="2"/><path d="M' + (X + 14) + ' 112L198 104" stroke="' + C + '" stroke-dasharray="4 4"/><path d="M214 74q38 -12 76 0" fill="none" stroke="' + R + '" stroke-width="13" stroke-linecap="round"/>' + op((u - .35) * 4, fl(252, 24, 60, V)) + T(258, 106, 'au milieu', MID + GR) + T(258, 126, 'de la détente', MID);
+      if (u < 1) return pesee(.3 * doux(u * 1.7 - .2)) + '<circle cx="258" cy="96" r="62" fill="none" stroke="' + C + '" stroke-width="2"/><path d="M' + (X + 14) + ' 112L198 104" stroke="' + C + '" stroke-dasharray="4 4"/><path d="M214 68q38 18 76 0" fill="none" stroke="' + R + '" stroke-width="13" stroke-linecap="round"/>' + op((u - .35) * 4, fl(252, 24, 60, V)) + T(258, 106, 'au milieu', MID + GR) + T(258, 126, 'de la détente', MID);
       if (u < 2) return pesee(.3 + .7 * doux((u - 1) * 1.3)) + op((u - 1.05) * 4, fl(188, 150, 70, V)) + op((u - 1.3) * 4, T(212, 104, 'lentement,', GR) + T(212, 124, 'tout droit')) + op((u - 1.7) * 5, '<path d="M112 ' + (S - 1) + 'V' + (S - 23) + '" stroke="' + V + '" stroke-width="4"/>') + ok(228, 170, (u - 1.75) * 5);
       if (u < 3) return pesee(1) + '<path d="M' + (X + 2) + ' 100V142" stroke="' + J + '" stroke-width="9" opacity="' + (.25 + .4 * Math.abs(Math.sin(u * 7))) + '"/>' + op((u - 2.1) * 4, T(170, 96, 'La tige passe', '') + T(170, 116, 'à côté de la', '') + T(170, 136, 'poignée.', GR)) + ok(200, 174, (u - 2.6) * 5);
       var m = lim((u - 3) * 2.2); return pesee(m, { part: 1 }) + op((u - 3.1) * 5, '<path d="M180 120l12 -34l12 34l12 -34l12 34l12 -34" fill="none" stroke="' + R + '" stroke-width="4" stroke-linejoin="round"/>' + T(210, 146, 'secousse', MID + GR)) + non(210, 180, (u - 3.4) * 5);
