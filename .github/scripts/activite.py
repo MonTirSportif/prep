@@ -313,6 +313,9 @@ def detail():
     neuf = lambda: {str(p): {"visiteurs": {}, "sources": defaultdict(int), "pays": defaultdict(int), "appareils": defaultdict(int),
                     "heures": [[0] * 24 for _ in range(7)]} for p in PERIODES}
     per, avant = neuf(), neuf()
+    # Provenance, pays et appareils site par site : par_site[période][site][rubrique][valeur]
+    par_site, par_site_av = ({str(p): defaultdict(lambda: defaultdict(lambda: defaultdict(int))) for p in PERIODES} for _ in range(2))
+    RUBRIQUES = [("sources", "sessionDefaultChannelGroup", "sessions"), ("pays", "countryId", "activeUsers"), ("appareils", "deviceCategory", "activeUsers")]
     encours = {"mois": aujourdhui.strftime("%Y-%m"), "jusquau": (aujourdhui - datetime.timedelta(days=1)).isoformat(),
                "actuels": 0, "historiques": 0}
     # (site, chemin français) -> [visiteurs, vues], période en cours puis précédente
@@ -332,12 +335,16 @@ def detail():
         for plages, x in ((P3, per), (PP, avant)):
             for (q,), (u,) in lire(prop, hs, plages, [], ["activeUsers"]):
                 x[q]["visiteurs"][site or "actuels"] = u
-            for (c, q), (n,) in lire(prop, hs, plages, ["sessionDefaultChannelGroup"], ["sessions"]):
-                x[q]["sources"][c] += n
-            for (c, q), (n,) in lire(prop, hs, plages, ["countryId"], ["activeUsers"]):
-                x[q]["pays"][c] += n
-            for (c, q), (n,) in lire(prop, hs, plages, ["deviceCategory"], ["activeUsers"]):
-                x[q]["appareils"][c] += n
+            y = par_site if x is per else par_site_av
+            for rub, dim, mes in RUBRIQUES:
+                for (c, q), (n,) in lire(prop, hs, plages, [dim], [mes]):
+                    x[q][rub][c] += n
+                    if site:                       # site historique : une propriété à lui seul
+                        y[q][site][rub][c] += n
+                if not site:                       # sites actuels : une seule propriété, on sépare par adresse
+                    for (h, c, q), (n,) in lire(prop, hs, plages, ["hostName", dim], [mes]):
+                        k = h.split(".")[0]
+                        y[q][ALIAS.get(k, k)][rub][c] += n
         for (j, h, q), (n,) in lire(prop, hs, P3, ["dayOfWeek", "hour"], ["sessions"]):
             if j.isdigit() and h.isdigit() and int(h) < 24:
                 per[q]["heures"][(int(j) + 6) % 7][int(h)] += n   # lundi = 0
@@ -402,18 +409,28 @@ def detail():
 
     adresses = {h["site"]: h["adresse"].rstrip("/") for h in HISTORIQUES}
     res = {"maj": aujourdhui.isoformat(), "mini": MINI, "fuseaux": sorted(fuseaux), "mois_en_cours": encours, "debuts": debuts, "nb_pages": len(noms_fr), "periodes": {}}
-    for q, x in per.items():
+
+    def origine(x, av):
+        """Provenance, pays (à partir de MINI visiteurs, 8 au plus) et appareils, avec la période précédente."""
         gros = {c: n for c, n in x["pays"].items() if n >= MINI and re.fullmatch("[A-Z]{2}", c)}
         tete = sorted(gros.items(), key=lambda kv: -kv[1])[:8]
-        res["periodes"][q] = {
-            "visiteurs": x["visiteurs"],
+        return {
             "sources": dict(sorted(x["sources"].items(), key=lambda kv: -kv[1])),
             "pays": [[c, n] for c, n in tete], "pays_autres": sum(x["pays"].values()) - sum(n for _, n in tete),
             "appareils": dict(sorted(x["appareils"].items(), key=lambda kv: -kv[1])),
+            "prec": {"sources": dict(av["sources"]), "appareils": dict(av["appareils"]),
+                     "pays": {c: av["pays"].get(c, 0) for c, _ in tete},
+                     "pays_autres": sum(av["pays"].values()) - sum(av["pays"].get(c, 0) for c, _ in tete)},
+        }
+
+    for q, x in per.items():
+        o = origine(x, avant[q])
+        o["prec"]["visiteurs"] = avant[q]["visiteurs"]
+        res["periodes"][q] = {
+            "visiteurs": x["visiteurs"],
+            **o,
             "heures": x["heures"],
-            "prec": {"visiteurs": avant[q]["visiteurs"], "sources": dict(avant[q]["sources"]), "appareils": dict(avant[q]["appareils"]),
-                     "pays": {c: avant[q]["pays"].get(c, 0) for c, _ in tete},
-                     "pays_autres": sum(avant[q]["pays"].values()) - sum(avant[q]["pays"].get(c, 0) for c, _ in tete)},
+            "par_site": {k: origine(z, par_site_av[q][k]) for k, z in par_site[q].items() if sum(z["appareils"].values()) >= MINI},
             "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}, pages_av[q]),
             "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}, pages_av[q]),
             "anciennes": liste_ancienne(anciennes[q], anciennes_av[q]),
