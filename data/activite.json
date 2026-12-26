@@ -37,6 +37,20 @@
     "pt": 20
    },
    "periodes": {
+    "7": {
+     "visiteurs": 116,
+     "vues": 424,
+     "visiteurs_prec": 191,
+     "vues_prec": 803,
+     "langues": {
+      "fr": 362,
+      "en": 34,
+      "de": 1,
+      "es": 1,
+      "it": 25,
+      "pt": 1
+     }
+    },
     "30": {
      "visiteurs": 405,
      "vues": 2309,
@@ -111,6 +125,20 @@
     "pt": 16
    },
    "periodes": {
+    "7": {
+     "visiteurs": 67,
+     "vues": 183,
+     "visiteurs_prec": 144,
+     "vues_prec": 623,
+     "langues": {
+      "fr": 142,
+      "en": 7,
+      "de": 0,
+      "es": 21,
+      "it": 1,
+      "pt": 12
+     }
+    },
     "30": {
      "visiteurs": 248,
      "vues": 1109,
@@ -185,6 +213,20 @@
     "pt": 2
    },
    "periodes": {
+    "7": {
+     "visiteurs": 27,
+     "vues": 45,
+     "visiteurs_prec": 60,
+     "vues_prec": 439,
+     "langues": {
+      "fr": 41,
+      "en": 3,
+      "de": 0,
+      "es": 1,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 94,
      "vues": 902,
@@ -259,6 +301,20 @@
     "pt": 5
    },
    "periodes": {
+    "7": {
+     "visiteurs": 36,
+     "vues": 73,
+     "visiteurs_prec": 78,
+     "vues_prec": 155,
+     "langues": {
+      "fr": 66,
+      "en": 6,
+      "de": 0,
+      "es": 1,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 126,
      "vues": 336,
@@ -333,6 +389,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 22,
+     "vues": 41,
+     "visiteurs_prec": 34,
+     "vues_prec": 52,
+     "langues": {
+      "fr": 41,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 64,
      "vues": 143,
@@ -407,6 +477,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 25,
+     "vues": 56,
+     "visiteurs_prec": 52,
+     "vues_prec": 103,
+     "langues": {
+      "fr": 56,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 106,
      "vues": 258,
@@ -481,6 +565,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 142,
+     "vues": 435,
+     "visiteurs_prec": 712,
+     "vues_prec": 1675,
+     "langues": {
+      "fr": 435,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 834,
      "vues": 2194,
@@ -555,6 +653,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 23,
+     "vues": 35,
+     "visiteurs_prec": 37,
+     "vues_prec": 58,
+     "langues": {
+      "fr": 35,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 84,
      "vues": 160,
@@ -629,6 +741,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 27,
+     "vues": 54,
+     "visiteurs_prec": 43,
+     "vues_prec": 55,
+     "langues": {
+      "fr": 54,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 86,
      "vues": 148,
@@ -703,6 +829,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 17,
+     "vues": 17,
+     "visiteurs_prec": 45,
+     "vues_prec": 85,
+     "langues": {
+      "fr": 17,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 68,
      "vues": 132,
@@ -777,6 +917,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 21,
+     "vues": 58,
+     "visiteurs_prec": 42,
+     "vues_prec": 48,
+     "langues": {
+      "fr": 58,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 63,
      "vues": 106,
@@ -851,6 +1005,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 79,
+     "vues": 219,
+     "visiteurs_prec": 36,
+     "vues_prec": 61,
+     "langues": {
+      "fr": 219,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 114,
      "vues": 280,
@@ -925,6 +1093,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 18,
+     "vues": 21,
+     "visiteurs_prec": 22,
+     "vues_prec": 35,
+     "langues": {
+      "fr": 19,
+      "en": 2,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 39,
      "vues": 56,
@@ -999,6 +1181,20 @@
     "pt": 3
    },
    "periodes": {
+    "7": {
+     "visiteurs": 36,
+     "vues": 253,
+     "visiteurs_prec": 77,
+     "vues_prec": 152,
+     "langues": {
+      "fr": 233,
+      "en": 4,
+      "de": 7,
+      "es": 3,
+      "it": 3,
+      "pt": 3
+     }
+    },
     "30": {
      "visiteurs": 109,
      "vues": 405,
@@ -1073,6 +1269,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 32,
+     "vues": 51,
+     "visiteurs_prec": 22,
+     "vues_prec": 22,
+     "langues": {
+      "fr": 50,
+      "en": 0,
+      "de": 1,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 52,
      "vues": 73,
@@ -1147,6 +1357,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 101,
+     "vues": 785,
+     "visiteurs_prec": 42,
+     "vues_prec": 47,
+     "langues": {
+      "fr": 785,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 141,
      "vues": 832,
@@ -1221,6 +1445,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 10,
+     "vues": 77,
+     "visiteurs_prec": 0,
+     "vues_prec": 0,
+     "langues": {
+      "fr": 77,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 10,
      "vues": 77,
@@ -1295,6 +1533,20 @@
     "pt": 4
    },
    "periodes": {
+    "7": {
+     "visiteurs": 39,
+     "vues": 190,
+     "visiteurs_prec": 125,
+     "vues_prec": 417,
+     "langues": {
+      "fr": 179,
+      "en": 4,
+      "de": 0,
+      "es": 5,
+      "it": 0,
+      "pt": 2
+     }
+    },
     "30": {
      "visiteurs": 160,
      "vues": 609,
@@ -1370,6 +1622,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 365,
+     "vues": 983,
+     "visiteurs_prec": 500,
+     "vues_prec": 1334,
+     "langues": {
+      "fr": 983,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 1872,
      "vues": 5030,
@@ -1445,6 +1711,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 228,
+     "vues": 480,
+     "visiteurs_prec": 277,
+     "vues_prec": 641,
+     "langues": {
+      "fr": 480,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 1011,
      "vues": 2556,
@@ -1520,6 +1800,20 @@
     "pt": 0
    },
    "periodes": {
+    "7": {
+     "visiteurs": 39,
+     "vues": 109,
+     "visiteurs_prec": 52,
+     "vues_prec": 129,
+     "langues": {
+      "fr": 109,
+      "en": 0,
+      "de": 0,
+      "es": 0,
+      "it": 0,
+      "pt": 0
+     }
+    },
     "30": {
      "visiteurs": 198,
      "vues": 534,
