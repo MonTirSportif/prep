@@ -272,7 +272,9 @@ except Exception as e:  # noqa: BLE001
 # Pages et outils les plus lus, provenance, pays, appareils, jours et heures, mois en cours, début de mesure.
 # Chiffres regroupés seulement : une page, un pays n'apparaissent qu'à partir de MINI visiteurs.
 # Une erreur ici n'empêche jamais l'écriture de data/activite.json (déjà faite plus haut).
+# Chaque nombre a sa valeur de la période précédente de même durée (« …_prec ») : la page en tire les variations.
 MINI = 5
+DEPUIS = "2020-01-01"   # recherche de la première visite mesurée de chaque site
 URL_PAGES = "https://guide.montirsportif.com/data/pages-fr.json"
 RE_OUTIL = re.compile(r"/(timer|minuterie|chrono|carnet|feuille-de-ma|test-reactivite|simulateur-|reglage-clics|sequence|lecteur-scatt"
                       r"|analyser-seance|mon-plan-de-saison|plan-de-saison|ma-progression|annonce\.html|gripdoctor|ras-le-cut|mes-scores"
@@ -307,12 +309,15 @@ def detail():
 
     fuseaux = set()
     P3 = [plage(str(p), f"{p}daysAgo", "yesterday") for p in PERIODES]
-    per = {str(p): {"visiteurs": {}, "sources": defaultdict(int), "pays": defaultdict(int), "appareils": defaultdict(int),
+    PP = [plage(str(p), f"{2 * p}daysAgo", f"{p + 1}daysAgo") for p in PERIODES]   # périodes précédentes
+    neuf = lambda: {str(p): {"visiteurs": {}, "sources": defaultdict(int), "pays": defaultdict(int), "appareils": defaultdict(int),
                     "heures": [[0] * 24 for _ in range(7)]} for p in PERIODES}
+    per, avant = neuf(), neuf()
     encours = {"mois": aujourdhui.strftime("%Y-%m"), "jusquau": (aujourdhui - datetime.timedelta(days=1)).isoformat(),
                "actuels": 0, "historiques": 0}
-    pages = {str(p): defaultdict(lambda: [0, 0]) for p in PERIODES}      # (site, chemin français) -> [visiteurs, vues]
-    anciennes = {str(p): defaultdict(lambda: [0, 0, "", 0]) for p in PERIODES}
+    # (site, chemin français) -> [visiteurs, vues], période en cours puis précédente
+    pages, pages_av = ({str(p): defaultdict(lambda: [0, 0]) for p in PERIODES} for _ in range(2))
+    anciennes, anciennes_av = ({str(p): defaultdict(lambda: [0, 0, "", 0]) for p in PERIODES} for _ in range(2))
     quinz = {"c": defaultdict(int), "p": defaultdict(int)}
     debuts = {}
 
@@ -324,14 +329,15 @@ def detail():
         return (k, c) if (k, c) in noms_fr else None
 
     for groupe, site, prop, hs in props:
-        for (q,), (u,) in lire(prop, hs, P3, [], ["activeUsers"]):
-            per[q]["visiteurs"][site or "actuels"] = u
-        for (c, q), (n,) in lire(prop, hs, P3, ["sessionDefaultChannelGroup"], ["sessions"]):
-            per[q]["sources"][c] += n
-        for (c, q), (n,) in lire(prop, hs, P3, ["countryId"], ["activeUsers"]):
-            per[q]["pays"][c] += n
-        for (c, q), (n,) in lire(prop, hs, P3, ["deviceCategory"], ["activeUsers"]):
-            per[q]["appareils"][c] += n
+        for plages, x in ((P3, per), (PP, avant)):
+            for (q,), (u,) in lire(prop, hs, plages, [], ["activeUsers"]):
+                x[q]["visiteurs"][site or "actuels"] = u
+            for (c, q), (n,) in lire(prop, hs, plages, ["sessionDefaultChannelGroup"], ["sessions"]):
+                x[q]["sources"][c] += n
+            for (c, q), (n,) in lire(prop, hs, plages, ["countryId"], ["activeUsers"]):
+                x[q]["pays"][c] += n
+            for (c, q), (n,) in lire(prop, hs, plages, ["deviceCategory"], ["activeUsers"]):
+                x[q]["appareils"][c] += n
         for (j, h, q), (n,) in lire(prop, hs, P3, ["dayOfWeek", "hour"], ["sessions"]):
             if j.isdigit() and h.isdigit() and int(h) < 24:
                 per[q]["heures"][(int(j) + 6) % 7][int(h)] += n   # lundi = 0
@@ -339,35 +345,46 @@ def detail():
             for _, (n,) in lire(prop, hs, [plage("m", aujourdhui.replace(day=1).isoformat(), "yesterday")], [], ["screenPageViews"]):
                 encours[groupe] += n
         if groupe == "actuels":
-            for (h, c, q), (u, v) in lire(prop, hs, P3, ["hostName", "pagePath"], ["activeUsers", "screenPageViews"], 250000):
-                k = page_fr(h, c)
-                if k:
-                    pages[q][k][0] += u
-                    pages[q][k][1] += v
+            for plages, x in ((P3, pages), (PP, pages_av)):
+                for (h, c, q), (u, v) in lire(prop, hs, plages, ["hostName", "pagePath"], ["activeUsers", "screenPageViews"], 250000):
+                    k = page_fr(h, c)
+                    if k:
+                        x[q][k][0] += u
+                        x[q][k][1] += v
             for (h, c, q), (u,) in lire(prop, hs, [plage("c", "14daysAgo", "yesterday"), plage("p", "28daysAgo", "15daysAgo")],
                                         ["hostName", "pagePath"], ["activeUsers"], 250000):
                 k = page_fr(h, c)
                 if k:
                     quinz[q][k] += u
-            for (h, j, q), (v,) in lire(prop, hs, [plage("d", "365daysAgo", "yesterday")], ["hostName", "date"], ["screenPageViews"]):
+            for (h, j, q), (v,) in lire(prop, hs, [plage("d", DEPUIS, "yesterday")], ["hostName", "date"], ["screenPageViews"]):
                 k = ALIAS.get(h.split(".")[0], h.split(".")[0])
                 j = f"{j[:4]}-{j[4:6]}-{j[6:]}"
                 if v and (k not in debuts or j < debuts[k]):
                     debuts[k] = j
         else:
-            for (c, t, q), (u, v) in lire(prop, hs, P3, ["pagePath", "pageTitle"], ["activeUsers", "screenPageViews"], 250000):
-                if c in ("", "/") or not re.fullmatch(r"/[\w\-/.%]*", c) or re.search(r"wp-|/feed|/page/|/category/|/tag/", c):
-                    continue
-                if not t or t == "(not set)" or re.search(r"404|non trouv|introuvable|not found", t, re.I):
-                    continue
-                x = anciennes[q][(site, c)]
-                x[0] += u
-                x[1] += v
-                if v > x[3]:
-                    x[2], x[3] = t, v
+            for plages, sortie_ in ((P3, anciennes), (PP, anciennes_av)):
+                for (c, t, q), (u, v) in lire(prop, hs, plages, ["pagePath", "pageTitle"], ["activeUsers", "screenPageViews"], 250000):
+                    if c in ("", "/") or not re.fullmatch(r"/[\w\-/.%]*", c) or re.search(r"wp-|/feed|/page/|/category/|/tag/", c):
+                        continue
+                    if not t or t == "(not set)" or re.search(r"404|non trouv|introuvable|not found", t, re.I):
+                        continue
+                    x = sortie_[q][(site, c)]
+                    x[0] += u
+                    x[1] += v
+                    if v > x[3]:
+                        x[2], x[3] = t, v
+            for (j, q), (v,) in lire(prop, hs, [plage("d", DEPUIS, "yesterday")], ["date"], ["screenPageViews"]):
+                j = f"{j[:4]}-{j[4:6]}-{j[6:]}"
+                if v and (site not in debuts or j < debuts[site]):
+                    debuts[site] = j
 
-    def liste(d, n=10):
-        return [{"s": k[0], "u": f"https://{k[0]}.montirsportif.com/{k[1]}", "t": noms_fr[k], "visiteurs": x[0], "vues": x[1]}
+    def precedent(av, k):
+        """Chiffres de la même page sur la période précédente ; rien en dessous de MINI visiteurs."""
+        x = av.get(k)
+        return {"visiteurs_prec": x[0], "vues_prec": x[1]} if x and x[0] >= MINI else {}
+
+    def liste(d, av, n=10):
+        return [{"s": k[0], "u": f"https://{k[0]}.montirsportif.com/{k[1]}", "t": noms_fr[k], "visiteurs": x[0], "vues": x[1], **precedent(av, k)}
                 for k, x in sorted(d.items(), key=lambda kv: (-kv[1][0], -kv[1][1])) if x[0] >= MINI][:n]
 
     def titre_ancien(chemin, t):
@@ -377,9 +394,9 @@ def detail():
             t = chemin.strip("/").split("/")[-1].replace("cest-", "c’est-").replace("daffichage", "d’affichage").replace("-", " ")
         return (t[:1].upper() + t[1:])[:120]
 
-    def liste_ancienne(d, n=10, site=None):
+    def liste_ancienne(d, av, n=10, site=None):
         """Pages historiques les plus lues : tous les sites réunis, ou un seul (sans sa page /accueil)."""
-        return [{"s": k[0], "u": adresses[k[0]] + k[1], "t": titre_ancien(k[1], v[2]), "visiteurs": v[0], "vues": v[1]}
+        return [{"s": k[0], "u": adresses[k[0]] + k[1], "t": titre_ancien(k[1], v[2]), "visiteurs": v[0], "vues": v[1], **precedent(av, k)}
                 for k, v in sorted(d.items(), key=lambda kv: (-kv[1][0], -kv[1][1]))
                 if v[0] >= MINI and (site is None or (k[0] == site and k[1].strip("/") != "accueil"))][:n]
 
@@ -394,12 +411,15 @@ def detail():
             "pays": [[c, n] for c, n in tete], "pays_autres": sum(x["pays"].values()) - sum(n for _, n in tete),
             "appareils": dict(sorted(x["appareils"].items(), key=lambda kv: -kv[1])),
             "heures": x["heures"],
-            "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}),
-            "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}),
-            "anciennes": liste_ancienne(anciennes[q]),
+            "prec": {"visiteurs": avant[q]["visiteurs"], "sources": dict(avant[q]["sources"]), "appareils": dict(avant[q]["appareils"]),
+                     "pays": {c: avant[q]["pays"].get(c, 0) for c, _ in tete},
+                     "pays_autres": sum(avant[q]["pays"].values()) - sum(avant[q]["pays"].get(c, 0) for c, _ in tete)},
+            "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}, pages_av[q]),
+            "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}, pages_av[q]),
+            "anciennes": liste_ancienne(anciennes[q], anciennes_av[q]),
             # Tableau « Les 30 pages les plus lues des anciens sites » : les trois sites réunis, sans les pages /accueil.
-            "historiques": liste_ancienne({k: v for k, v in anciennes[q].items() if k[1].strip("/") != "accueil"}, 30),
-            "entrainement": liste_ancienne(anciennes[q], 20, "mtsentr"),   # ce site seul : aide à choisir les pages à migrer
+            "historiques": liste_ancienne({k: v for k, v in anciennes[q].items() if k[1].strip("/") != "accueil"}, anciennes_av[q], 30),
+            "entrainement": liste_ancienne(anciennes[q], anciennes_av[q], 20, "mtsentr"),   # ce site seul : aide à choisir les pages à migrer
         }
     hausse = [(k, n, quinz["p"].get(k, 0)) for k, n in quinz["c"].items()
               if k[1] != "index.html" and quinz["p"].get(k, 0) >= MINI and n > quinz["p"][k]]
