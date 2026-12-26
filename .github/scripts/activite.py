@@ -315,6 +315,7 @@ def detail():
     per, avant = neuf(), neuf()
     # Provenance, pays et appareils site par site : par_site[période][site][rubrique][valeur]
     par_site, par_site_av = ({str(p): defaultdict(lambda: defaultdict(lambda: defaultdict(int))) for p in PERIODES} for _ in range(2))
+    heures_site = {str(p): defaultdict(lambda: [[0] * 24 for _ in range(7)]) for p in PERIODES}   # jours et heures, site par site
     RUBRIQUES = [("sources", "sessionDefaultChannelGroup", "sessions"), ("pays", "countryId", "activeUsers"), ("appareils", "deviceCategory", "activeUsers")]
     encours = {"mois": aujourdhui.strftime("%Y-%m"), "jusquau": (aujourdhui - datetime.timedelta(days=1)).isoformat(),
                "actuels": 0, "historiques": 0}
@@ -348,6 +349,13 @@ def detail():
         for (j, h, q), (n,) in lire(prop, hs, P3, ["dayOfWeek", "hour"], ["sessions"]):
             if j.isdigit() and h.isdigit() and int(h) < 24:
                 per[q]["heures"][(int(j) + 6) % 7][int(h)] += n   # lundi = 0
+                if site:
+                    heures_site[q][site][(int(j) + 6) % 7][int(h)] += n
+        if not site:
+            for (a, j, h, q), (n,) in lire(prop, hs, P3, ["hostName", "dayOfWeek", "hour"], ["sessions"]):
+                if j.isdigit() and h.isdigit() and int(h) < 24:
+                    k = a.split(".")[0]
+                    heures_site[q][ALIAS.get(k, k)][(int(j) + 6) % 7][int(h)] += n
         if aujourdhui.day > 1:
             for _, (n,) in lire(prop, hs, [plage("m", aujourdhui.replace(day=1).isoformat(), "yesterday")], [], ["screenPageViews"]):
                 encours[groupe] += n
@@ -430,7 +438,7 @@ def detail():
             "visiteurs": x["visiteurs"],
             **o,
             "heures": x["heures"],
-            "par_site": {k: origine(z, par_site_av[q][k]) for k, z in par_site[q].items() if sum(z["appareils"].values()) >= MINI},
+            "par_site": {k: {**origine(z, par_site_av[q][k]), "heures": heures_site[q][k]} for k, z in par_site[q].items() if sum(z["appareils"].values()) >= MINI},
             "pages": liste({k: v for k, v in pages[q].items() if k[1] != "index.html"}, pages_av[q]),
             "outils": liste({k: v for k, v in pages[q].items() if RE_OUTIL.search("/" + k[1])}, pages_av[q]),
             "anciennes": liste_ancienne(anciennes[q], anciennes_av[q]),
