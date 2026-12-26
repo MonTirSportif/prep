@@ -2,7 +2,7 @@
 Lancé chaque nuit par .github/workflows/activite.yml. L'accès (lecture seule) vient du
 secret GitHub GA_CREDENTIALS, jamais écrit dans le dépôt.
 
-Pour chaque site : visiteurs et pages vues sur 30, 120 et 365 jours (avec la période précédente
+Pour chaque site : visiteurs et pages vues sur 7, 30, 120 et 365 jours (avec la période précédente
 de même durée), pages vues par langue et les pages vues des
 12 derniers mois complets. Les champs « à plat » (visiteurs, vues, langues…) restent ceux des
 120 jours, pour les pages qui utilisent encore l'ancien affichage."""
@@ -11,7 +11,7 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import AuthorizedSession
 
 PROPRIETE = os.environ.get("GA_PROPERTY", "565356596")
-PERIODES = [30, 120, 365]  # périodes proposées (en jours)
+PERIODES = [7, 30, 120, 365]  # périodes relevées (en jours) ; 4 au plus, limite de Google Analytics par requête
 DEFAUT = 120               # période des champs « à plat »
 # Villes de centres de données : visites surtout faites par des robots, écartées du compte.
 VILLES_ROBOTS = ["Ashburn", "Boardman", "Council Bluffs", "The Dalles", "Moses Lake", "Weihai", "Lanzhou"]
@@ -226,7 +226,7 @@ for h in HISTORIQUES:
 sortie = {
     "maj": aujourdhui.isoformat(),
     "jours": DEFAUT,
-    "periodes": PERIODES,
+    "periodes": [p for p in PERIODES if p != 7],  # liste lue par l'ancien affichage (js/activite.js), qui ne connaît pas les 7 jours
     "mois": [f"{m[:4]}-{m[4:]}" for m in MOIS],
     "sites": sites,
 }
