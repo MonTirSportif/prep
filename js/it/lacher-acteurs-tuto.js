@@ -153,7 +153,7 @@
     scenes: [
       ['Prima la sicurezza', ['Per provare questi gesti, allenati in bianco: scarica l’arma e controlla che la camera sia vuota.', 'La canna è sempre rivolta verso i bersagli.']],
       ['Tre attori', ['Lo scatto è un paradosso: il dito deve muoversi proprio quando cerchi l’immobilità.', 'Tre attori devono andare d’accordo: il dito, la mano e il cervello.']],
-      ['Il dito preme', ['Il dito preme molto lentamente, in asse con la canna.', 'Se preme di traverso, sposta la canna, e con essa l’impatto.']],
+      ['Il dito preme', ['Il dito preme molto lentamente, nell’asse della canna.', 'Se preme di traverso, sposta la canna, e con essa l’impatto.']],
       ['La mano tiene', ['Sono i muscoli dell’avambraccio a piegare le dita. Per lo scatto, devono lavorare solo quelli dell’indice.', 'Se intervengono altri muscoli, la pressione sull’impugnatura cambia, e anche l’impatto.', 'Prova senza arma. Piega l’indice molto velocemente: il medio tende a seguirlo.', 'Ripeti lentamente: il medio resta fermo più facilmente. È una cosa che si allena.']],
       ['Il cervello: una cosa alla volta', ['Il cervello fa bene una sola cosa alla volta. Qui si occupa della mira.', 'Se comincia a sorvegliare il dito, sorveglia meno la mira.', 'Riporta la sua attenzione sulla mira, e lascia che il dito continui.']],
       ['Quando il cervello si allarma', ['L’immagine è bella: il cervello vuole approfittarne e accelera il dito. È lo strappo.', 'L’arma si muove: il cervello si preoccupa e blocca il dito. È il dito di legno.', 'Non reagire né all’immagine né al movimento: la pressione continua a salire.']],
