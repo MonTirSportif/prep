@@ -1,6 +1,6 @@
 /* MonTirSportif – site Préparation du tireur : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-prep-2026-12-28-lacher-anim3';
+var VERSION = 'mts-prep-2026-12-28-lacher-sans-duree';
 var PRECACHE = [
   "./",
   "img/icones.svg",
