@@ -1,0 +1,189 @@
+/* Page « Le lâcher » (technique-lacher.html) : « Le lâcher pas à pas », animation parlée (version it).
+   Conteneur : <div id="lacher-anim"></div>. À charger après https://pistol.montirsportif.com/js/tuto-anime.js (lecteur commun).
+   Une scène = une étape ; une phrase = un moment du dessin. Aides de dessin communes avec js/visee-tuto.js. */
+(function () {
+  'use strict';
+  var box = document.getElementById('lacher-anim'); if (!box || !window.MTS_TUTO) return;
+  var C = 'currentColor', A = 'var(--acc,#e0601f)', R = '#c0271d', V = '#1f7a44', N = '#1b2430', B = '#1f5fb8', P = '#f7f5ee';
+  function lim(x) { return Math.max(0, Math.min(1, x)); }
+  function doux(x) { x = lim(x); return x * x * (3 - 2 * x); }
+  function T(x, y, s, o, c) { var L = s.length * (/bold|700/.test(o || '') ? 8.9 : 8), M = /middle/.test(o || '') ? 2 * Math.min(x - 4, 336 - x) : /end/.test(o || '') ? x - 4 : 336 - x, q = /font-size:([\d.]+)px/.exec(o || ''), z = q ? +q[1] : 15; if (L * z / 15 > M && M > 20) { z = Math.max(9.5, 15 * M / L); o = (o || '').replace(/style="[^"]*"/, '') + ' style="font-size:' + z.toFixed(1) + 'px"'; } return '<text x="' + x + '" y="' + y + '" font-size="15" fill="' + (c || C) + '" ' + (o || '') + '>' + s + '</text>'; }
+  var MID = 'text-anchor="middle" ', GR = 'font-weight="700" ', FIN = 'text-anchor="end" ';
+  function op(a, s) { return a <= 0 ? '' : '<g opacity="' + lim(a).toFixed(2) + '">' + s + '</g>'; }
+  function ok(x, y, a) { return op(a, '<circle cx="' + x + '" cy="' + y + '" r="16" fill="' + V + '"/><path d="M' + (x - 7) + ' ' + y + 'l5 6l9 -11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'); }
+  function non(x, y, a) { return op(a, '<circle cx="' + x + '" cy="' + y + '" r="16" fill="' + R + '"/><path d="M' + (x - 6) + ' ' + (y - 6) + 'l12 12m0 -12l-12 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'); }
+  function flou(id, d) { return '<filter id="la-' + id + '" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="' + d.toFixed(2) + '"/></filter>'; }
+  function et(x, y, w, s, c, a) { w = Math.max(w, s.length * 8.7 + 18); if (x > 230) x = Math.min(x, 334 - w / 2); return op(a, '<rect x="' + (x - w / 2) + '" y="' + (y - 16) + '" width="' + w + '" height="23" rx="11.5" fill="#fff" stroke="' + c + '" stroke-width="1.5"/>' + T(x, y, s, MID + GR, c)); }
+
+  /* Ce que voit le tireur. x, y : décalage de l'arme entière ; gx, gy : décalage du guidon dans le cran ; r : regard (0 sur la cible, 1 sur le guidon) ;
+     f : flou ajouté partout (vue fatiguée) ; cx : centre de l'image ; w : largeur ; plus : dessin ajouté par-dessus. Le haut du guidon est à y = 108 quand la visée est juste. */
+  function vue(o) {
+    var x = o.x || 0, y = o.y || 0, gx = o.gx || 0, gy = o.gy || 0, r = o.r === undefined ? 1 : o.r, w = o.w || 330, cx = o.cx || 170, g = cx - w / 2, h = cx + x, t = 108 + y;
+    return '<defs>' + flou('c', .01 + 3 * r + (o.f || 0)) + flou('m', (o.f || 0) + 1.1 + .9 * (1 - r)) + flou('g', (o.f || 0) + .01 + 2.4 * (1 - r)) + '<clipPath id="la-p"><rect x="' + g + '" y="4" width="' + w + '" height="222" rx="12"/></clipPath></defs>' +
+      '<g clip-path="url(#la-p)"><rect x="' + g + '" y="4" width="' + w + '" height="222" fill="' + P + '"/>' + (o.sous || '') +
+      '<circle cx="' + cx + '" cy="62" r="24" fill="' + N + '" filter="url(#la-c)"/>' +
+      '<path d="M' + (h - 96) + ' ' + t + 'h52v46h88v-46h52v300h-192Z" fill="#39424f" filter="url(#la-m)"/>' +
+      '<rect x="' + (h - 22 + gx) + '" y="' + (t + gy) + '" width="44" height="' + (300 - gy) + '" fill="#0b0f14" filter="url(#la-g)"/>' + (o.plus || '') + '</g>' +
+      '<rect x="' + g + '" y="4" width="' + w + '" height="222" rx="12" fill="none" stroke="' + C + '" stroke-width="2"/>';
+  }
+  /* bougé naturel du bras, petit et continu */
+  function bouge(u, k) { return [k * (Math.sin(u * 7.3) * .6 + Math.sin(u * 12.1 + 1) * .4), k * (Math.sin(u * 8.7 + 2) * .6 + Math.sin(u * 13.7) * .3)]; }
+
+  /* cible 10 m agrandie (zones 5 à 10) ; impacts en mm depuis le centre */
+  function cible(cx, cy, k, pts) {
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + 45.75 * k + '" fill="' + P + '" stroke="' + N + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + 37.75 * k + '" fill="none" stroke="' + N + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + 29.75 * k + '" fill="' + N + '"/>';
+    [21.75, 13.75, 5.75].forEach(function (r) { s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r * k + '" fill="none" stroke="#fff"/>'; });
+    (pts || []).forEach(function (p) { s += op(p[2] === undefined ? 1 : p[2], '<circle cx="' + (cx + p[0] * k) + '" cy="' + (cy + p[1] * k) + '" r="' + Math.max(4, 2.25 * k) + '" fill="' + (p[3] || '#ffd60a') + '" stroke="' + N + '" stroke-width="1.5"/>'); });
+    return s;
+  }
+  function pistolet() {
+    return '<path d="M40 104H226V116H112L104 124H86L74 176H42L52 124L40 116Z" fill="' + A + '" fill-opacity=".25" stroke="' + C + '" stroke-width="2.5"/><path d="M92 124q2 24 24 22q10 -4 8 -22" fill="none" stroke="' + C + '" stroke-width="2.5"/><path d="M109 122q-9 9 1 18" fill="none" stroke="' + R + '" stroke-width="5" stroke-linecap="round"/><path d="M214 104V92H222V104ZM42 104V90H52V104Z" fill="' + C + '"/>';
+  }
+  /* Gros plan sur l'index et la queue de détente. p : pression (0 à 1 ; point dur à .43, départ à .87) ; c : course (0 contact, 1 point dur, 1.12 départ, 1.4 butée).
+     À gauche, vue de dessus ; à droite, vue de côté ; en bas, la pression. Le canon est vers la droite : la détente recule vers la gauche. */
+  function doigt(p, c, nom) {
+    var PEAU = '#efc7a6', e = 11 * Math.pow(lim(p), .6), h = 3 + 11 * lim(p), q = lim(p / .9), f = 104 - 17 * c, a = 12 * c, X = f - e, y = 78, g, k;
+    var corps = 'M' + (X + 21) + ' 20C' + (X + 3) + ' 20 ' + (f - e * .75) + ' ' + (y - h - 24) + ' ' + f + ' ' + (y - h) + 'V' + (y + h) + 'C' + (f - e * .75) + ' ' + (y + h + 16) + ' ' + (X + 4) + ' 112 ' + (X - 2) + ' 120C' + (X - 14) + ' 136 ' + (X - 40) + ' 148 ' + (X - 62) + ' 156L' + (X - 40) + ' 190C' + (X + 8) + ' 172 ' + (X + 40) + ' 150 ' + (X + 43) + ' 116C' + (X + 46) + ' 86 ' + (X + 45) + ' 62 ' + (X + 42) + ' 42C' + (X + 39) + ' 26 ' + (X + 32) + ' 20 ' + (X + 21) + ' 20Z';
+    function fond(x, w) { return '<rect x="' + x + '" y="4" width="' + w + '" height="146" rx="12" fill="' + P + '"/>'; }
+    function cadre(x, w) { return '<rect x="' + x + '" y="4" width="' + w + '" height="146" rx="12" fill="none" stroke="' + C + '" stroke-width="2"/>'; }
+    var defs = '<defs><radialGradient id="la-pr"><stop offset="0" stop-color="#c0271d" stop-opacity="' + (.95 * q).toFixed(2) + '"/><stop offset=".55" stop-color="#e0601f" stop-opacity="' + (.6 * q).toFixed(2) + '"/><stop offset="1" stop-color="#e0601f" stop-opacity="0"/></radialGradient><clipPath id="la-d1"><rect x="4" y="4" width="194" height="146" rx="12"/></clipPath><clipPath id="la-d2"><rect x="206" y="4" width="130" height="146" rx="12"/></clipPath><clipPath id="la-d3"><path d="' + corps + '"/></clipPath></defs>';
+    /* vue de dessus */
+    g = '<g clip-path="url(#la-d1)">' + fond(4, 194) + '<path d="M4 ' + y + 'H198" stroke="' + B + '" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M104 40V52M104 104V116" stroke="' + N + '" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<path d="' + corps + '" fill="' + PEAU + '" stroke="' + N + '" stroke-width="2"/><path d="M' + (X + 32) + ' 23Q' + (X + 45) + ' 34 ' + (X + 44) + ' 58Q' + (X + 36) + ' 56 ' + (X + 35) + ' 42Z" fill="#fff" fill-opacity=".75" stroke="' + N + '" stroke-width="1.2"/><path d="M' + (X + 30) + ' 118q8 -1 12 -5M' + (X + 2) + ' 117q5 3 10 3" fill="none" stroke="' + N + '" stroke-width="1.3"/>' +
+      '<g clip-path="url(#la-d3)"><ellipse cx="' + (f + 2) + '" cy="' + y + '" rx="' + (6 + 24 * q) + '" ry="' + (10 + 30 * q) + '" fill="url(#la-pr)"/></g>' +
+      '<path d="M4 ' + (y - 6) + 'H' + (f - 10) + 'v12H4Z" fill="#6b7683"/><rect x="' + (f - 13) + '" y="' + (y - 15) + '" width="13" height="30" rx="4" fill="' + N + '"/>' +
+      (p > .06 ? '<path d="M' + (X + 88) + ' ' + y + 'H' + (X + 62) + '" stroke="' + R + '" stroke-width="' + (3 + 8 * q) + '"/><path d="M' + (X + 50) + ' ' + y + 'l14 ' + (-6 - 7 * q) + 'v' + (12 + 14 * q) + 'Z" fill="' + R + '"/>' : '') + '</g>' + cadre(4, 194) + T(13, 24, 'dall’alto', 'style="font-size:13px"', N);
+    /* vue de côté : le doigt est vu en bout, la queue de détente pivote en haut */
+    k = 30 - e * .75;
+    g += '<g clip-path="url(#la-d2)">' + fond(206, 130) + '<path d="M228 34V88Q228 124 262 124H292Q318 124 318 92V34" fill="none" stroke="#6b7683" stroke-width="7"/><rect x="206" y="14" width="130" height="22" fill="#6b7683"/>' +
+      '<path d="M262 40Q270 66 266 80Q263 92 270 104" fill="none" stroke="' + N + '" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<g transform="translate(262 34) rotate(' + a.toFixed(2) + ')"><ellipse cx="' + (k - 4) + '" cy="46" rx="20" ry="' + (20 + e * .25) + '" fill="' + PEAU + '" stroke="' + N + '" stroke-width="2"/><path d="M' + (k + 8) + ' 31Q' + (k + 19) + ' 46 ' + (k + 8) + ' 61" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="8" cy="46" rx="' + (3 + 12 * q) + '" ry="' + (6 + 13 * q) + '" fill="url(#la-pr)"/>' +
+      '<path d="M-7 0H5Q10 28 5 46Q3 60 11 72L4 76Q-8 62 -5 46Q-1 28 -7 0Z" fill="' + N + '"/><circle cx="-1" cy="0" r="5" fill="' + P + '" stroke="' + N + '" stroke-width="2"/></g></g>' + cadre(206, 130) + T(328, 142, 'di lato', FIN + 'style="font-size:13px"', N);
+    /* la pression */
+    return defs + g + T(170, 170, nom, MID + GR + 'style="font-size:16px"') + '<rect x="12" y="179" width="316" height="18" rx="9" fill="none" stroke="' + C + '" stroke-width="2"/><rect x="15" y="182" width="' + (310 * lim(p)).toFixed(1) + '" height="12" rx="6" fill="' + R + '"/>' +
+      [[.43, 'secondo tempo'], [.87, 'colpo']].map(function (m) { var x = 15 + 310 * m[0]; return '<path d="M' + x + ' 176V200" stroke="' + C + '" stroke-width="3"/>' + T(x, 217, m[1], MID); }).join('') + T(12, 217, 'pressione');
+  }
+  function chrono(x, y, s) { var a = s / 10 * 2 * Math.PI, c = s > 7 ? R : C; return '<circle cx="' + x + '" cy="' + y + '" r="30" fill="none" stroke="' + c + '" stroke-width="3"/><path d="M' + x + ' ' + (y - 36) + 'v-6" stroke="' + c + '" stroke-width="5"/><path d="M' + x + ' ' + y + 'L' + (x + 22 * Math.sin(a)) + ' ' + (y - 22 * Math.cos(a)) + '" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>'; }
+
+
+  var PEAU = '#efc7a6';
+  /* Index vu du côté de la pulpe ; la queue de détente se déplace le long du doigt (x). */
+  function contact(x, nom, c) {
+    return '<rect x="5" y="4" width="330" height="222" rx="12" fill="' + P + '" stroke="' + C + '" stroke-width="2"/>' +
+      '<path d="M5 74H120Q128 70 136 74H206Q214 70 222 74H272Q310 76 310 104Q310 132 272 134H222Q214 138 206 134H136Q128 138 120 134H5Z" fill="' + PEAU + '" stroke="' + N + '" stroke-width="2"/>' +
+      '<path d="M126 78q5 26 0 52M132 78q5 26 0 52M212 78q5 26 0 52M218 78q5 26 0 52" fill="none" stroke="' + N + '" stroke-width="1.4"/>' +
+      '<ellipse cx="264" cy="104" rx="30" ry="22" fill="' + V + '" fill-opacity=".22"/>' +
+      '<rect x="' + (x - 9) + '" y="56" width="18" height="96" rx="7" fill="' + N + '" fill-opacity=".88"/>' +
+      T(x, 46, 'grilletto', 'style="font-size:13px" ' + (x > 296 ? FIN : MID), N) + T(170, 192, nom, MID + GR + 'style="font-size:18px"', c) + T(170, 214, 'l’indice, lato polpastrello', MID + 'style="font-size:13px"', N);
+  }
+  /* L'arme vue de dessus, canon vers la droite, main droite. d : déviation en degrés ; f : appui latéral (0 dans l'axe, 1 oblique) ; j : montre le jour entre le doigt et l'arme ; t : coup parti. */
+  function dessus(d, f, j, t) {
+    var yi = 100 - 244 * Math.tan(d * Math.PI / 180);
+    return '<path d="M20 100H322" stroke="' + B + '" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M318 34V166" stroke="' + C + '" stroke-width="5"/><path d="M318 82V118" stroke="' + A + '" stroke-width="9"/>' + T(312, 26, 'bersaglio', FIN + GR) +
+      '<g transform="rotate(' + (-d).toFixed(2) + ' 62 100)">' + op(t, '<path d="M250 100H314" stroke="' + R + '" stroke-width="2.5" stroke-dasharray="3 4"/>') +
+      '<rect x="118" y="93" width="132" height="14" rx="3" fill="#6b7683"/><rect x="44" y="84" width="84" height="32" rx="9" fill="#39424f"/><rect x="126" y="96" width="22" height="8" fill="' + P + '" stroke="' + N + '"/>' +
+      '<path d="M22 122Q52 128 84 134Q116 140 138 126Q152 116 152 104Q152 95 143 95Q136 96 136 103Q132 113 114 113Q88 118 60 116L24 108Z" fill="' + PEAU + '" stroke="' + N + '" stroke-width="2" transform="translate(0 ' + (j < 0 ? 0 : 6) + ')"/></g>' +
+      '<path d="M218 ' + (100 + 46 * f) + 'L' + (178) + ' ' + (100 + 10 * f) + '" stroke="' + R + '" stroke-width="6"/><path d="M160 ' + (100 - 6 * f) + 'l' + (20 - 1 * f) + ' ' + (-10 + 8 * f) + 'l' + (-1 - 11 * f) + ' ' + (20 - 4 * f) + 'Z" fill="' + R + '"/>' +
+      op(t, '<circle cx="318" cy="' + yi.toFixed(1) + '" r="6" fill="#ffd60a" stroke="' + N + '" stroke-width="1.5"/>');
+  }
+  /* Pression dans le temps. l : liste de [type, avancement, couleur] ; types : ok, coup, bois. */
+  function forme(k, x) { return k === 'coup' ? (x < .5 ? .5 * x / .5 : .5 + .62 * doux((x - .5) * 6)) : k === 'bois' ? .62 * doux(x * 1.7) : 1.12 * Math.min(1, x / .86); }
+  function graphe(l) {
+    var X = function (x) { return 40 + 270 * x; }, Y = function (v) { return 188 - 140 * v; };
+    return '<path d="M40 22V188H322" fill="none" stroke="' + C + '" stroke-width="2.5"/><path d="M40 14l-6 11h12zM330 188l-11 -6v12z" fill="' + C + '"/>' + T(52, 24, 'pressione', GR) + T(322, 210, 'tempo', FIN + GR) +
+      '<path d="M40 ' + Y(1) + 'H318" stroke="' + R + '" stroke-width="2" stroke-dasharray="7 5"/>' + T(48, Y(1) + 19, 'colpo: 500 g', GR, R) +
+      '<path d="M40 ' + Y(.5) + 'H318" stroke="' + C + '" stroke-width="1.5" stroke-dasharray="3 5"/>' + T(318, Y(.5) + 18, 'secondo tempo', FIN) +
+      l.map(function (c) {
+        var i, n = 60, m = lim(c[1]), d = '', x, dep = null;
+        for (i = 0; i <= n; i++) { x = m * i / n; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(forme(c[0], x)).toFixed(1); if (dep === null && forme(c[0], x) >= 1) dep = x; }
+        return '<path d="' + d + '" fill="none" stroke="' + c[2] + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' + (dep !== null ? '<circle cx="' + X(dep) + '" cy="' + Y(1) + '" r="8" fill="#ffd60a" stroke="' + N + '" stroke-width="2"/>' : '');
+      }).join('');
+  }
+  /* Pression de chaque doigt : tableau de 5 valeurs (0 à 1) ; rouge : numéro du doigt à signaler. */
+  function doigts(v, rouge) {
+    return ['pollice', 'indice', 'medio', 'anulare', 'mignolo'].map(function (n, i) {
+      var x = 22 + i * 62, h = 130 * lim(v[i]), c = i === rouge ? R : i === 1 ? A : B;
+      return '<rect x="' + x + '" y="30" width="42" height="140" rx="8" fill="none" stroke="' + C + '" stroke-width="2"/><rect x="' + (x + 5) + '" y="' + (165 - h).toFixed(1) + '" width="32" height="' + h.toFixed(1) + '" rx="4" fill="' + c + '"/>' + T(x + 21, 190, n, MID + (i === 1 || i === rouge ? GR : '') + 'style="font-size:14px"', i === rouge ? R : C);
+    }).join('');
+  }
+  function piece(u) { /* pistolet à droite, pièce posée sur le canon */
+    return '<g transform="translate(40 0)">' + pistolet() + '<path d="M150 101h34" stroke="#c9961a" stroke-width="6" stroke-linecap="round"/><path d="M150 99.500h34" stroke="#ffe08a" stroke-width="1.5"/></g>' + op((u - .25) * 4, T(207, 60, 'una moneta', MID + GR) + '<path d="M207 68V88" stroke="' + C + '" stroke-width="2.5"/><path d="M207 95l-6 -9h12z" fill="' + C + '"/>');
+  }
+
+  var D = [
+    function (u) { /* sécurité */
+      if (u < 1) return '<g transform="translate(0 -4)">' + pistolet() + '</g>' + op((u - .35) * 4, T(170, 40, 'arma scarica', MID + GR)) + ok(200, 170, (u - .6) * 4);
+      return '<g transform="translate(0 -4)">' + pistolet() + '</g><path d="M314 54V170" stroke="' + C + '" stroke-width="6"/>' + op((u - 1) * 4, '<path d="M234 106H' + (238 + 54 * doux((u - 1) * 1.6)) + '" stroke="' + V + '" stroke-width="3"/><path d="M304 106l-14 -8v16z" fill="' + V + '"/>') + T(306, 40, 'bersagli', MID + GR) + ok(200, 170, (u - 1.6) * 4);
+    },
+    function (u) { /* poser le doigt */
+      if (u < 1) return contact(300 - 36 * doux(u * 1.6), 'centro del polpastrello', V) + ok(40, 32, (u - .65) * 5);
+      if (u < 2) { var k = u - 1, a = k < .5; return contact(a ? 264 + 38 * doux(k * 5) : 302 - 87 * doux((k - .5) * 4), a ? 'troppo poco' : 'troppo avanti', R) + non(40, 32, a ? (k - .15) * 8 : (k - .7) * 8); }
+      var q = doux((u - 2.2) * 1.8); return contact(215 + 49 * q, q < .95 ? 'regola il grilletto' : 'centro del polpastrello', q < .95 ? B : V) + op((u - 2) * 5, '<path d="M' + (228 + 49 * q) + ' 164h22" stroke="' + B + '" stroke-width="4"/><path d="M' + (262 + 49 * q) + ' 164l-13 -8v16z" fill="' + B + '"/>') + ok(40, 32, (u - 2.75) * 5);
+    },
+    function (u) { /* dans l'axe */
+      if (u < 1) return dessus(0, 0, 1, (u - .65) * 6) + T(170, 206, 'dritto all’indietro', MID + GR + 'style="font-size:17px"') + ok(40, 40, (u - .7) * 5);
+      if (u < 2) return dessus(0, 0, 1, 0) + op((u - 1.2) * 5, '<path d="M92 172V128" stroke="' + V + '" stroke-width="3"/><path d="M92 118l-7 12h14z" fill="' + V + '"/>' + T(92, 190, 'qui c’è spazio', MID + GR, V)) + ok(40, 40, (u - 1.6) * 5);
+      var k = u - 2, d = 9 * doux((k - .3) * 3); return dessus(d, 1, 1, (k - .6) * 6) + op((k - .1) * 5, T(170, 206, 'spinta laterale: la canna devia', MID + GR + 'style="font-size:17px"', R)) + non(40, 40, (k - .7) * 5);
+    },
+    function (u) { /* point dur */
+      var v;
+      if (u < 1) { v = doux(u * 1.2); return doigt(.05, 0, 'a contatto, senza premere'); }
+      if (u < 2) { v = u - 1; if (v < .3) return vue({ y: -50 * (1 - doux(v * 3.6)), gy: -8 * (1 - doux(v * 3.6)), plus: et(170, 206, 130, 'zona di mira', V, (v - .12) * 8) }); v = doux((v - .3) * 1.6); return doigt(.05 + .38 * v, v, v < .97 ? 'primo tempo: il grilletto cede' : 'secondo tempo'); }
+      return graphe([['ok', .4 + .32 * lim((u - 2) * 1.1), V]]) + op((u - 2.15) * 5, et(212, 172, 212, 'riferimento, non sosta', V, 1));
+    },
+    function (u) { /* montée */
+      var v;
+      if (u < 1) return graphe([['ok', u * 1.12, V]]) + ok(64, 100, (u - .85) * 7);
+      if (u < 2) { v = lim((u - 1) * 1.1); return doigt(.43 + .4 * v, 1 + .08 * v, 'il polpastrello cede, il grilletto tiene'); }
+      v = u - 2; var rec = v > .6 ? Math.exp(-(v - .6) * 14) : 0, m = bouge(u, 4);
+      return vue({ cx: 105, w: 200, x: m[0], y: m[1] - 26 * rec, plus: et(105, 25, 110, 'mirino nitido', V, 1) }) + cible(273, 108, 1.2, [[3, -2, (v - .62) * 12]]) + op((v - .62) * 8, T(273, 200, 'sorpresa!', MID + GR + 'style="font-size:18px"'));
+    },
+    function (u) { /* l'index seul */
+      var k, o = Math.sin(u * 9) * .008;
+      if (u < 1) return doigts([.4 + o, .1 + .75 * doux(u * 1.1), .55 - o, .5 + o, .35 - o]) + op((u - .6) * 5, T(170, 216, 'l’indice sale, gli altri tengono', MID + GR, V));
+      if (u < 2) { k = doux((u - 1.15) * 3); return doigts([.4 + .15 * k, .1 + .8 * k, .55 + .35 * k, .5 + .22 * k, .35 + .15 * k], 2) + op((u - 1.4) * 5, T(170, 216, 'tutta la mano stringe', MID + GR, R)) + non(316, 16, (u - 1.6) * 5); }
+      k = lim((u - 2) * 1.05); return doigts([.4, .1 + .75 * k, .55, .5, .35]) + op((u - 2.1) * 5, T(170, 216, 'lentamente', MID + GR, V)) + ok(316, 16, (u - 2.75) * 6);
+    },
+    function (u) { /* deux pièges */
+      var v, m, c;
+      if (u < 1) return graphe([['coup', u * 1.15, A]]) + op((u - .5) * 6, et(262, 90, 128, 'adesso!', R, 1)) + non(64, 100, (u - .75) * 6);
+      if (u < 2) { v = u - 1; c = doux((v - .35) * 9); m = bouge(1 + Math.min(v, .4), 5); return vue({ cx: 105, w: 200, x: m[0], y: m[1], gx: -8 * c, gy: 8 * c, plus: et(105, 25, 134, 'strappo', R, (v - .35) * 8) }) + cible(273, 108, 1.2, [[-23, 23, (v - .42) * 10]]) + op((v - .5) * 6, T(273, 200, 'in basso a sinistra', MID + GR)); }
+      if (u < 3) return graphe([['bois', (u - 2) * 1.1, B]]) + op((u - 2.55) * 6, et(240, 74, 122, 'dito di legno', B, 1)) + non(64, 100, (u - 2.75) * 6);
+      v = u - 3; return graphe([['coup', 1, 'rgba(224,96,31,.28)'], ['bois', 1, 'rgba(31,95,184,.28)'], ['ok', v * 1.25, V]]) + ok(64, 100, (v - .8) * 6);
+    },
+    function (u) { /* tenue */
+      var v, m;
+      if (u < 1) { v = doux(u * 2.2); return doigt(.8 + .14 * v, 1.08 + .32 * doux((u - .2) * 7), u < .3 ? 'parte il colpo!' : 'fino al fermo'); }
+      m = bouge(u, 3);
+      if (u < 2) { var s = 2 * lim((u - 1.1) * 1.2); return vue({ cx: 105, w: 200, x: m[0], y: m[1], plus: et(105, 25, 110, 'mirino nitido', V, 1) }) + chrono(273, 100, s) + T(273, 162, '1-2 s', MID + GR + 'style="font-size:20px"'); }
+      return vue({ cx: 105, w: 200, x: 8, plus: et(105, 25, 150, 'un po’ a destra', B, (u - 2.15) * 5) }) + cible(273, 108, 1.2, [[10, 0, (u - 2.6) * 6]]) + ok(312, 30, (u - 2.75) * 5);
+    },
+    function (u) { /* trop long */
+      var k = lim(u * .75), b = doux((u - 1.5) * 2.6), m = bouge(u * 1.6, 3 + 11 * k);
+      return vue({ cx: 105, w: 200, x: m[0] * (1 - b), y: m[1] * (1 - b) + 150 * b, f: 3.2 * k * (1 - b), plus: et(105, 150, 134, 'abbassa l’arma', N, (u - 1.8) * 6) }) +
+        op((u - .35) * 5, non(226, 62, 1) + T(247, 58, 'la vista', GR) + T(247, 76, 'si offusca', GR)) + op((u - .7) * 5, non(226, 122, 1) + T(247, 118, 'l’arma', GR) + T(247, 136, 'si muove', GR)) + ok(273, 192, (u - 1.85) * 7);
+    },
+    function (u) { /* à sec */
+      if (u < 1) return piece(u) + op((u - .6) * 5, T(206, 206, 'non cade', MID + GR, V)) + ok(250, 160, (u - .65) * 5);
+      return '<g transform="translate(4 52) scale(.5)">' + doigt(.7, 1.05, '') .replace(/<text[\s\S]*?<\/text>/g, '') + '</g>' + ['dito al centro', 'pressione dritta', 'aumento continuo', 'poi tieni'].map(function (x, i) { var a = (u - 1.08 - i * .2) * 6, y = 38 + i * 50; return ok(192, y, a) + op(a, T(212, y + 5, x, 'style="font-size:12px" ' + GR)); }).join('');
+    }
+  ];
+  var tuto = {
+    titre: 'Lo scatto con la pistola a 10 metri, con voce',
+    note: 'Disegni schematici: i movimenti sono esagerati per renderli visibili.',
+    dessins: D,
+    scenes: [
+      ['Prima la sicurezza', ['Per imparare lo scatto, allenati in bianco: scarica l’arma e controlla che la camera sia vuota.', 'La canna è sempre rivolta verso i bersagli.']],
+      ['Appoggia il dito', ['Appoggia l’indice sul grilletto con il polpastrello dell’ultima falange, verso il suo centro.', 'Con la punta, il dito è troppo poco avanti. Con la piega dell’articolazione, lo è troppo.', 'Non ci riesci? Regola la posizione del grilletto: è lui che si adatta al tuo dito.']],
+      ['Premi in asse con la canna', ['Premi dritto all’indietro, in asse con la canna.', 'Il resto del dito non tocca né l’impugnatura né il castello.', 'Una pressione laterale spinge l’arma: la canna devia, e anche il colpo.']],
+      ['Arriva al secondo tempo', ['Mentre il braccio sale, il dito tocca il grilletto senza premere.', 'Comincia a premere quando arrivi nella zona di mira. Il grilletto arretra finché senti il secondo tempo: questa corsa è il primo tempo.', 'Il secondo tempo è un riferimento, non una sosta: la pressione continua a salire.']],
+      ['Aumenta senza strappi', ['Con la pistola a 10 metri servono almeno 500 grammi per far partire il colpo. Arrivaci in modo regolare.', 'Il polpastrello si schiaccia a poco a poco, e il grilletto quasi non si muove.', 'Non scegli tu il momento esatto: il colpo deve quasi sorprenderti.']],
+      ['Fai lavorare solo l’indice', ['Solo l’indice preme. Le altre dita mantengono la stessa pressione sull’impugnatura.', 'Se il medio segue l’indice, tutta la mano stringe, e l’arma si muove.', 'Premi lentamente: è più facile separare le dita.']],
+      ['Evita le due trappole', ['L’immagine è bella, pensi «adesso!», e il dito accelera: è lo strappo.', 'Per un destrimane, l’impatto va spesso in basso a sinistra.', 'L’immagine non ti piace, e il dito si blocca: è il dito di legno.', 'Il rimedio è lo stesso: accetta il movimento, e mantieni una pressione continua.']],
+      ['Tieni dopo il colpo', ['Il colpo parte, ma lo scatto non è finito: premi fino al fermo.', 'Mantieni la mira per uno o due secondi, come se un secondo pallino dovesse uscire dalla canna.', 'Chiama il tuo colpo, poi guarda l’impatto.']],
+      ['Abbassa l’arma se dura troppo', ['Non c’è una durata da rispettare. Fidati di due segnali: la vista si offusca, o l’arma si muove sempre di più.', 'In questo caso, non insistere. Abbassa l’arma e ricomincia: è una buona decisione.']],
+      ['Allenati in bianco', ['Ad arma scarica, metti una moneta sulla canna. Se non cade allo scatto, il tuo scatto è pulito.', 'Da ricordare: polpastrello al centro, pressione dritta, aumento continuo e tenuta dopo il colpo.']]
+    ]
+  };
+  window.MTS_TUTO(box, tuto); box.tuto = tuto;
+})();
