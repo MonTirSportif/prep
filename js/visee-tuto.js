@@ -42,7 +42,30 @@
   function pistolet() {
     return '<path d="M40 104H226V116H112L104 124H86L74 176H42L52 124L40 116Z" fill="' + A + '" fill-opacity=".25" stroke="' + C + '" stroke-width="2.5"/><path d="M92 124q2 24 24 22q10 -4 8 -22" fill="none" stroke="' + C + '" stroke-width="2.5"/><path d="M109 122q-9 9 1 18" fill="none" stroke="' + R + '" stroke-width="5" stroke-linecap="round"/><path d="M214 104V92H222V104ZM42 104V90H52V104Z" fill="' + C + '"/>';
   }
-  function jauge(x, v) { return '<rect x="' + x + '" y="40" width="22" height="130" rx="8" fill="none" stroke="' + C + '" stroke-width="2"/><rect x="' + (x + 4) + '" y="' + (166 - 122 * lim(v)) + '" width="14" height="' + 122 * lim(v) + '" rx="4" fill="' + A + '"/>' + T(x + 11, 28, 'index', MID + GR); }
+  /* Gros plan sur l'index et la queue de détente. p : pression (0 à 1 ; point dur à .43, départ à .87) ; c : course (0 contact, 1 point dur, 1.12 départ, 1.4 butée).
+     À gauche, vue de dessus ; à droite, vue de côté ; en bas, la pression. Le canon est vers la droite : la détente recule vers la gauche. */
+  function doigt(p, c, nom) {
+    var PEAU = '#efc7a6', e = 11 * Math.pow(lim(p), .6), h = 3 + 11 * lim(p), q = lim(p / .9), f = 104 - 17 * c, a = 12 * c, X = f - e, y = 78, g, k;
+    var corps = 'M' + (X + 21) + ' 20C' + (X + 3) + ' 20 ' + (f - e * .75) + ' ' + (y - h - 24) + ' ' + f + ' ' + (y - h) + 'V' + (y + h) + 'C' + (f - e * .75) + ' ' + (y + h + 16) + ' ' + (X + 4) + ' 112 ' + (X - 2) + ' 120C' + (X - 14) + ' 136 ' + (X - 40) + ' 148 ' + (X - 62) + ' 156L' + (X - 40) + ' 190C' + (X + 8) + ' 172 ' + (X + 40) + ' 150 ' + (X + 43) + ' 116C' + (X + 46) + ' 86 ' + (X + 45) + ' 62 ' + (X + 42) + ' 42C' + (X + 39) + ' 26 ' + (X + 32) + ' 20 ' + (X + 21) + ' 20Z';
+    function fond(x, w) { return '<rect x="' + x + '" y="4" width="' + w + '" height="146" rx="12" fill="' + P + '"/>'; }
+    function cadre(x, w) { return '<rect x="' + x + '" y="4" width="' + w + '" height="146" rx="12" fill="none" stroke="' + C + '" stroke-width="2"/>'; }
+    var defs = '<defs><radialGradient id="va-pr"><stop offset="0" stop-color="#c0271d" stop-opacity="' + (.95 * q).toFixed(2) + '"/><stop offset=".55" stop-color="#e0601f" stop-opacity="' + (.6 * q).toFixed(2) + '"/><stop offset="1" stop-color="#e0601f" stop-opacity="0"/></radialGradient><clipPath id="va-d1"><rect x="4" y="4" width="194" height="146" rx="12"/></clipPath><clipPath id="va-d2"><rect x="206" y="4" width="130" height="146" rx="12"/></clipPath><clipPath id="va-d3"><path d="' + corps + '"/></clipPath></defs>';
+    /* vue de dessus */
+    g = '<g clip-path="url(#va-d1)">' + fond(4, 194) + '<path d="M4 ' + y + 'H198" stroke="' + B + '" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M104 40V52M104 104V116" stroke="' + N + '" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<path d="' + corps + '" fill="' + PEAU + '" stroke="' + N + '" stroke-width="2"/><path d="M' + (X + 32) + ' 23Q' + (X + 45) + ' 34 ' + (X + 44) + ' 58Q' + (X + 36) + ' 56 ' + (X + 35) + ' 42Z" fill="#fff" fill-opacity=".75" stroke="' + N + '" stroke-width="1.2"/><path d="M' + (X + 30) + ' 118q8 -1 12 -5M' + (X + 2) + ' 117q5 3 10 3" fill="none" stroke="' + N + '" stroke-width="1.3"/>' +
+      '<g clip-path="url(#va-d3)"><ellipse cx="' + (f + 2) + '" cy="' + y + '" rx="' + (6 + 24 * q) + '" ry="' + (10 + 30 * q) + '" fill="url(#va-pr)"/></g>' +
+      '<path d="M4 ' + (y - 6) + 'H' + (f - 10) + 'v12H4Z" fill="#6b7683"/><rect x="' + (f - 13) + '" y="' + (y - 15) + '" width="13" height="30" rx="4" fill="' + N + '"/>' +
+      (p > .06 ? '<path d="M' + (X + 88) + ' ' + y + 'H' + (X + 62) + '" stroke="' + R + '" stroke-width="' + (3 + 8 * q) + '"/><path d="M' + (X + 50) + ' ' + y + 'l14 ' + (-6 - 7 * q) + 'v' + (12 + 14 * q) + 'Z" fill="' + R + '"/>' : '') + '</g>' + cadre(4, 194) + T(13, 24, 'de dessus', 'style="font-size:13px"', N);
+    /* vue de côté : le doigt est vu en bout, la queue de détente pivote en haut */
+    k = 30 - e * .75;
+    g += '<g clip-path="url(#va-d2)">' + fond(206, 130) + '<path d="M228 34V88Q228 124 262 124H292Q318 124 318 92V34" fill="none" stroke="#6b7683" stroke-width="7"/><rect x="206" y="14" width="130" height="22" fill="#6b7683"/>' +
+      '<path d="M262 40Q270 66 266 80Q263 92 270 104" fill="none" stroke="' + N + '" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<g transform="translate(262 34) rotate(' + a.toFixed(2) + ')"><ellipse cx="' + (k - 4) + '" cy="46" rx="20" ry="' + (20 + e * .25) + '" fill="' + PEAU + '" stroke="' + N + '" stroke-width="2"/><path d="M' + (k + 8) + ' 31Q' + (k + 19) + ' 46 ' + (k + 8) + ' 61" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="8" cy="46" rx="' + (3 + 12 * q) + '" ry="' + (6 + 13 * q) + '" fill="url(#va-pr)"/>' +
+      '<path d="M-7 0H5Q10 28 5 46Q3 60 11 72L4 76Q-8 62 -5 46Q-1 28 -7 0Z" fill="' + N + '"/><circle cx="-1" cy="0" r="5" fill="' + P + '" stroke="' + N + '" stroke-width="2"/></g></g>' + cadre(206, 130) + T(328, 142, 'de côté', FIN + 'style="font-size:13px"', N);
+    /* la pression */
+    return defs + g + T(170, 170, nom, MID + GR + 'style="font-size:16px"') + '<rect x="12" y="179" width="316" height="18" rx="9" fill="none" stroke="' + C + '" stroke-width="2"/><rect x="15" y="182" width="' + (310 * lim(p)).toFixed(1) + '" height="12" rx="6" fill="' + R + '"/>' +
+      [[.43, 'point dur'], [.87, 'départ']].map(function (m) { var x = 15 + 310 * m[0]; return '<path d="M' + x + ' 176V200" stroke="' + C + '" stroke-width="3"/>' + T(x, 217, m[1], MID); }).join('') + T(12, 217, 'pression');
+  }
   function chrono(x, y, s) { var a = s / 10 * 2 * Math.PI, c = s > 7 ? R : C; return '<circle cx="' + x + '" cy="' + y + '" r="30" fill="none" stroke="' + c + '" stroke-width="3"/><path d="M' + x + ' ' + (y - 36) + 'v-6" stroke="' + c + '" stroke-width="5"/><path d="M' + x + ' ' + y + 'L' + (x + 22 * Math.sin(a)) + ' ' + (y - 22 * Math.cos(a)) + '" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>'; }
 
   var D = [
@@ -88,9 +111,12 @@
     },
     function (u) { /* pression */
       var m = bouge(u, 5), v;
-      if (u < 1) return vue({ cx: 135, w: 260, x: m[0], y: m[1] }) + jauge(292, .15 + .55 * u);
-      if (u < 2) { v = u - 1; var c = doux((v - .45) * 9), f = v > .5; m = bouge(1 + Math.min(v, .5), 5); return vue({ cx: 105, w: 200, x: m[0], y: m[1], gx: -8 * c, gy: 8 * c, plus: et(105, 25, 134, 'coup de doigt', R, (v - .45) * 8) }) + cible(273, 108, 1.2, [[-23, 23, f ? (v - .5) * 10 : 0]]) + non(273, 196, (v - .7) * 5); }
-      v = u - 2; var rec = v > .55 ? Math.exp(-(v - .55) * 14) : 0; m = bouge(u, 3);
+      if (u < 1) return doigt(.05 * doux(u * 2), 0, 'pulpe au milieu, sans appuyer');
+      if (u < 2) { v = doux((u - 1) * 1.15); return doigt(.05 + .38 * v, v, v < .97 ? 'pré-course : la détente recule' : 'point dur'); }
+      if (u < 3) { v = lim((u - 2) * 1.1); return doigt(.43 + .36 * v, 1 + .06 * v, 'la pulpe s’écrase, la détente tient'); }
+      if (u < 4) { v = u - 3; return v < .5 ? doigt(.79 + .08 * v / .5, 1.06 + .06 * v / .5, 'droit vers l’arrière') : doigt(.87 + .07 * doux((v - .5) * 3), 1.12 + .28 * doux((v - .5) * 9), v < .78 ? 'le coup part !' : 'pression gardée, jusqu’à la butée'); }
+      if (u < 5) { v = u - 4; var c = doux((v - .45) * 9), f = v > .5; m = bouge(4 + Math.min(v, .5), 5); return vue({ cx: 105, w: 200, x: m[0], y: m[1], gx: -8 * c, gy: 8 * c, plus: et(105, 25, 134, 'coup de doigt', R, (v - .45) * 8) }) + cible(273, 108, 1.2, [[-23, 23, f ? (v - .5) * 10 : 0]]) + non(273, 196, (v - .7) * 5); }
+      v = u - 5; var rec = v > .55 ? Math.exp(-(v - .55) * 14) : 0; m = bouge(u, 3);
       return vue({ cx: 105, w: 200, x: m[0], y: m[1] - 26 * rec, plus: et(105, 25, 110, 'guidon net', V, 1) }) + cible(273, 108, 1.2, [[2, -1, (v - .57) * 12]]) + ok(273, 196, (v - .72) * 5);
     },
     function (u) { /* tenir, annoncer, reposer */
@@ -112,8 +138,8 @@
       ['Entrez en cible', ['En précision, on descend en général par le haut, toujours par le même chemin.', 'Le guidon peut dépasser un peu du cran au départ : il se réaligne pendant la descente.', 'Arrêtez-vous sous le visuel noir, dans la zone de visée.']],
       ['Gardez une marge de blanc', ['Laissez une bande claire entre le bas du visuel et le haut du guidon : c’est la marge de blanc.', 'Si le guidon monte dans le visuel, c’est noir sur noir : vous ne distinguez plus son bord.', 'L’arme est réglée pour cela : vous visez sous le visuel, et l’impact arrive au centre.']],
       ['Acceptez le bougé', ['Personne ne tient l’arme immobile. L’ensemble bouge un peu dans la zone de visée, et c’est normal.', 'Cran et guidon bougent ensemble ? C’est l’erreur parallèle : 1 millimètre de décalage donne environ 1 millimètre en cible.', 'Le guidon se décale dans le cran ? C’est l’erreur angulaire : 1 millimètre donne près de 3 centimètres en cible.', 'Surveillez donc vos lumières, et non le centre de la cible.']],
-      ['Pressez sans chercher le centre', ['Pendant que vous visez, l’index presse la détente progressivement, sans à-coup.', 'Ne cherchez pas à attraper le centre : un coup de doigt décale le guidon, et le coup s’échappe.', 'Laissez partir le coup pendant que vous regardez le guidon.']],
-      ['Tenez, annoncez ou reposez', ['Après le départ, gardez la visée une à deux secondes.', 'Annoncez votre coup : où était le guidon au départ ? Puis comparez avec l’impact.', 'Le coup ne part pas en quelques secondes ? L’œil et le bras se fatiguent : reposez l’arme et recommencez.', 'À retenir : guidon net, lumières égales, marge de blanc et pression continue.']]
+      ['Pressez sans chercher le centre', ['Posez la pulpe de la dernière phalange au milieu de la queue de détente, sans appuyer.', 'Dans la zone de visée, commencez à presser. La détente recule jusqu’au point dur : c’est la pré-course.', 'Au point dur, la détente ne bouge presque plus. Mais la pression monte toujours, et la pulpe s’écrase peu à peu.', 'Pressez droit vers l’arrière, sans à-coup. Le coup part presque par surprise, et la pression continue jusqu’à la butée.', 'Ne cherchez pas à attraper le centre : un coup de doigt décale le guidon, et le coup s’échappe.', 'Laissez partir le coup pendant que vous regardez le guidon.']],
+      ['Tenez, annoncez ou reposez', ['Après le départ, gardez la visée et la pression une à deux secondes.', 'Annoncez votre coup : où était le guidon au départ ? Puis comparez avec l’impact.', 'Le coup ne part pas en quelques secondes ? L’œil et le bras se fatiguent : reposez l’arme et recommencez.', 'À retenir : guidon net, lumières égales, marge de blanc et pression continue.']]
     ]
   };
   window.MTS_TUTO(box, tuto); box.tuto = tuto;
