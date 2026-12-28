@@ -91,7 +91,7 @@
       return p + '<path d="M312 62V158" stroke="' + C + '" stroke-width="6"/>' + op((u - 1.1) * 4, '<path d="M234 110H' + n1(238 + 52 * doux((u - 1.1) * 2)) + '" stroke="' + V + '" stroke-width="4"/>' + T(262, 184, 'vers les cibles', MID + GR)) + ok(262, 74, (u - 1.6) * 4);
     },
     function (u) { /* les qualités, la règle */
-      if (u < 2) return dos({}) + ['Construite', 'Reproductible', 'Stable', 'Endurante'].map(function (m, i) { return op((u - [.05, .5, 1.05, 1.4][i]) * 5, '<circle cx="222" cy="' + (105 + i * 32) + '" r="9" fill="' + V + '"/><path d="M218 ' + (105 + i * 32) + 'l3 4l5 -7" fill="none" stroke="#fff" stroke-width="2.5"/>' + T(238, 110 + i * 32, m, i === 1 ? GR + 'style="font-size:14px"' : GR)); }).join('');
+      if (u < 2) return dos({}) + ['Construite', 'Reproductible', 'Stable', 'Endurante'].map(function (m, i) { return op((u - [.05, .5, 1.05, 1.4][i]) * 5, '<circle cx="207" cy="' + (105 + i * 32) + '" r="9" fill="' + V + '"/><path d="M203 ' + (105 + i * 32) + 'l3 4l5 -7" fill="none" stroke="#fff" stroke-width="2.5"/>' + T(222, 110 + i * 32, m, i === 1 ? GR + 'style="font-size:14px"' : GR)); }).join('');
       return dos({}) + op((u - 2.1) * 4, T(262, 116, 'Debout', MID + GR)) + op((u - 2.3) * 4, T(262, 142, 'une seule main', MID + GR)) + op((u - 2.5) * 4, T(262, 168, 'bras franc', MID + GR));
     },
     function (u) { /* face à la cible */
@@ -150,7 +150,7 @@
     function (u) { /* les défauts : d'abord le défaut, puis la correction */
       var i = Math.min(1, Math.floor(u)), f = u - i, k = doux((f - .55) * 3.2), m = 1 - k;
       if (i === 0) { var k1 = doux((f - .5) * 4.5), k2 = doux((f - .72) * 4.5), p = -18 + (18 + OUV) * k1, e = 32 + (OUV - 32) * k2; return dessus({ x: centre(e), p: p, h: p + (e - p) * .45, e: e, b: 0 }) + lignes(p, p + (e - p) * .45, e, k2 < .95) + non(258, 200, 1 - 4 * k2) + ok(258, 200, (k2 - .8) * 5); }
-      return dos({ ec: 20 + 28 * m, inc: -13 * m, bras: 0 }) + largeur(20 + 28 * m, k > .9 ? V : R) + T(262, 122, k > .5 ? 'largeur des épaules' : 'trop écartés', MID + GR) + non(262, 154, 1 - 4 * k) + ok(262, 154, (k - .8) * 5);
+      return dos({ ec: 20 + 28 * m, inc: -13 * m, bras: 0 }) + largeur(20 + 28 * m, k > .9 ? V : R) + T(262, 122, k > .5 ? 'largeur d’épaules' : 'trop écartés', MID + GR) + non(262, 154, 1 - 4 * k) + ok(262, 154, (k - .8) * 5);
     }
   ];
   var tuto = {
