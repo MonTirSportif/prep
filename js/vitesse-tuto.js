@@ -86,11 +86,11 @@
     for (i = 0; i < 3; i++) s += op((t - i) * 12, T(X(i + .06), 192, 'V', MID + GR)) + op((t - i - .12) * 12, T(X(i + .2), 192, 'V', MID + GR)) + op((t - i - .24) * 12, T(X(i + .6), 192, 'lent', MID + GR)) + (t >= i + .94 ? '<circle cx="' + X(i + .94) + '" cy="' + Y(DEP) + '" r="8" fill="' + J + '" stroke="' + N + '" stroke-width="2"/>' : '');
     return '<path d="M24 24V170H326" fill="none" stroke="' + C + '" stroke-width="2.500"/>' + T(32, 26, 'pression', GR) + '<path d="M24 ' + Y(DEP) + 'H326" stroke="' + R + '" stroke-width="1.500" stroke-dasharray="6 4"/><path d="M24 ' + Y(PD) + 'H326" stroke="' + C + '" stroke-width="1.500" stroke-dasharray="3 5"/>' + '<path d="' + d + '" fill="none" stroke="' + A + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' + s;
   }
-  /* Vitesse olympique vue de dessus : cinq cibles ; k : cible visée (0 à 4) ; n : nombre d'impacts */
+  /* Vitesse olympique vue de dessus : cinq cibles, un droitier tire de droite à gauche ; k : cible visée (0 à gauche, 4 à droite) ; n : nombre d'impacts */
   function cinq(k, n) {
-    var s = '', i, x = 50 + 60 * k, d = Math.atan2(x - 170, 124) * 180 / Math.PI;
-    for (i = 0; i < 5; i++) s += '<rect x="' + (30 + 60 * i) + '" y="40" width="40" height="9" fill="' + N + '" stroke="' + C + '" stroke-width="1.500"/>' + T(50 + 60 * i, 30, i + 1, MID + GR) + (i < n ? '<circle cx="' + (50 + 60 * i) + '" cy="44.500" r="7" fill="' + J + '" stroke="' + N + '" stroke-width="1.500"/>' : '');
-    return s + '<path d="M170 172L' + x.toFixed(1) + ' 54" stroke="' + B + '" style="stroke:color-mix(in srgb,' + B + ' 60%,currentColor)" stroke-width="2" stroke-dasharray="6 5"/><g transform="translate(170 172) rotate(' + d.toFixed(1) + ')"><path d="M-5 -62H5V-34H-5Z" fill="#39424f" stroke="' + C + '"/><path d="M8 -6L0 -38" stroke="' + N + '" stroke-width="13" stroke-linecap="round"/><path d="M8 -6L0 -38" stroke="' + PEAU + '" stroke-width="9" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="26" ry="13" fill="' + A + '" stroke="' + N + '" stroke-width="2" transform="rotate(-50)"/><circle r="11" cy="-2" fill="#5a4636" stroke="' + N + '" stroke-width="2"/></g>';
+    var s = '', i, x = 50 + 60 * k, d = Math.atan2(x - 170, 108) * 180 / Math.PI;
+    for (i = 0; i < 5; i++) s += '<rect x="' + (30 + 60 * i) + '" y="40" width="40" height="9" fill="' + N + '" stroke="' + C + '" stroke-width="1.500"/>' + T(50 + 60 * i, 30, i + 1, MID + GR) + (i > 4 - n ? '<circle cx="' + (50 + 60 * i) + '" cy="44.500" r="7" fill="' + J + '" stroke="' + N + '" stroke-width="1.500"/>' : '');
+    return s + '<path d="M296 9H58" stroke="' + V + '" stroke-width="3.500"/><path d="M44 9l14 -7v14z" fill="' + V + '"/><path d="M170 156L' + x.toFixed(1) + ' 54" stroke="' + B + '" style="stroke:color-mix(in srgb,' + B + ' 60%,currentColor)" stroke-width="2" stroke-dasharray="6 5"/><g transform="translate(170 156) rotate(' + d.toFixed(1) + ')"><path d="M-5 -62H5V-34H-5Z" fill="#39424f" stroke="' + C + '"/><path d="M8 -6L0 -38" stroke="' + N + '" stroke-width="13" stroke-linecap="round"/><path d="M8 -6L0 -38" stroke="' + PEAU + '" stroke-width="9" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="26" ry="13" fill="' + A + '" stroke="' + N + '" stroke-width="2" transform="rotate(-50)"/><circle r="11" cy="-2" fill="#5a4636" stroke="' + N + '" stroke-width="2"/></g>';
   }
   function liste(l, u, y0, pas) { return l.map(function (x, i) { var q = (u - .04 - i * (.8 / l.length)) * 7, y = y0 + i * pas; return ok(28, y, q) + op(q, T(52, y + 6, x, GR + 'style="font-size:17px"')); }).join(''); }
 
@@ -138,7 +138,7 @@
     },
     function (u) { /* le rythme */
       if (u < 1) return rythme(u * 1.05) + T(170, 220, 'vite, vite, lent', G17);
-      var t = lim((u - 1) * 1.08) * 5, i = Math.min(4, Math.floor(t)), f = t - i, k = i < 4 ? i + doux((f - .55) * 2.4) : 4; return cinq(k, i + (f > .45 ? 1 : 0)) + T(170, 218, 'un bref arrêt sur chaque cible', MID + GR);
+      var t = lim((u - 1) * 1.08) * 5, i = Math.min(4, Math.floor(t)), f = t - i, k = i < 4 ? i + doux((f - .55) * 2.4) : 4; return cinq(4 - k, i + (f > .45 ? 1 : 0)) + T(170, 208, 'droitier : de droite à gauche', G17, V) + T(170, 226, 'un bref arrêt sur chaque cible', MID);
     },
     function (u) { /* à sec, puis à retenir */
       if (u < 1) { var c = (u * 2) % 1, p = u > .97 ? DEP : cycle(c), n = c < .12 ? 0 : c < .24 ? 1 : 2; return vvl(p, u > .97 ? 2 : n, 'à sec', 'arme vide'); }
@@ -159,7 +159,7 @@
       ['Pressez pendant la montée', ['Le bras monte, et la pression monte en même temps, au-delà du point dur.', 'Le coup part dès l’arrivée dans la zone de visée.', 'Si vous attendez d’être arrivé pour presser, vous êtes en retard, et vous risquez le coup de doigt.']],
       ['Un coup, ou cinq coups', ['Au pistolet 25 mètres, en vitesse, la cible se montre trois secondes. Un seul coup, puis le bras redescend à « Prêt ».', 'En pistolet standard et en vitesse olympique, les cinq coups s’enchaînent. Il faut rattraper la détente après chaque coup.']],
       ['Le VVL : vite, vite, lent', ['Vite : relâchez la queue de détente.', 'Vite : revenez sur le point dur.', 'Lent : pressez lentement, jusqu’au départ du coup.']],
-      ['Gardez le rythme', ['Vite, vite, lent. Vite, vite, lent. Le même rythme revient à chaque coup.', 'En vitesse olympique, vous le faites en pivotant d’une cible à la suivante, avec un bref arrêt sur chacune.']],
+      ['Gardez le rythme', ['Vite, vite, lent. Vite, vite, lent. Le même rythme revient à chaque coup.', 'En vitesse olympique, vous le faites en pivotant d’une cible à la suivante, avec un bref arrêt sur chacune. Un droitier va de droite à gauche.']],
       ['Entraînez-vous à sec', ['Arme vide, répétez le rattrapage de détente. Quand vous le sentez bien, enchaînez-le en tir réel.', 'À retenir : bras immobile, poignet fixé, pression pendant la montée, puis vite, vite, lent.']]
     ]
   };
