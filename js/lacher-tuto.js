@@ -129,7 +129,7 @@
       var v;
       if (u < 1) { v = doux(u * 1.2); return doigt(.05, 0, 'en contact, sans appuyer'); }
       if (u < 2) { v = u - 1; if (v < .3) return vue({ y: -50 * (1 - doux(v * 3.6)), gy: -8 * (1 - doux(v * 3.6)), plus: et(170, 206, 130, 'zone de visée', V, (v - .12) * 8) }); v = doux((v - .3) * 1.6); return doigt(.05 + .38 * v, v, v < .97 ? 'pré-course : la détente recule' : 'point dur'); }
-      return graphe([['ok', .4 + .32 * lim((u - 2) * 1.1), V]]) + op((u - 2.15) * 5, et(225, 172, 170, 'un repère, pas un arrêt', V, 1));
+      return graphe([['ok', .4 + .32 * lim((u - 2) * 1.1), V]]) + op((u - 2.15) * 5, et(212, 172, 212, 'un repère, pas un arrêt', V, 1));
     },
     function (u) { /* montée */
       var v;
@@ -140,13 +140,13 @@
     },
     function (u) { /* l'index seul */
       var k, o = Math.sin(u * 9) * .008;
-      if (u < 1) return doigts([.4 + o, .1 + .75 * doux(u * 1.1), .55 - o, .5 + o, .35 - o]) + op((u - .6) * 5, T(170, 216, 'l’index monte, les autres ne changent pas', MID + GR, V));
+      if (u < 1) return doigts([.4 + o, .1 + .75 * doux(u * 1.1), .55 - o, .5 + o, .35 - o]) + op((u - .6) * 5, T(170, 216, 'l’index monte, les autres tiennent', MID + GR, V));
       if (u < 2) { k = doux((u - 1.15) * 3); return doigts([.4 + .15 * k, .1 + .8 * k, .55 + .35 * k, .5 + .22 * k, .35 + .15 * k], 2) + op((u - 1.4) * 5, T(170, 216, 'toute la main serre', MID + GR, R)) + non(316, 16, (u - 1.6) * 5); }
       k = lim((u - 2) * 1.05); return doigts([.4, .1 + .75 * k, .55, .5, .35]) + op((u - 2.1) * 5, T(170, 216, 'lentement', MID + GR, V)) + ok(316, 16, (u - 2.75) * 6);
     },
     function (u) { /* deux pièges */
       var v, m, c;
-      if (u < 1) return graphe([['coup', u * 1.15, A]]) + op((u - .5) * 6, et(268, 90, 124, '« maintenant ! »', R, 1)) + non(64, 100, (u - .75) * 6);
+      if (u < 1) return graphe([['coup', u * 1.15, A]]) + op((u - .5) * 6, et(262, 90, 128, 'maintenant !', R, 1)) + non(64, 100, (u - .75) * 6);
       if (u < 2) { v = u - 1; c = doux((v - .35) * 9); m = bouge(1 + Math.min(v, .4), 5); return vue({ cx: 105, w: 200, x: m[0], y: m[1], gx: -8 * c, gy: 8 * c, plus: et(105, 25, 134, 'coup de doigt', R, (v - .35) * 8) }) + cible(273, 108, 1.2, [[-23, 23, (v - .42) * 10]]) + op((v - .5) * 6, T(273, 200, 'en bas à gauche', MID + GR)); }
       if (u < 3) return graphe([['bois', (u - 2) * 1.1, B]]) + op((u - 2.55) * 6, et(240, 74, 122, 'doigt de bois', B, 1)) + non(64, 100, (u - 2.75) * 6);
       v = u - 3; return graphe([['coup', 1, 'rgba(224,96,31,.28)'], ['bois', 1, 'rgba(31,95,184,.28)'], ['ok', v * 1.25, V]]) + ok(64, 100, (v - .8) * 6);
@@ -161,11 +161,11 @@
     function (u) { /* trop long */
       var k = lim(u * .75), b = doux((u - 1.5) * 2.6), m = bouge(u * 1.6, 3 + 11 * k);
       return vue({ cx: 105, w: 200, x: m[0] * (1 - b), y: m[1] * (1 - b) + 150 * b, f: 3.2 * k * (1 - b), plus: et(105, 150, 134, 'reposez l’arme', N, (u - 1.8) * 6) }) +
-        op((u - .35) * 5, non(236, 62, 1) + T(260, 58, 'la vue', GR) + T(260, 76, 'se trouble', GR)) + op((u - .7) * 5, non(236, 122, 1) + T(260, 118, 'l’arme', GR) + T(260, 136, 'bouge trop', GR)) + ok(273, 192, (u - 1.85) * 7);
+        op((u - .35) * 5, non(226, 62, 1) + T(247, 58, 'la vue', GR) + T(247, 76, 'se trouble', GR)) + op((u - .7) * 5, non(226, 122, 1) + T(247, 118, 'l’arme', GR) + T(247, 136, 'bouge trop', GR)) + ok(273, 192, (u - 1.85) * 7);
     },
     function (u) { /* à sec */
       if (u < 1) return piece(u) + op((u - .6) * 5, T(206, 206, 'elle ne tombe pas', MID + GR, V)) + ok(250, 160, (u - .65) * 5);
-      return '<g transform="translate(4 52) scale(.5)">' + doigt(.7, 1.05, '') .replace(/<text[\s\S]*?<\/text>/g, '') + '</g>' + ['pulpe au milieu', 'pression dans l’axe', 'montée continue', 'puis la tenue'].map(function (x, i) { var a = (u - 1.08 - i * .2) * 6, y = 38 + i * 50; return ok(194, y, a) + op(a, T(215, y + 5, x, 'style="font-size:13px" ' + GR)); }).join('');
+      return '<g transform="translate(4 52) scale(.5)">' + doigt(.7, 1.05, '') .replace(/<text[\s\S]*?<\/text>/g, '') + '</g>' + ['pulpe au milieu', 'pression dans l’axe', 'montée continue', 'puis la tenue'].map(function (x, i) { var a = (u - 1.08 - i * .2) * 6, y = 38 + i * 50; return ok(192, y, a) + op(a, T(212, y + 5, x, 'style="font-size:12px" ' + GR)); }).join('');
     }
   ];
   var tuto = {
