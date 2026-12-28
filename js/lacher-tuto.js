@@ -16,10 +16,10 @@
   function et(x, y, w, s, c, a) { return op(a, '<rect x="' + (x - w / 2) + '" y="' + (y - 16) + '" width="' + w + '" height="23" rx="11.5" fill="#fff" stroke="' + c + '" stroke-width="1.5"/>' + T(x, y, s, MID + GR, c)); }
 
   /* Ce que voit le tireur. x, y : décalage de l'arme entière ; gx, gy : décalage du guidon dans le cran ; r : regard (0 sur la cible, 1 sur le guidon) ;
-     cx : centre de l'image ; w : largeur ; plus : dessin ajouté par-dessus. Le haut du guidon est à y = 108 quand la visée est juste. */
+     f : flou ajouté partout (vue fatiguée) ; cx : centre de l'image ; w : largeur ; plus : dessin ajouté par-dessus. Le haut du guidon est à y = 108 quand la visée est juste. */
   function vue(o) {
     var x = o.x || 0, y = o.y || 0, gx = o.gx || 0, gy = o.gy || 0, r = o.r === undefined ? 1 : o.r, w = o.w || 330, cx = o.cx || 170, g = cx - w / 2, h = cx + x, t = 108 + y;
-    return '<defs>' + flou('c', .01 + 3 * r) + flou('m', 1.1 + .9 * (1 - r)) + flou('g', .01 + 2.4 * (1 - r)) + '<clipPath id="la-p"><rect x="' + g + '" y="4" width="' + w + '" height="222" rx="12"/></clipPath></defs>' +
+    return '<defs>' + flou('c', .01 + 3 * r + (o.f || 0)) + flou('m', (o.f || 0) + 1.1 + .9 * (1 - r)) + flou('g', (o.f || 0) + .01 + 2.4 * (1 - r)) + '<clipPath id="la-p"><rect x="' + g + '" y="4" width="' + w + '" height="222" rx="12"/></clipPath></defs>' +
       '<g clip-path="url(#la-p)"><rect x="' + g + '" y="4" width="' + w + '" height="222" fill="' + P + '"/>' + (o.sous || '') +
       '<circle cx="' + cx + '" cy="62" r="24" fill="' + N + '" filter="url(#la-c)"/>' +
       '<path d="M' + (h - 96) + ' ' + t + 'h52v46h88v-46h52v300h-192Z" fill="#39424f" filter="url(#la-m)"/>' +
@@ -159,9 +159,9 @@
       return vue({ cx: 105, w: 200, x: 8, plus: et(105, 25, 150, 'un peu à droite', B, (u - 2.15) * 5) }) + cible(273, 108, 1.2, [[10, 0, (u - 2.6) * 6]]) + ok(312, 30, (u - 2.75) * 5);
     },
     function (u) { /* trop long */
-      var s, m, b;
-      if (u < 1) { s = 7 * lim(u * 1.15); m = bouge(u * 1.3, 3 + 3 * u); return vue({ cx: 105, w: 200, x: m[0], y: m[1] }) + chrono(273, 100, s) + T(273, 162, Math.max(1, Math.round(s)) + ' s', MID + GR + 'style="font-size:20px"') + T(273, 186, 'environ 7 s', MID, s > 6.9 ? R : C); }
-      b = doux((u - 1.45) * 2.6); m = bouge(u * 1.6, 9); return vue({ cx: 105, w: 200, x: m[0] * (1 - b), y: m[1] * (1 - b) + 150 * b, r: .5, plus: et(105, 150, 134, 'reposez l’arme', N, (u - 1.75) * 6) }) + chrono(273, 100, 9) + T(273, 162, 'trop long', MID + GR, R) + ok(273, 196, (u - 1.8) * 6);
+      var k = lim(u * .75), b = doux((u - 1.5) * 2.6), m = bouge(u * 1.6, 3 + 11 * k);
+      return vue({ cx: 105, w: 200, x: m[0] * (1 - b), y: m[1] * (1 - b) + 150 * b, f: 3.2 * k * (1 - b), plus: et(105, 150, 134, 'reposez l’arme', N, (u - 1.8) * 6) }) +
+        op((u - .35) * 5, non(236, 62, 1) + T(260, 58, 'la vue', GR) + T(260, 76, 'se trouble', GR)) + op((u - .7) * 5, non(236, 122, 1) + T(260, 118, 'l’arme', GR) + T(260, 136, 'bouge trop', GR)) + ok(273, 192, (u - 1.85) * 7);
     },
     function (u) { /* à sec */
       if (u < 1) return piece(u) + op((u - .6) * 5, T(206, 206, 'elle ne tombe pas', MID + GR, V)) + ok(250, 160, (u - .65) * 5);
@@ -181,7 +181,7 @@
       ['Faites travailler l’index seul', ['Seul l’index presse. Les autres doigts gardent la même pression sur la crosse.', 'Si le majeur suit l’index, toute la main serre, et l’arme bouge.', 'Pressez lentement : c’est plus facile de séparer les doigts.']],
       ['Évitez les deux pièges', ['L’image est belle, vous pensez « maintenant ! », et le doigt accélère : c’est le coup de doigt.', 'Pour un droitier, l’impact part souvent en bas à gauche.', 'L’image ne vous plaît pas, et le doigt se bloque : c’est le doigt de bois.', 'Le remède est le même : acceptez le bougé, et gardez une pression continue.']],
       ['Tenez après le départ', ['Le coup part, mais le lâcher n’est pas fini : pressez jusqu’à la butée.', 'Gardez la visée une à deux secondes, comme si un deuxième plomb devait sortir du canon.', 'Annoncez votre coup, puis regardez l’impact.']],
-      ['Reposez si c’est trop long', ['Du point dur à la fin de la tenue, comptez 7 secondes au plus, environ.', 'Au-delà, l’œil et le bras se fatiguent. Reposez l’arme et recommencez : c’est une bonne décision.']],
+      ['Reposez si c’est trop long', ['Il n’y a pas de durée à respecter. Fiez-vous à deux signes : la vue se trouble, ou l’arme bouge de plus en plus.', 'Dans ce cas, n’insistez pas. Reposez l’arme et recommencez : c’est une bonne décision.']],
       ['Entraînez-vous à sec', ['Arme vide, posez une pièce sur le canon. Si elle ne tombe pas au départ, votre lâcher est propre.', 'À retenir : pulpe au milieu, pression dans l’axe, montée continue et tenue après le coup.']]
     ]
   };
