@@ -1,7 +1,7 @@
 /* Page es/scatt.html, partie #scatt-couleurs : version traduite de js/scatt-tuto.js (mêmes dessins, mêmes étapes). Toute correction de dessin se fait dans les six fichiers. */
 (function () {
   'use strict';
-  var box = document.getElementById('scatt-anim'); if (!box || !window.MTS_TUTO) return;
+  var box = document.getElementById('scatt-anim'), box2 = document.getElementById('scatt-exemples-anim'); if (!window.MTS_TUTO) return;
   var C = 'currentColor', A = 'var(--acc,#e0601f)', R = '#c0271d', V = '#1f7a44', N = '#1b2430', B = '#1f5fb8', P = '#f7f5ee', num = 0;
   var PH = [[-8, -1, '#3fbf5a', 'Verde'], [-1, -.2, '#ffd21f', 'Amarillo'], [-.2, 0, '#5aa2ff', 'Azul'], [0, 1, '#ff5a4d', 'Rojo']];
   var MID = 'text-anchor="middle" ', GR = 'font-weight="700" ';
@@ -123,5 +123,92 @@
       ["Para recordar", ["Lee siempre en el mismo orden: la llegada, la zona, el disparo y el seguimiento.", "No juzgues nunca por un solo disparo. En diez disparos, busca el error que se repite.", "Elige un solo objetivo para la próxima sesión."]]
     ]
   };
-  window.MTS_TUTO(box, tuto); box.tuto = tuto;
+  if (box) { window.MTS_TUTO(box, tuto); box.tuto = tuto; }
+
+  /* ---------- deuxième animation : bien, moins bien, et l'exercice (conteneur : <div id="scatt-exemples-anim"></div>) ---------- */
+  var LONG = { e: 9, v: 1.1, r: 9 };
+  function duo(u, a, b, na, nb, o) { /* à gauche la bonne trace, à droite la moins bonne ; o : début, fin, échelle */
+    function un(t, x, f, n, c, m) { return cadre({ x: x, w: 160, h: 186, k: o.k || 3, cy: o.cy, t: t, a: o.a, b: o.a + (o.b - o.a) * lim(f * 1.5), g: o.g, fixe: f > .66, sans: o.sans, plus: o.plus }) + T(x + 80, 214, n, MID + GR) + m(x + 138, 28, (f - .6) * 6); }
+    return un(a, 6, u, na, V, ok) + (u < 1 ? '' : op((u - 1) * 8, un(b, 174, u - 1, nb, R, non)));
+  }
+  function exo(t, s) { return '<rect x="6" y="6" width="328" height="30" rx="10" fill="' + V + '"/>' + T(170, 27, t, MID + GR, '#fff') + s; }
+  function tireur(x, d, vis) { /* silhouette de profil, pieds écartés de d, bras vers la droite */
+    return '<g transform="translate(' + x + ' 0)" fill="none" stroke="' + C + '" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="66" r="12" stroke-width="4"/><path d="M0 80V138M0 138L' + -d + ' 200M0 138L' + d + ' 200" stroke-width="7"/><path d="M0 92L' + (vis ? '62 86' : '34 128') + '" stroke-width="6"/>' + (vis ? '<path d="M62 92V80H92" stroke-width="6" stroke="' + A + '"/>' : '<path d="M34 132l12 14" stroke-width="6" stroke="' + A + '"/>') + '</g>';
+  }
+  function chrono(x, y, r, f, s, c) {
+    var g = Math.min(.99, f) * 2 * Math.PI; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + C + '" stroke-width="2" opacity=".5"/>' + (f > 0 ? '<path d="M' + x + ' ' + (y - r) + 'A' + r + ' ' + r + ' 0 ' + (g > Math.PI ? 1 : 0) + ' 1 ' + (x + r * Math.sin(g)).toFixed(1) + ' ' + (y - r * Math.cos(g)).toFixed(1) + '" fill="none" stroke="' + c + '" stroke-width="7"/>' : '') + T(x, y + 8, s, MID + GR + 'style="font-size:22px"');
+  }
+  function coord(f, L, nom) { /* diagramme de coordination : distance au centre pendant la dernière seconde */
+    var s = '<rect x="44" y="20" width="286" height="150" rx="8" fill="' + P + '" stroke="' + C + '" stroke-width="1.5"/><path d="M44 140H330" stroke="' + V + '" stroke-width="2" stroke-dasharray="6 5"/><path d="M300 20V170" stroke="' + N + '" stroke-width="2"/>' + T(54, 159, 'el centro', GR, V) + T(44, 192, '−1 s', MID) + T(300, 192, 'disparo', MID + GR) + '<path d="M26 40V150M26 40l-6 10M26 40l6 10" fill="none" stroke="' + C + '" stroke-width="2.5" stroke-linecap="round"/><text transform="translate(17 98) rotate(-90)" text-anchor="middle" font-size="15" font-weight="700" fill="' + C + '">más lejos</text>';
+    L.forEach(function (c, i) { var a = i < L.length - 1 ? 1 : f, d = '', x, t; for (x = 0; x <= 60 * lim(a); x++) { t = x / 60; d += (x ? 'L' : 'M') + (44 + 286 * t).toFixed(1) + ' ' + c[0](t).toFixed(1); } s += '<path d="' + d + '" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linejoin="round"/>'; });
+    return s + (nom ? op((f - .6) * 5, T(170, 218, nom, MID + GR)) : '');
+  }
+  function plat(t) { return 122 - 3 * Math.sin(t * 19); }
+  function descend(t) { return 62 + 58 * doux(t / .9) - 4 * Math.sin(t * 15); }
+  function remonte(t) { return 112 - 3 * Math.sin(t * 17) - 70 * Math.pow(lim((t - .63) / .37), 1.6); }
+
+  var X = [
+    function (u) { /* sécurité et mode d'emploi */
+      if (u < 1) return D[0](u);
+      return '<g>' + ok(92, 62, 1) + T(120, 68, 'el trazo bueno', GR) + op((u - 1.25) * 5, non(92, 112, 1) + T(120, 118, 'el menos bueno', GR)) + op((u - 1.5) * 5, '<rect x="76" y="148" width="32" height="28" rx="8" fill="' + V + '"/><path d="M84 162h16m-6 -7l7 7l-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' + T(120, 168, 'el ejercicio', GR)) + '</g>';
+    },
+    function (u) { /* approche */
+      if (u < 2) return duo(u, BON, RUSH, 'se frena', 'muy rápido', { a: -8, b: -3, k: 1.6, sans: 1 });
+      var f = u - 2, y = 52 + 82 * (1 - Math.pow(1 - lim(f * 1.5), 2.4)), h = 34 - 16 * doux((f - .7) * 5);
+      return exo('La banda horizontal', '<rect x="30" y="48" width="180" height="172" rx="10" fill="' + P + '" stroke="' + C + '" stroke-width="2"/><rect x="31" y="' + (134 - h / 2) + '" width="178" height="' + h + '" fill="' + N + '"/><path d="M120 50V' + y + '" stroke="#2e9e44" stroke-width="3"/><circle cx="120" cy="' + y + '" r="7" fill="#ffd21f" stroke="' + N + '" stroke-width="2"/>' + cote(100, ['parar dentro', 'de la banda'], 1) + op((f - .65) * 5, cote(160, ['luego, banda', 'más fina'])));
+    },
+    function (u) { /* stabilité */
+      if (u < 2) return duo(u, BON, LARGE, 'zona pequeña', 'zona grande', { a: -1, b: -.2, k: 3, g: 1, sans: 1 });
+      if (u < 3) return exo('Apuntar con los pies juntos', tireur(100 + 2 * Math.sin(u * 14), 5, 1) + '<path d="M60 206H150" stroke="' + C + '" stroke-width="2"/>' + cote(100, ['el arma se', 'mueve más'], 1) + cote(156, ['y después,', 'pies separados']));
+      var f = u - 3, n = Math.min(10, 1 + Math.floor(f * 11)); return exo('10 subidas de 10 segundos', tireur(90, 22, (f * 11) % 1 < .75 || f > .9) + '<path d="M50 206H190" stroke="' + C + '" stroke-width="2"/>' + chrono(268, 116, 42, f > .9 ? 1 : lim((f * 11) % 1 / .75), '10 s', V) + T(268, 194, n + ' / 10', MID + GR + 'style="font-size:20px"'));
+    },
+    function (u) { /* lâcher */
+      if (u < 2) return duo(u, BON, DOIGT, 'azul corto', 'azul largo y recto', { a: -1, b: 0, k: 3.4, cy: -14, g: 2 });
+      var f = u - 2; if (u < 3) return exo('La moneda en el cañón, en seco', '<g transform="translate(24 34)">' + pistolet() + '<ellipse cx="170" cy="100" rx="15" ry="4" fill="#ffd21f" stroke="' + N + '" stroke-width="2"/></g>' + op((f - .3) * 5, T(292, 100, '¡clic!', MID + GR)) + op((f - .55) * 5, T(236, 196, 'no se cae', MID + GR) + ok(236, 164, 1)));
+      return exo('El blanco sin diana', '<rect x="26" y="50" width="150" height="166" rx="10" fill="' + P + '" stroke="' + C + '" stroke-width="2"/><path d="M62 120h22v24h34v-24h22v95H62Z" fill="#39424f"/><rect x="92" y="120" width="18" height="95" fill="#0b0f14"/>' + cote(104, ['sin diana'], 1) + cote(136, ['solo piensas', 'en apretar']));
+    },
+    function (u) { /* centrage */
+      if (u < 2) return duo(u, BON, DECALE, 'en el centro', 'junta, pero desviada', { a: -1.5, b: -.05, k: 3, sans: 1 });
+      var f = u - 2, o = f > .62; return exo('Ojos cerrados, en seco', '<path d="M34 128Q92 ' + (o ? 72 : 128) + ' 150 128Q92 176 34 128Z" fill="' + P + '" stroke="' + C + '" stroke-width="4"/>' + (o ? '<circle cx="92" cy="126" r="20" fill="' + N + '"/><circle cx="98" cy="119" r="5" fill="#fff"/>' : '<path d="M52 146l-8 12M92 154v14M132 146l8 12" stroke="' + C + '" stroke-width="4" stroke-linecap="round"/>') + chrono(262, 104, 38, lim(f / .6), Math.min(5, Math.floor(lim(f / .6) * 5.01)) + ' s', V) + op((f - .62) * 6, cote(176, ['¿sigue en', 'el centro?'], 1)));
+    },
+    function (u) { /* tenue */
+      if (u < 2) return duo(u, BON, FUIT, 'vuelve', 'se aleja', { a: -.6, b: 1, k: 2.6, g: 3 });
+      var f = u - 2; return exo('Anunciar antes de mirar', '<path d="M26 56H176Q188 56 188 68V116Q188 128 176 128H84L62 148L66 128H26Q14 128 14 116V68Q14 56 26 56Z" fill="' + P + '" stroke="' + C + '" stroke-width="2"/>' + T(101, 100, '«9, abajo»', MID + GR + 'style="font-size:20px"', N) + op((f - .5) * 5, cadre({ x: 204, y: 52, w: 124, h: 124, k: 2.4, plus: function (cx, cy, k) { return '<circle cx="' + (cx - 2 * k) + '" cy="' + (cy + 10 * k) + '" r="6" fill="#ffd21f" stroke="' + N + '" stroke-width="1.5"/>'; } }) + T(266, 202, 'y comparar', MID + GR)) + T(101, 180, '30 disparos', MID + GR + 'style="font-size:20px"'));
+    },
+    function (u) { /* durée */
+      var f = u - Math.floor(u);
+      if (u < 1) return cadre({ t: BON, a: -3, b: -3 + 3 * lim(f * 1.3), k: 3 }) + chrono(281, 90, 38, .7 * lim(f * 1.3), Math.round(8 * lim(f * 1.3)) + ' s', V) + cote(160, ['pequeña'], 1) + ok(281, 192, (f - .7) * 6);
+      if (u < 2) return cadre({ t: LONG, a: -3, b: -3 + 3 * lim(f * 1.3), k: 3 }) + chrono(281, 90, 38, lim(f * 1.3), Math.round(8 + 5 * lim(f * 1.3)) + ' s', R) + cote(160, ['crece'], 1) + non(281, 192, (f - .7) * 6);
+      return exo('10 segundos, o bajar el arma', tireur(90, 22, f < .6) + '<path d="M50 206H190" stroke="' + C + '" stroke-width="2"/>' + chrono(268, 110, 42, lim(f / .55), Math.round(10 * lim(f / .55)) + ' s', f < .55 ? V : R) + op((f - .6) * 6, T(262, 190, 'bajar el arma', MID + GR)));
+    },
+    function (u) { /* courbe de coordination */
+      var f = u - Math.floor(u);
+      if (u < 1) return coord(0, [[plat, V]]) + op((u - .2) * 4, T(170, 218, 'distancia al centro, antes del disparo', MID + GR));
+      if (u < 2) return coord(lim(f * 1.5), f < .45 ? [[plat, V]] : [[plat, V], [descend, B]], '') + (f > .8 ? ok(82, 44, 1) : '') + op((f - .6) * 5, T(170, 218, 'se queda abajo, o baja', MID + GR));
+      if (u < 3) return coord(lim(f * 1.5), [[remonte, R]], 'sube justo antes del disparo') + non(82, 44, (f - .7) * 6);
+      var h = 118 * lim(f * 1.4) * .86; return exo('Apretar sin llegar a disparar', '<rect x="60" y="62" width="46" height="136" rx="8" fill="none" stroke="' + C + '" stroke-width="2"/><rect x="63" y="' + (195 - h) + '" width="40" height="' + h + '" rx="5" fill="' + A + '"/><path d="M50 84H190" stroke="' + R + '" stroke-width="3" stroke-dasharray="6 4"/>' + T(118, 76, 'disparo', GR) + T(83, 216, 'presión', MID) + cote(124, ['parar justo', 'antes'], 1) + cote(180, ['el arma', 'no se mueve']));
+    },
+    function (u) { /* bâtir sa séance */
+      var L = [['1', '10 disparos', 'para medir'], ['2', '1 ejercicio', 'solo uno'], ['3', '10 disparos', 'y comparar']], n = u < 1 ? 1 + u * 3 : 3;
+      if (u < 1) return L.map(function (l, i) { var y = 22 + i * 68; return op(n - i - .2, '<rect x="30" y="' + y + '" width="280" height="54" rx="12" fill="' + A + '" fill-opacity=".14" stroke="' + C + '" stroke-width="2"/><circle cx="62" cy="' + (y + 27) + '" r="17" fill="' + V + '"/>' + T(62, y + 33, l[0], MID + GR + 'style="font-size:18px"', '#fff') + T(90, y + 33, l[1], GR + 'style="font-size:16px"') + T(300, y + 33, l[2], 'text-anchor="end"')); }).join('');
+      return cadre({ x: 6, w: 150, h: 170, k: 2.6, t: LARGE, a: -1, b: 0 }) + op((u - 1.3) * 5, '<path d="M160 90H178m-7 -7l8 7l-8 7" fill="none" stroke="' + C + '" stroke-width="3" stroke-linecap="round"/>' + cadre({ x: 184, w: 150, h: 170, k: 2.6, t: { e: 6, r: 9 }, a: -1, b: 0 })) + op((u - 1.5) * 5, T(170, 208, 'la zona se reduce: progresas', MID + GR));
+    }
+  ];
+  var exemples = {
+    titre: "¿Bien o menos bien? Trazos y ejercicios, con voz",
+    note: tuto.note,
+    dessins: X,
+    scenes: [
+      ["La seguridad primero", ["Para los ejercicios en seco, descarga el arma y comprueba que la recámara está vacía.", "En cada paso: el trazo bueno, el menos bueno, y después el ejercicio que ayuda a corregir."]],
+      ["La llegada", ["Bien: la puntería baja y se frena al llegar al centro.", "Menos bien: llega demasiado rápido, y después busca el centro.", "El ejercicio: apunta a una banda horizontal. Entra desde arriba, y párate dentro de la banda. Después usa una banda más fina."]],
+      ["La estabilidad", ["Bien: el último segundo cabe en una zona pequeña.", "Menos bien: la zona se extiende. Tienes que trabajar la estabilidad.", "Primer ejercicio: apunta mucho tiempo con los pies juntos, sin disparar. El arma se mueve más, y aprendes a controlarla.", "Segundo ejercicio: haz diez subidas de diez segundos, con descanso entre cada una."]],
+      ["El disparo", ["Bien: la línea azul es corta y se queda en la zona.", "Menos bien: es larga y recta, y el impacto sale de la zona.", "Primer ejercicio: en seco, pon una moneda sobre el cañón. No debe caerse al disparar.", "Segundo ejercicio: dispara a un blanco sin diana. Así solo piensas en la presión del dedo."]],
+      ["El centrado", ["Bien: la zona es pequeña, y está en el centro.", "Menos bien: es pequeña, pero está desviada. La causa es la calibración, el reglaje o la posición.", "El ejercicio: en seco, apunta, cierra los ojos cinco segundos, y ábrelos. Si la puntería se ha movido, corrige la posición de los pies."]],
+      ["El seguimiento", ["Bien: el rojo se mueve un poco, y después vuelve a la zona.", "Menos bien: el rojo se aleja. El tirador se ha relajado demasiado pronto.", "El ejercicio: sigue apuntando, anuncia tu disparo, y solo después mira el impacto. Hazlo durante treinta disparos."]],
+      ["La duración", ["Bien: el disparo sale en ocho o diez segundos, mientras la zona es pequeña.", "Menos bien: después de doce segundos, la atención se cansa y la zona crece.", "El ejercicio: date diez segundos. Si el disparo no ha salido, baja el arma y vuelve a empezar."]],
+      ["La curva de coordinación", ["Esta otra curva muestra la distancia al centro durante el último segundo. Abajo, estás en el centro.", "Bien: la curva se queda abajo, o baja hacia el centro.", "Menos bien: sube justo antes del disparo. El arma sale del centro en el momento de apretar.", "El ejercicio: aprieta casi hasta el final, sin que salga el disparo. El arma debe quedarse quieta."]],
+      ["Tu sesión", ["Haz diez disparos para medir, un solo ejercicio, y después diez disparos para comparar.", "Compara sesiones parecidas. Si la zona se reduce en tres sesiones, estás progresando."]]
+    ]
+  };
+  if (box2) { window.MTS_TUTO(box2, exemples); box2.tuto = exemples; }
 })();
