@@ -119,7 +119,7 @@
       ["Rot: Hältst du nach?", ["Beim scharfen Schuss reagiert die Waffe. Danach soll sie zur Haltezone zurückkommen.", "Entfernt sich die rote Linie und kommt nicht zurück, hast du das Nachhalten zu früh abgebrochen."]],
       ["Du bist dran: erste Kurve", ["Schau auf die Haltezone, dann auf den Treffer. Was ist passiert?", "Die Haltezone ist eng, aber der Treffer liegt außerhalb: Das ist ein Abreißen. Übe die Schussabgabe trocken."]],
       ["Du bist dran: zweite Kurve", ["Und diese hier? Schau auf die Größe der Haltezone.", "Die Haltezone ist groß, und der Treffer liegt darin: Die Schussabgabe ist nicht schuld. Überprüfe deine Stellung und deinen Stand."]],
-      ["Du bist dran: dritte Kurve", ["Letzte Kurve. Wo liegt die Haltezone?", "Sie ist eng, aber weit von der Mitte entfernt. Prüfe die Kalibrierung des SCATT, dann die Einstellung des Visiers und dein Zielen."]],
+      ["Du bist dran: dritte Kurve", ["Und bei der letzten Kurve: Wo liegt die Haltezone?", "Sie ist eng, aber weit von der Mitte entfernt. Prüfe die Kalibrierung deines SCATT, dann die Einstellung des Visiers und dein Zielen."]],
       ["Merke dir", ["Lies immer in derselben Reihenfolge: die Annäherung, die Haltezone, die Schussabgabe, dann das Nachhalten.", "Urteile nie nach einem einzigen Schuss. Such bei zehn Schüssen den Fehler, der wiederkehrt.", "Nimm dir für das nächste Training nur ein Ziel vor."]]
     ]
   };

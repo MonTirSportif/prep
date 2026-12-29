@@ -121,7 +121,7 @@
       ['Le bleu : le lâcher dérange-t-il l’arme ?', ['Si le bleu reste dans la pelote, le lâcher n’a pas dérangé l’arme.', 'Un trait bleu, long et droit, qui sort de la pelote : c’est le signe du coup de doigt.']],
       ['Le rouge : tenez-vous après le coup ?', ['En tir réel, l’arme réagit au départ. Elle doit ensuite revenir vers la pelote.', 'Si le rouge s’éloigne et ne revient pas, vous avez abandonné la tenue trop tôt.']],
       ['À vous : première trace', ['Regardez la pelote, puis l’impact. Que s’est-il passé ?', 'La pelote est serrée, mais l’impact est dehors : c’est un coup de doigt. Travaillez le lâcher à sec.']],
-      ['À vous : deuxième trace', ['Et celle-ci ? Regardez la taille de la pelote.', 'La pelote est grande, et l’impact est dedans : le lâcher n’est pas en cause. Revoyez la position et les appuis.']],
+      ['À vous : deuxième trace', ['Et cette deuxième trace ? Regardez la taille de la pelote.', 'La pelote est grande, et l’impact est dedans : le lâcher n’est pas en cause. Revoyez la position et les appuis.']],
       ['À vous : troisième trace', ['Dernière trace. Où se trouve la pelote ?', 'Elle est serrée, mais loin du centre. Vérifiez le calibrage du SCATT, puis le réglage de la hausse et votre visée.']],
       ['À retenir', ['Lisez toujours dans le même ordre : l’approche, la pelote, le lâcher, puis la tenue.', 'Ne jugez jamais sur un seul coup. Sur dix coups, cherchez le défaut qui revient.', 'Choisissez un seul objectif pour la prochaine séance.']]
     ]

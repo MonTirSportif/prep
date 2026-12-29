@@ -118,7 +118,7 @@
       ["O azul: o disparo perturba a arma?", ["Se o azul ficar dentro da zona, o disparo não perturbou a arma.", "Uma linha azul, longa e reta, que sai da zona é o sinal do puxão."]],
       ["O vermelho: mantém depois do tiro?", ["No tiro real, a arma reage à partida do tiro. Depois deve voltar para a zona.", "Se o vermelho se afastar e não voltar, abandonou a tenue cedo demais."]],
       ["A sua vez: primeiro traçado", ["Olhe para a zona, depois para o impacto. O que aconteceu?", "A zona é pequena, mas o impacto está fora: é um puxão. Treine o disparo em seco."]],
-      ["A sua vez: segundo traçado", ["E este? Olhe para o tamanho da zona.", "A zona é grande, e o impacto está dentro: o disparo não tem culpa. Reveja a posição e os apoios."]],
+      ["A sua vez: segundo traçado", ["E neste traçado? Olhe para o tamanho da zona.", "A zona é grande, e o impacto está dentro: o disparo não tem culpa. Reveja a posição e os apoios."]],
       ["A sua vez: terceiro traçado", ["Último traçado. Onde está a zona?", "É pequena, mas está longe do centro. Verifique a calibração do SCATT, depois a regulação da alça e a sua pontaria."]],
       ["A reter", ["Leia sempre pela mesma ordem: a chegada, a zona, o disparo e a tenue depois do tiro.", "Nunca avalie por um só tiro. Em dez tiros, procure o erro que se repete.", "Escolha um só objetivo para a próxima sessão."]]
     ]

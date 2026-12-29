@@ -116,7 +116,7 @@
       ["Il verde: come arrivi?", ["Un buon arrivo scende verso il centro e rallenta a poco a poco.", "Se arrivi troppo veloce, resta poco tempo per preparare lo scatto."]],
       ["Il giallo: sei stabile?", ["Il giallo disegna una piccola zona di tenuta. Guarda prima la sua grandezza, poi la sua velocità.", "Più la zona è piccola, migliore è la tua tenuta.", "A parità di grandezza, una mira lenta e calma rende lo scatto più facile."]],
       ["Il blu: lo scatto disturba l’arma?", ["Se il blu resta nella zona di tenuta, lo scatto non ha disturbato l’arma.", "Una linea blu, lunga e dritta, che esce dalla zona è il segno dello strappo."]],
-      ["Il rosso: tieni dopo il colpo?", ["Nel tiro reale, l’arma reagisce alla partenza del colpo. Poi deve tornare verso la zona di tenuta.", "Se il rosso si allontana e non ritorna, hai abbandonato la tenuta troppo presto."]],
+      ["Il rosso: tieni dopo il colpo?", ["Nel tiro reale, l’arma si muove quando parte il colpo. Poi deve tornare verso la zona di tenuta.", "Se il rosso si allontana e non ritorna, hai abbandonato la tenuta troppo presto."]],
       ["Tocca a te: prima traccia", ["Guarda la zona di tenuta, poi l’impatto. Che cosa è successo?", "La zona è stretta, ma l’impatto è fuori: è uno strappo. Allena lo scatto in bianco."]],
       ["Tocca a te: seconda traccia", ["E questa? Guarda la grandezza della zona.", "La zona è grande, e l’impatto è dentro: lo scatto non c’entra. Rivedi la posizione e gli appoggi."]],
       ["Tocca a te: terza traccia", ["Ultima traccia. Dove si trova la zona di tenuta?", "È stretta, ma lontana dal centro. Controlla la calibrazione dello SCATT, poi la regolazione della tacca di mira e la tua mira."]],
