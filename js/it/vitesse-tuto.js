@@ -163,7 +163,7 @@
       ['Un colpo, o cinque colpi', ['Nella pistola 25 metri, fase di velocità, il bersaglio si mostra per tre secondi. Un solo colpo, poi il braccio scende di nuovo.', 'Nella pistola standard e nella pistola automatica, i cinque colpi si susseguono. Bisogna riprendere il grilletto dopo ogni colpo.']],
       ['Veloce, veloce, lento', ['Veloce: rilascia il grilletto.', 'Veloce: torna al secondo tempo.', 'Lento: premi lentamente, fino alla partenza del colpo.']],
       ['Mantieni il ritmo', ['Veloce, veloce, lento. Veloce, veloce, lento. Lo stesso ritmo torna a ogni colpo.', 'Nella pistola automatica lo fai ruotando da un bersaglio al successivo, con una breve sosta su ognuno. Un destrimane va da destra a sinistra.']],
-      ['Allenati in bianco', ['Ad arma scarica, allenati a riprendere il grilletto. Quando lo senti bene, fallo nel tiro a fuoco.', 'Da ricordare: braccio fermo, polso bloccato, pressione durante la salita, poi veloce, veloce, lento.']]
+      ['Allenati in bianco', ['Con l’arma scarica, allenati a riprendere il grilletto. Quando lo senti bene, fallo nel tiro a fuoco.', 'Da ricordare: braccio fermo, polso bloccato, pressione durante la salita, poi veloce, veloce, lento.']]
     ]
   };
   window.MTS_TUTO(box, tuto); box.tuto = tuto;
