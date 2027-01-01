@@ -1,108 +1,108 @@
 {
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "periodes": {
   "30": {
    "fftir": {
     "questions": {
      "8": {
-      "juste": 125,
+      "juste": 141,
       "faux": 0,
-      "vide": 4
+      "vide": 5
      },
      "3": {
-      "juste": 124,
+      "juste": 140,
       "faux": 2,
-      "vide": 3
+      "vide": 4
      },
      "16": {
-      "juste": 124,
+      "juste": 140,
       "faux": 0,
-      "vide": 5
+      "vide": 6
      },
      "7": {
-      "juste": 123,
+      "juste": 139,
       "faux": 1,
-      "vide": 5
+      "vide": 6
      },
      "11": {
-      "juste": 123,
+      "juste": 139,
       "faux": 2,
-      "vide": 4
+      "vide": 5
      },
      "2": {
-      "juste": 118,
+      "juste": 134,
       "faux": 7,
-      "vide": 4
+      "vide": 5
      },
      "10": {
-      "juste": 118,
+      "juste": 134,
       "faux": 7,
-      "vide": 4
+      "vide": 5
      },
      "5": {
-      "juste": 114,
+      "juste": 130,
       "faux": 11,
-      "vide": 4
+      "vide": 5
      },
      "19": {
-      "juste": 114,
-      "faux": 10,
-      "vide": 5
+      "juste": 129,
+      "faux": 11,
+      "vide": 6
      },
      "9": {
-      "juste": 109,
+      "juste": 125,
       "faux": 16,
-      "vide": 4
+      "vide": 5
      },
      "17": {
-      "juste": 95,
+      "juste": 111,
       "faux": 29,
-      "vide": 5
+      "vide": 6
      },
      "6": {
-      "juste": 90,
-      "faux": 35,
-      "vide": 4
+      "juste": 102,
+      "faux": 39,
+      "vide": 5
      },
      "12": {
-      "juste": 88,
-      "faux": 36,
-      "vide": 5
+      "juste": 101,
+      "faux": 39,
+      "vide": 6
      },
      "20": {
-      "juste": 86,
-      "faux": 38,
-      "vide": 5
+      "juste": 100,
+      "faux": 40,
+      "vide": 6
      },
      "14": {
-      "juste": 42,
-      "faux": 83,
-      "vide": 4
-     },
-     "18": {
-      "juste": 79,
-      "faux": 45,
+      "juste": 43,
+      "faux": 98,
       "vide": 5
      },
+     "18": {
+      "juste": 91,
+      "faux": 49,
+      "vide": 6
+     },
      "1": {
-      "juste": 76,
-      "faux": 51,
-      "vide": 2
+      "juste": 88,
+      "faux": 55,
+      "vide": 3
      },
      "13": {
-      "juste": 70,
-      "faux": 55,
+      "juste": 84,
+      "faux": 57,
+      "vide": 5
+     },
+     "4": {
+      "juste": 83,
+      "faux": 59,
       "vide": 4
      },
      "15": {
-      "juste": 55,
-      "faux": 70,
-      "vide": 4
-     },
-     "4": {
-      "juste": 69,
-      "faux": 57,
-      "vide": 3
+      "juste": 66,
+      "faux": 75,
+      "vide": 5
      }
     },
     "reussi": 9,
@@ -113,104 +113,104 @@
    "fftir": {
     "questions": {
      "8": {
-      "juste": 125,
+      "juste": 141,
       "faux": 0,
-      "vide": 4
+      "vide": 5
      },
      "3": {
-      "juste": 124,
+      "juste": 140,
       "faux": 2,
-      "vide": 3
+      "vide": 4
      },
      "16": {
-      "juste": 124,
+      "juste": 140,
       "faux": 0,
-      "vide": 5
+      "vide": 6
      },
      "7": {
-      "juste": 123,
+      "juste": 139,
       "faux": 1,
-      "vide": 5
+      "vide": 6
      },
      "11": {
-      "juste": 123,
+      "juste": 139,
       "faux": 2,
-      "vide": 4
+      "vide": 5
      },
      "2": {
-      "juste": 118,
+      "juste": 134,
       "faux": 7,
-      "vide": 4
+      "vide": 5
      },
      "10": {
-      "juste": 118,
+      "juste": 134,
       "faux": 7,
-      "vide": 4
+      "vide": 5
      },
      "5": {
-      "juste": 114,
+      "juste": 130,
       "faux": 11,
-      "vide": 4
+      "vide": 5
      },
      "19": {
-      "juste": 114,
-      "faux": 10,
-      "vide": 5
+      "juste": 129,
+      "faux": 11,
+      "vide": 6
      },
      "9": {
-      "juste": 109,
+      "juste": 125,
       "faux": 16,
-      "vide": 4
+      "vide": 5
      },
      "17": {
-      "juste": 95,
+      "juste": 111,
       "faux": 29,
-      "vide": 5
+      "vide": 6
      },
      "6": {
-      "juste": 90,
-      "faux": 35,
-      "vide": 4
+      "juste": 102,
+      "faux": 39,
+      "vide": 5
      },
      "12": {
-      "juste": 88,
-      "faux": 36,
-      "vide": 5
+      "juste": 101,
+      "faux": 39,
+      "vide": 6
      },
      "20": {
-      "juste": 86,
-      "faux": 38,
-      "vide": 5
+      "juste": 100,
+      "faux": 40,
+      "vide": 6
      },
      "14": {
-      "juste": 42,
-      "faux": 83,
-      "vide": 4
-     },
-     "18": {
-      "juste": 79,
-      "faux": 45,
+      "juste": 43,
+      "faux": 98,
       "vide": 5
      },
+     "18": {
+      "juste": 91,
+      "faux": 49,
+      "vide": 6
+     },
      "1": {
-      "juste": 76,
-      "faux": 51,
-      "vide": 2
+      "juste": 88,
+      "faux": 55,
+      "vide": 3
      },
      "13": {
-      "juste": 70,
-      "faux": 55,
+      "juste": 84,
+      "faux": 57,
+      "vide": 5
+     },
+     "4": {
+      "juste": 83,
+      "faux": 59,
       "vide": 4
      },
      "15": {
-      "juste": 55,
-      "faux": 70,
-      "vide": 4
-     },
-     "4": {
-      "juste": 69,
-      "faux": 57,
-      "vide": 3
+      "juste": 66,
+      "faux": 75,
+      "vide": 5
      }
     },
     "reussi": 9,
